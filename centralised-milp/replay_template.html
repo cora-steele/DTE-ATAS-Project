@@ -1,0 +1,709 @@
+<title>Air-Taxi Day Replay</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Saira+Semi+Condensed:wght@500;600;700&display=swap">
+<style>
+/* Layout: an operations "chart table". Objective over all days first (the result), then the transport bar
+   (clock, day, speed), two maps on the same clock, cumulative charts, fleet batteries.
+   Map ground reads like a pale aeronautical chart; each vertiport has its own colour. */
+:root {
+  --bg: #eef2f3;
+  --panel: #fbfcfc;
+  --ink: #13202a;
+  --ink-2: #4a5965;
+  --ink-3: #74838e;
+  --rule: #d3dce1;
+  --map: #e4ecef;
+  --grid: #d6e1e5;
+  --route: #b3c3cb;
+  --greedy: #2a78d6;
+  --central: #eb6834;
+  --pax: #13202a;
+  --empty: #7b8b97;
+  --turn: #b7c3cb;
+  --hold: #e34948;
+  --good: #008300;
+  --s0: #6250d6;
+  --s1: #1baf7a;
+  --s2: #eda100;
+  --s3: #e87ba4;
+  --s4: #008300;
+  --strip-hi: #1f3f7a;
+  --font-display: "Saira Semi Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1418; --panel: #131c21; --ink: #e4ebee; --ink-2: #a3b3bd; --ink-3: #7d8e99; --rule: #25323a;
+    --map: #101a1f; --grid: #1b272e; --route: #3a4c57; --greedy: #3987e5; --central: #e0662f; --pax: #e4ebee;
+    --empty: #8597a3; --turn: #50616c; --hold: #e66767; --good: #0ca30c;
+    --s0: #9085e9; --s1: #199e70; --s2: #c98500; --s3: #d55181; --s4: #0ca30c; --strip-hi: #8fb3ef; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1418; --panel: #131c21; --ink: #e4ebee; --ink-2: #a3b3bd; --ink-3: #7d8e99; --rule: #25323a;
+  --map: #101a1f; --grid: #1b272e; --route: #3a4c57; --greedy: #3987e5; --central: #e0662f; --pax: #e4ebee;
+  --empty: #8597a3; --turn: #50616c; --hold: #e66767; --good: #0ca30c;
+  --s0: #9085e9; --s1: #199e70; --s2: #c98500; --s3: #d55181; --s4: #0ca30c; --strip-hi: #8fb3ef; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 14px; line-height: 1.45;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 40px;
+}
+.wrap { max-width: 1240px; margin: 0 auto; display: grid; gap: 18px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text-wrap: balance; letter-spacing: 0.01em; }
+h1 { font-size: 34px; line-height: 1.05; }
+h1 .vs { color: var(--ink-3); font-weight: 500; }
+h1 .g { color: var(--greedy); } h1 .c { color: var(--central); }
+h2 { font-size: 19px; }
+.eyebrow { font-family: var(--font-data); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.lede { color: var(--ink-2); max-width: 72ch; margin: 6px 0 0; }
+.num { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+
+/* objective across days */
+.objective { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 18px; }
+.formula { font-family: var(--font-data); font-size: 13px; background: var(--map); border-radius: 6px; padding: 8px 10px; color: var(--ink); }
+.headline { display: grid; gap: 12px; align-content: start; }
+.big { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.big div { border-top: 3px solid var(--rule); padding-top: 6px; }
+.big .v { font-family: var(--font-data); font-size: 26px; font-weight: 500; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.big .l { font-size: 12px; color: var(--ink-3); }
+.delta { font-size: 14px; color: var(--ink-2); }
+.delta strong { color: var(--good); font-family: var(--font-data); font-size: 18px; }
+.sumtable { width: 100%; border-collapse: collapse; }
+.sumtable th, .sumtable td { padding: 4px 6px; border-bottom: 1px solid var(--rule); font-size: 12.5px; text-align: right; }
+.sumtable th:first-child, .sumtable td:first-child { text-align: left; }
+.sumtable th { font-size: 11px; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 500; }
+
+/* transport bar */
+.transport { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg);
+  padding-block: 10px; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: auto auto 1fr auto; gap: 14px; align-items: center; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.clock { font-family: var(--font-data); font-size: 34px; font-weight: 500; line-height: 1; min-width: 4.2ch; font-variant-numeric: tabular-nums; }
+.clock small { display: block; font-size: 11px; color: var(--ink-3); letter-spacing: 0.06em; margin-top: 4px; }
+button, select { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 7px 12px; cursor: pointer; }
+button:hover, select:hover { border-color: var(--ink-3); }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--ink-2); outline-offset: 2px; }
+#play { min-width: 84px; font-weight: 600; }
+.controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+input[type=range] { width: 100%; accent-color: var(--ink-2); }
+.jumps { display: flex; gap: 6px; flex-wrap: wrap; }
+.jumps button { padding: 4px 9px; font-size: 12px; font-family: var(--font-data); }
+
+/* maps */
+.maps { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.card { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 14px; display: grid; gap: 10px; min-width: 0; }
+.card-head { display: grid; gap: 2px; }
+.card-head .t { display: flex; align-items: center; gap: 10px; }
+.card-head h2 { font-size: 24px; }
+.chip { width: 14px; height: 14px; border-radius: 3px; display: inline-block; flex: none; }
+.card-head p { margin: 0; color: var(--ink-3); font-size: 12.5px; }
+.kpis { display: grid; grid-template-columns: 1.4fr repeat(5, minmax(0, 1fr)); gap: 8px; }
+.kpi { border-top: 1px solid var(--rule); padding-top: 6px; min-width: 0; }
+.kpi.j { border-top: 3px solid var(--ink); }
+.kpi .v { font-family: var(--font-data); font-size: 19px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.kpi.j .v { font-size: 22px; }
+.kpi .l { font-size: 11px; color: var(--ink-3); letter-spacing: 0.04em; text-transform: uppercase; }
+.mapbox { background: var(--map); border-radius: 8px; overflow: hidden; }
+.mapbox svg { display: block; width: 100%; height: auto; }
+.log { font-family: var(--font-data); font-size: 12px; color: var(--ink-2); display: grid; gap: 2px; min-height: 6.6em; }
+.log div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.log .miss { color: var(--hold); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 12.5px; color: var(--ink-2); align-items: center; }
+.legend span { display: inline-flex; gap: 6px; align-items: center; }
+.legend svg { flex: none; }
+.swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; flex: none; }
+
+/* charts */
+.charts { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.charts .wide { grid-column: 1 / -1; }
+.chart svg { display: block; width: 100%; height: auto; cursor: crosshair; }
+.chart p { margin: 0; color: var(--ink-3); font-size: 12.5px; }
+.axis text { fill: var(--ink-3); font-family: var(--font-data); font-size: 11px; }
+.gridline { stroke: var(--grid); stroke-width: 1; }
+.serieslabel { font-family: var(--font-body); font-size: 12px; font-weight: 600; }
+#days-chart { cursor: pointer; }
+
+/* fleet */
+.fleet-wrap { overflow-x: auto; }
+table.fleet { border-collapse: collapse; width: 100%; min-width: 600px; }
+.fleet th, .fleet td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--rule); font-size: 13px; }
+.fleet th { font-size: 11px; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 500; }
+.bar { position: relative; height: 10px; background: var(--map); border-radius: 3px; overflow: hidden; min-width: 110px; }
+.bar i { position: absolute; inset: 0 auto 0 0; border-radius: 3px; }
+.bar b { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--hold); }
+.cell { display: grid; grid-template-columns: minmax(110px, 1fr) 6.5ch 13ch; gap: 8px; align-items: center; }
+.state { color: var(--ink-3); font-size: 12px; display: inline-flex; gap: 5px; align-items: center; }
+.note { color: var(--ink-3); font-size: 12.5px; max-width: 95ch; margin: 0; }
+
+#tip { position: fixed; pointer-events: none; z-index: 20; background: var(--panel); color: var(--ink); border: 1px solid var(--rule);
+  border-radius: 6px; padding: 6px 9px; font-size: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.12); max-width: 300px; }
+
+@media (max-width: 980px) {
+  .maps, .charts, .objective { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  h1 { font-size: 26px; }
+  .transport { grid-template-columns: auto 1fr; }
+  .transport .slider, .transport .jumps { grid-column: 1 / -1; }
+  .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .clock { font-size: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow" id="eyebrow">Air-taxi day replay</div>
+    <h1><span class="g">Greedy</span> <span class="vs">vs</span> <span class="c">Centralised MILP</span></h1>
+    <p class="lede" id="lede"></p>
+  </header>
+
+  <section class="card">
+    <h2>Objective value, every simulated day</h2>
+    <div class="objective">
+      <div class="headline">
+        <div class="formula">J = S + μ · CO2<br>S = Σ w · wait + D · missed</div>
+        <p class="note" id="obj-explain"></p>
+        <div class="big">
+          <div style="border-top-color: var(--greedy)"><div class="v" id="big-g">0</div><div class="l">Greedy, mean J per day</div></div>
+          <div style="border-top-color: var(--central)"><div class="v" id="big-c">0</div><div class="l">Centralised MILP, mean J per day</div></div>
+        </div>
+        <div class="delta" id="delta"></div>
+        <table class="sumtable" id="sumtable"></table>
+      </div>
+      <div class="chart" style="min-width:0">
+        <svg id="days-chart" viewBox="0 0 640 260" role="img" aria-label="Objective J per day for greedy and centralised, lower is better"></svg>
+        <p>Lower is better. Click a day to replay it below. J uses the CO2 including what it takes to recharge the fleet back to its starting level at the end of the day.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="transport">
+    <div class="clock" id="clock">07:00<small>minute 0</small></div>
+    <div class="controls">
+      <button id="play" type="button" aria-pressed="false">Play</button>
+      <select id="speed" aria-label="Playback speed">
+        <option value="2">2 min/s</option>
+        <option value="5" selected>5 min/s</option>
+        <option value="15">15 min/s</option>
+        <option value="40">40 min/s</option>
+      </select>
+      <select id="day" aria-label="Day to replay"></select>
+    </div>
+    <div class="slider">
+      <input id="t" type="range" min="0" max="759" step="1" value="95" aria-label="Time of day">
+    </div>
+    <div class="jumps" aria-label="Jump to">
+      <button type="button" data-jump="90">08:30 peak</button>
+      <button type="button" data-jump="360">13:00</button>
+      <button type="button" data-jump="600">17:00 peak</button>
+    </div>
+  </div>
+
+  <div class="legend" id="legend"></div>
+
+  <section class="maps" id="maps"></section>
+
+  <section class="charts">
+    <div class="card chart wide">
+      <h2>Objective so far, J (lower is better)</h2>
+      <p>Waiting minutes and missed requests, plus μ times the kg CO2 charged so far.</p>
+      <svg id="chart-j" viewBox="0 0 1120 230" role="img" aria-label="Cumulative objective J, greedy and centralised"></svg>
+    </div>
+    <div class="card chart">
+      <h2>Passengers served so far</h2>
+      <svg id="chart-served" viewBox="0 0 560 230" role="img" aria-label="Cumulative passengers served, greedy and centralised"></svg>
+    </div>
+    <div class="card chart">
+      <h2>CO2 from charging so far (kg)</h2>
+      <svg id="chart-co2" viewBox="0 0 560 230" role="img" aria-label="Cumulative kg CO2 from charging, greedy and centralised"></svg>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Fleet batteries</h2>
+    <p class="note" id="fleet-note"></p>
+    <div class="fleet-wrap"><table class="fleet" id="fleet"></table></div>
+  </section>
+
+  <p class="note" id="footnote"></p>
+</div>
+<div id="tip" hidden></div>
+
+<script>
+const DATA = __REPLAY_DATA__;
+
+const CTRL = [
+  { key: "greedy", name: "Greedy", color: "var(--greedy)", desc: "Serves a request only if an aircraft is already at the origin. No look-ahead, no repositioning." },
+  { key: "central", name: "Centralised MILP", color: "var(--central)", desc: "Re-plans every 5 min over the next 50 min: positions aircraft for bookings, times charging for low-carbon hours." },
+];
+const T_MAX = DATA.sim_minutes - 1;
+const S = DATA.sites;
+const C = DATA.battery_kwh;
+const MU = DATA.mu;
+const SITE_COLOR = S.map((s, k) => "var(--s" + k + ")");
+let DAY = DATA.days[0];
+
+const $ = (id) => document.getElementById(id);
+const hhmm = (m) => { const t = Math.round(m) + 7 * 60; return String(Math.floor(t / 60) % 24).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0"); };
+const fmt = (v) => Math.round(v).toLocaleString("en-GB");
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const jOf = (F) => F.S + MU * F.kg_co2;
+const fieldOf = (F, field) => field === "J" ? jOf(F) : F[field];
+const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+const sd = (a) => { const m = mean(a); return Math.sqrt(a.reduce((x, y) => x + (y - m) * (y - m), 0) / Math.max(1, a.length - 1)); };
+
+// ---------------------------------------------------------------- objective across days
+$("obj-explain").textContent = "The weighted objective the MILP minimises, scored on the whole day. w = " + DATA.w +
+  " per waiting minute, D = " + DATA.D + " per missed request, μ = " + MU + " waiting-minutes per kg CO2. Both controllers are scored the same way.";
+(function buildObjective() {
+  const days = DATA.days;
+  const Jg = days.map(d => d.ctrl.greedy.metrics.J), Jc = days.map(d => d.ctrl.central.metrics.J);
+  $("big-g").textContent = fmt(mean(Jg)) + " ± " + fmt(sd(Jg));
+  $("big-c").textContent = fmt(mean(Jc)) + " ± " + fmt(sd(Jc));
+  const wins = days.filter(d => d.ctrl.central.metrics.J < d.ctrl.greedy.metrics.J).length;
+  $("delta").innerHTML = "Centralised MILP lowers J by <strong>" + Math.round(100 * (1 - mean(Jc) / mean(Jg))) + "%</strong> on average, and is lower on " + wins + " of " + days.length + " days.";
+  const rows = [
+    ["Requests served", d => d.served_pct, v => v.toFixed(1) + "%"],
+    ["Service cost S", d => d.S, v => fmt(v)],
+    ["kg CO2 (battery-adjusted)", d => d.kg_co2_adj, v => fmt(v)],
+    ["kg CO2 per passenger", d => d.kg_co2_adj / Math.max(d.served, 1), v => v.toFixed(2)],
+    ["Empty flights", d => d.empty_flights, v => v.toFixed(1)],
+  ];
+  let html = "<thead><tr><th>Mean over " + days.length + " days</th><th>Greedy</th><th>Centralised</th></tr></thead><tbody>";
+  rows.forEach(([label, f, show]) => {
+    html += "<tr><td>" + label + "</td><td class='num'>" + show(mean(days.map(d => f(d.ctrl.greedy.metrics)))) +
+      "</td><td class='num'>" + show(mean(days.map(d => f(d.ctrl.central.metrics)))) + "</td></tr>";
+  });
+  $("sumtable").innerHTML = html + "</tbody>";
+
+  // grouped bars per day
+  const svg = $("days-chart");
+  const X0 = 52, X1 = 630, Y0 = 16, Y1 = 214;
+  const top = Math.max(...Jg, ...Jc);
+  const step = niceStep(top / 4), ymax = Math.ceil(top / step) * step;
+  const cy = (v) => Y1 - (Y1 - Y0) * v / ymax;
+  const ax = el("g", { class: "axis" }, svg);
+  for (let v = 0; v <= ymax + 1e-9; v += step) {
+    el("line", { x1: X0, x2: X1, y1: cy(v), y2: cy(v), class: "gridline" }, ax);
+    const t = el("text", { x: X0 - 6, y: cy(v) + 4, "text-anchor": "end" }, ax); t.textContent = fmt(v);
+  }
+  const gw = (X1 - X0) / days.length, bw = Math.min(18, gw * 0.32);
+  window.dayGroups = [];
+  days.forEach((d, i) => {
+    const gx = X0 + gw * (i + 0.5);
+    const grp = el("g", { "data-day": i }, svg);
+    const hl = el("rect", { x: X0 + gw * i + 2, y: Y0 - 8, width: gw - 4, height: Y1 - Y0 + 30, rx: 4, fill: "var(--map)", opacity: 0 }, grp);
+    CTRL.forEach((c, k) => {
+      const v = d.ctrl[c.key].metrics.J;
+      const x = gx + (k === 0 ? -bw - 1 : 1);
+      el("path", { d: "M" + x + " " + Y1 + "V" + (cy(v) + 3) + "q0 -3 3 -3h" + (bw - 6) + "q3 0 3 3V" + Y1 + "Z", fill: c.color }, grp);
+    });
+    const lab = el("text", { x: gx, y: Y1 + 16, "text-anchor": "middle", "font-size": 11, fill: "var(--ink-2)", "font-family": "var(--font-data)" }, grp);
+    lab.textContent = d.id === DATA.days[0].id ? "Actual" : String(i);
+    const g = d.ctrl.greedy.metrics, c = d.ctrl.central.metrics;
+    grp.dataset.tip = d.label + " (" + d.n_requests + " requests). Greedy J " + fmt(g.J) + " = S " + fmt(g.S) + " + " + MU + " × " + g.kg_co2_adj.toFixed(0) +
+      " kg, served " + g.served + ". Centralised J " + fmt(c.J) + " = S " + fmt(c.S) + " + " + MU + " × " + c.kg_co2_adj.toFixed(0) + " kg, served " + c.served + ".";
+    grp.addEventListener("click", () => { $("day").value = i; loadDay(i); });
+    window.dayGroups.push(hl);
+  });
+  el("line", { x1: X0, x2: X1, y1: Y1, y2: Y1, stroke: "var(--ink-3)", "stroke-width": 1 }, svg);
+  const xl = el("text", { x: (X0 + X1) / 2, y: Y1 + 34, "text-anchor": "middle", "font-size": 11, fill: "var(--ink-3)", "font-family": "var(--font-data)" }, svg);
+  xl.textContent = "day (Actual = data/requests.csv, 1-10 = generated with the same generator)";
+  const lg = el("g", { transform: "translate(" + (X1 - 210) + "," + (Y0 + 2) + ")" }, svg);
+  CTRL.forEach((c, k) => {
+    el("rect", { x: k * 90, y: 0, width: 10, height: 10, rx: 2, fill: c.color }, lg);
+    const t = el("text", { x: k * 90 + 14, y: 9, "font-size": 11.5, fill: "var(--ink-2)", "font-family": "var(--font-body)" }, lg);
+    t.textContent = c.key === "greedy" ? "Greedy" : "Centralised";
+  });
+})();
+
+// ---------------------------------------------------------------- legend
+function legendIcon(kind) {
+  const s = document.createElementNS(NS, "svg");
+  s.setAttribute("width", "18"); s.setAttribute("height", "18"); s.setAttribute("viewBox", "-9 -9 18 18");
+  if (kind === "pax") el("circle", { r: 3.6, fill: "var(--pax)" }, s);
+  if (kind === "empty") el("circle", { r: 3.2, fill: "var(--panel)", stroke: "var(--empty)", "stroke-width": 1.6 }, s);
+  if (kind === "parked") el("circle", { r: 3.4, fill: "var(--empty)", stroke: "var(--s1)", "stroke-width": 2.2 }, s);
+  if (kind === "charge") { el("circle", { r: 3.4, fill: "var(--empty)", stroke: "var(--s1)", "stroke-width": 2.2 }, s); el("path", { d: boltPath(5.2, 0, 1.6), fill: "var(--ink)" }, s); }
+  if (kind === "turn") el("circle", { r: 3.4, fill: "var(--turn)", stroke: "var(--s1)", "stroke-width": 2.2 }, s);
+  if (kind === "hold") { el("circle", { r: 6.5, fill: "none", stroke: "var(--hold)", "stroke-width": 1.6, "stroke-dasharray": "2.5 2" }, s); el("circle", { r: 3.2, fill: "var(--pax)" }, s); }
+  if (kind === "queue") el("rect", { x: -3, y: -3, width: 6, height: 6, rx: 1.2, fill: "var(--ink-2)" }, s);
+  return s;
+}
+function boltPath(x, y, k) {
+  // small lightning bolt centred at (x, y), scale k
+  const p = [[0.35, -2.2], [-0.95, 0.25], [-0.05, 0.25], [-0.35, 2.2], [0.95, -0.25], [0.05, -0.25]];
+  return "M" + p.map(q => (x + q[0] * k).toFixed(2) + " " + (y + q[1] * k).toFixed(2)).join("L") + "Z";
+}
+[["pax", "Flying with a passenger"], ["empty", "Flying empty (repositioning)"], ["parked", "Parked, outlined in its vertiport colour"],
+ ["charge", "Charging"], ["turn", "Turnaround (10 min)"], ["hold", "Holding: no free stand or pad"], ["queue", "Passenger waiting (ready now)"]]
+  .forEach(([k, label]) => { const sp = document.createElement("span"); sp.appendChild(legendIcon(k)); sp.append(label); $("legend").appendChild(sp); });
+S.forEach((s, k) => {
+  const sp = document.createElement("span");
+  sp.innerHTML = '<i class="swatch" style="background:' + SITE_COLOR[k] + '"></i>' + (s.hub ? s.name + " (airport)" : s.name);
+  $("legend").appendChild(sp);
+});
+
+// ---------------------------------------------------------------- maps
+const xs = S.map(s => s.x), ys = S.map(s => s.y);
+const PAD = 9;
+const minX = Math.min(...xs) - PAD, maxX = Math.max(...xs) + PAD, minY = Math.min(...ys) - PAD, maxY = Math.max(...ys) + PAD;
+const W = maxX - minX, H = maxY - minY;
+const px = (x) => x - minX, py = (y) => maxY - y;
+
+const views = {};
+CTRL.forEach((c) => {
+  const card = document.createElement("article");
+  card.className = "card";
+  card.innerHTML =
+    '<div class="card-head"><div class="t"><span class="chip" style="background:' + c.color + '"></span><h2>' + c.name + '</h2></div><p>' + c.desc + '</p></div>' +
+    '<div class="kpis">' +
+      '<div class="kpi j"><div class="v" data-k="J">0</div><div class="l">Objective J so far</div></div>' +
+      '<div class="kpi"><div class="v" data-k="served">0</div><div class="l">Served</div></div>' +
+      '<div class="kpi"><div class="v" data-k="lost">0</div><div class="l">Missed</div></div>' +
+      '<div class="kpi"><div class="v" data-k="waiting">0</div><div class="l">Waiting</div></div>' +
+      '<div class="kpi"><div class="v" data-k="air">0</div><div class="l">Airborne</div></div>' +
+      '<div class="kpi"><div class="v" data-k="co2">0</div><div class="l">kg CO2</div></div>' +
+    '</div><div class="mapbox"></div><div class="log" aria-live="off"></div>';
+  $("maps").appendChild(card);
+
+  const svg = el("svg", { viewBox: "0 0 " + W.toFixed(2) + " " + H.toFixed(2), role: "img",
+    "aria-label": c.name + " network map with aircraft positions" }, card.querySelector(".mapbox"));
+  const g0 = el("g", {}, svg);
+  for (let gx = Math.ceil(minX / 10) * 10; gx <= maxX; gx += 10)
+    el("line", { x1: px(gx), x2: px(gx), y1: 0, y2: H, class: "gridline", "vector-effect": "non-scaling-stroke" }, g0);
+  for (let gy = Math.ceil(minY / 10) * 10; gy <= maxY; gy += 10)
+    el("line", { x1: 0, x2: W, y1: py(gy), y2: py(gy), class: "gridline", "vector-effect": "non-scaling-stroke" }, g0);
+  const sb = el("g", { transform: "translate(" + (W - 14) + "," + (H - 3) + ")" }, svg);
+  el("line", { x1: 0, x2: 10, y1: 0, y2: 0, stroke: "var(--ink-3)", "stroke-width": 1.5, "vector-effect": "non-scaling-stroke" }, sb);
+  const sbt = el("text", { x: 5, y: -1.2, "text-anchor": "middle", "font-size": 1.9, fill: "var(--ink-3)", "font-family": "var(--font-data)" }, sb);
+  sbt.textContent = "10 km";
+
+  const gR = el("g", {}, svg);
+  DATA.routes.forEach(r => {
+    const a = S[r.i], b = S[r.j];
+    const ln = el("line", { x1: px(a.x), y1: py(a.y), x2: px(b.x), y2: py(b.y), stroke: "var(--route)", "stroke-width": 1.2,
+      "vector-effect": "non-scaling-stroke", "stroke-linecap": "round" }, gR);
+    ln.dataset.tip = a.name + " to " + b.name + ": " + r.km.toFixed(1) + " km, " + r.tau + " min flight, " + r.e.toFixed(1) + " kWh";
+  });
+  const gLegs = el("g", {}, svg);
+
+  const gS = el("g", {}, svg);
+  const queues = [];
+  S.forEach((s, k) => {
+    const g = el("g", { transform: "translate(" + px(s.x) + "," + py(s.y) + ")" }, gS);
+    if (s.hub) {
+      el("circle", { r: 3.6, fill: "var(--panel)", stroke: SITE_COLOR[k], "stroke-width": 2.6, "vector-effect": "non-scaling-stroke" }, g);
+      el("circle", { r: 1.5, fill: SITE_COLOR[k] }, g);
+    } else {
+      el("rect", { x: -2.6, y: -2.6, width: 5.2, height: 5.2, rx: 0.8, fill: "var(--panel)", stroke: SITE_COLOR[k], "stroke-width": 2.6, "vector-effect": "non-scaling-stroke" }, g);
+      const h = el("text", { y: 1.25, "text-anchor": "middle", "font-size": 3.4, "font-weight": 700, fill: SITE_COLOR[k], "font-family": "var(--font-display)" }, g);
+      h.textContent = "H";
+    }
+    const lab = el("text", { x: 0, y: -6.4, "text-anchor": "middle", "font-size": 3, "font-weight": 600, fill: "var(--ink)", "font-family": "var(--font-display)" }, g);
+    lab.textContent = s.hub ? s.name + " (airport)" : s.name;
+    const sub = el("text", { x: 0, y: 8.8, "text-anchor": "middle", "font-size": 1.8, fill: "var(--ink-3)", "font-family": "var(--font-data)" }, g);
+    sub.textContent = s.pads + " pad" + (s.pads > 1 ? "s" : "") + " · " + s.chargers + " chg · " + s.stands + " stands";
+    const hit = el("circle", { r: 5, fill: "transparent" }, g);
+    hit.dataset.tip = (s.hub ? s.name + " (airport hub)" : s.name + " (city vertiport)") + ": " + s.pads + " pads, " + s.chargers + " chargers, " + s.stands + " stands";
+    queues.push(el("g", { transform: "translate(0,11)" }, g));
+  });
+
+  const gA = el("g", {}, svg);
+  const planes = [];
+  for (let a = 0; a < DATA.n_aircraft; a++) {
+    const g = el("g", {}, gA);
+    const ring = el("circle", { r: 1.9, fill: "none", "stroke-width": 1.3, "vector-effect": "non-scaling-stroke" }, g);
+    const dot = el("circle", { r: 1.0, "vector-effect": "non-scaling-stroke" }, g);
+    const bolt = el("path", { d: boltPath(1.75, 0, 0.42), fill: "var(--ink)" }, g);
+    const lab = el("text", { x: 1.5, y: -1.4, "font-size": 1.6, fill: "var(--ink-2)", "font-family": "var(--font-data)" }, g);
+    lab.textContent = "A" + (a + 1);
+    const hit = el("circle", { r: 2.6, fill: "transparent" }, g);
+    planes.push({ g, ring, dot, bolt, hit });
+  }
+  views[c.key] = { card, svg, gLegs, queues, planes, log: card.querySelector(".log"),
+    kpi: Object.fromEntries([...card.querySelectorAll("[data-k]")].map(n => [n.dataset.k, n])) };
+});
+
+// ---------------------------------------------------------------- positions
+function parkedSlot(frame, a) {
+  const site = frame.ac[a][1];
+  let idx = 0, n = 0;
+  frame.ac.forEach((s, b) => { if (s[0] <= 2 && s[1] === site) { if (b < a) idx++; n++; } });
+  const ang = Math.PI * 0.85 + (idx - (n - 1) / 2) * 0.55;
+  return [Math.cos(ang) * 5.4, Math.sin(ang) * 5.4];
+}
+function posAt(frame, a, tFloat) {
+  const s = frame.ac[a];
+  if (s[0] <= 2) {
+    const site = S[s[1]], off = parkedSlot(frame, a);
+    return [px(site.x) + off[0], py(site.y) + off[1]];
+  }
+  const o = S[s[2]], d = S[s[3]];
+  if (s[0] === 4) {
+    const ang = tFloat * 1.3 + a;
+    return [px(d.x) + Math.cos(ang) * 4.6, py(d.y) + Math.sin(ang) * 4.6];
+  }
+  const p = s[4];
+  return [px(o.x) + (px(d.x) - px(o.x)) * p, py(o.y) + (py(d.y) - py(o.y)) * p];
+}
+
+// ---------------------------------------------------------------- draw one moment
+const STATUS = ["parked", "charging", "turnaround", "flying", "holding"];
+function drawView(key, tFloat) {
+  const v = views[key], frames = DAY.ctrl[key].frames;
+  const m = Math.max(0, Math.min(T_MAX, Math.floor(tFloat)));
+  const m2 = Math.min(T_MAX, m + 1), f = tFloat - m;
+  const F = frames[m], F2 = frames[m2];
+  v.kpi.J.textContent = fmt(jOf(F));
+  v.kpi.served.textContent = F.served;
+  v.kpi.lost.textContent = F.lost;
+  v.kpi.waiting.textContent = F.queue.reduce((x, y) => x + y, 0);
+  v.kpi.air.textContent = F.ac.filter(s => s[0] >= 3).length;
+  v.kpi.co2.textContent = F.kg_co2.toFixed(0);
+  v.gLegs.replaceChildren();
+  F.ac.forEach((s) => {
+    if (s[0] < 3) return;
+    const o = S[s[2]], d = S[s[3]];
+    el("line", { x1: px(o.x), y1: py(o.y), x2: px(d.x), y2: py(d.y), stroke: s[6] ? "var(--pax)" : "var(--empty)",
+      "stroke-width": s[6] ? 2 : 1.4, "stroke-dasharray": s[6] ? "" : "5 4", opacity: 0.5,
+      "vector-effect": "non-scaling-stroke", "stroke-linecap": "round" }, v.gLegs);
+  });
+  F.ac.forEach((s, a) => {
+    let [x, y] = posAt(F, a, tFloat);
+    const s2 = F2.ac[a];
+    const sameLeg = s[0] === 3 && s2[0] === 3 && s[2] === s2[2] && s[3] === s2[3];
+    const sameSite = s[0] <= 2 && s2[0] <= 2 && s[1] === s2[1];
+    if (sameLeg || sameSite) { const [x2, y2] = posAt(F2, a, tFloat); x += (x2 - x) * f; y += (y2 - y) * f; }
+    const p = v.planes[a];
+    p.g.setAttribute("transform", "translate(" + x.toFixed(2) + "," + y.toFixed(2) + ")");
+    const st = s[0];
+    p.ring.setAttribute("stroke", st === 4 ? "var(--hold)" : "none");
+    p.ring.setAttribute("stroke-dasharray", st === 4 ? "2 1.5" : "");
+    p.bolt.setAttribute("display", st === 1 ? "inline" : "none");
+    if (st >= 3) {
+      p.dot.setAttribute("fill", s[6] ? "var(--pax)" : "var(--panel)");
+      p.dot.setAttribute("stroke", s[6] ? "var(--pax)" : "var(--empty)");
+      p.dot.setAttribute("stroke-width", 1.4);
+    } else {
+      p.dot.setAttribute("fill", st === 2 ? "var(--turn)" : "var(--empty)");
+      p.dot.setAttribute("stroke", SITE_COLOR[s[1]]);
+      p.dot.setAttribute("stroke-width", 2.4);
+    }
+    let tip = "A" + (a + 1) + ": " + STATUS[st];
+    if (st >= 3) tip += " " + S[s[2]].name + " to " + S[s[3]].name + (s[6] ? " with a passenger" : " empty");
+    else tip += " at " + S[s[1]].name;
+    tip += ", battery " + s[5].toFixed(0) + " kWh (" + Math.round(100 * s[5] / C) + "%)";
+    p.hit.dataset.tip = tip;
+  });
+  F.queue.forEach((n, k) => {
+    const q = v.queues[k];
+    q.replaceChildren();
+    const show = Math.min(n, 6);
+    for (let i = 0; i < show; i++)
+      el("rect", { x: -show * 1.15 + i * 2.3 + 0.2, y: 0, width: 1.9, height: 1.9, rx: 0.4, fill: "var(--ink-2)" }, q);
+    if (n > 6) { const t = el("text", { x: show * 1.15 + 0.8, y: 1.8, "font-size": 2, fill: "var(--ink-2)", "font-family": "var(--font-data)" }, q); t.textContent = "+" + (n - 6); }
+  });
+  const ev = DAY.ctrl[key].events;
+  let hi = 0; while (hi < ev.length && ev[hi][0] <= m) hi++;
+  const lines = ev.slice(Math.max(0, hi - 5), hi).reverse();
+  v.log.replaceChildren(...lines.map(e => {
+    const d = document.createElement("div");
+    if (e[1] === "served") d.textContent = hhmm(e[0]) + "  A" + (e[2] + 1) + "  " + S[e[3]].name + " → " + S[e[4]].name + "  passenger, waited " + e[5] + " min";
+    else { d.textContent = hhmm(e[0]) + "  missed  " + S[e[3]].name + " → " + S[e[4]].name + "  no aircraft within " + e[5] + " min"; d.className = "miss"; }
+    return d;
+  }));
+  if (!lines.length) { const d = document.createElement("div"); d.textContent = "No passengers yet."; v.log.replaceChildren(d); }
+}
+
+// ---------------------------------------------------------------- cumulative charts
+function niceStep(raw) {
+  const p = Math.pow(10, Math.floor(Math.log10(Math.max(raw, 1e-9))));
+  for (const k of [1, 2, 2.5, 5, 10]) if (raw <= k * p) return k * p;
+  return 10 * p;
+}
+const charts = {};
+function chartGeom(id) { const vb = $(id).viewBox.baseVal; return { w: vb.width, x0: 52, x1: vb.width - 12, y0: 18, y1: 178 }; }
+function buildChart(id, field, unit) {
+  const svg = $(id), G = chartGeom(id);
+  svg.replaceChildren();
+  const cx = (m) => G.x0 + (G.x1 - G.x0) * m / T_MAX;
+  const vmax = Math.max(1, ...CTRL.map(c => fieldOf(DAY.ctrl[c.key].frames[T_MAX], field)));
+  const step = niceStep(vmax / 4);
+  const top = Math.ceil(vmax / step) * step;
+  const cy = (v) => G.y1 - (G.y1 - G.y0) * v / top;
+  const ax = el("g", { class: "axis" }, svg);
+  for (let v = 0; v <= top + 1e-9; v += step) {
+    el("line", { x1: G.x0, x2: G.x1, y1: cy(v), y2: cy(v), class: "gridline" }, ax);
+    const t = el("text", { x: G.x0 - 6, y: cy(v) + 4, "text-anchor": "end" }, ax); t.textContent = fmt(v);
+  }
+  const kmin = Math.min(...DATA.carbon), kmax = Math.max(...DATA.carbon);
+  DATA.carbon.forEach((k, h) => {
+    const m0 = h * 60, m1 = Math.min(T_MAX, (h + 1) * 60);
+    if (m0 > T_MAX) return;
+    el("rect", { x: cx(m0), y: 186, width: Math.max(0, cx(m1) - cx(m0)), height: 10, fill: "var(--strip-hi)",
+      "fill-opacity": (0.12 + 0.88 * (k - kmin) / (kmax - kmin)).toFixed(2) }, svg);
+  });
+  for (let h = 0; h <= 12; h += 2) {
+    const t = el("text", { x: cx(h * 60), y: 214, "text-anchor": "middle" }, ax); t.textContent = String(7 + h).padStart(2, "0") + ":00";
+  }
+  const lt = el("text", { x: G.x0, y: 227, "font-size": 10, fill: "var(--ink-3)", "font-family": "var(--font-data)" }, svg);
+  lt.textContent = "strip: grid carbon intensity, light = cleaner, dark = dirtier";
+  CTRL.forEach((c) => {
+    const fr = DAY.ctrl[c.key].frames;
+    let d = "";
+    for (let m = 0; m <= T_MAX; m += 2) d += (m ? "L" : "M") + cx(m).toFixed(1) + " " + cy(fieldOf(fr[m], field)).toFixed(1);
+    d += "L" + cx(T_MAX).toFixed(1) + " " + cy(fieldOf(fr[T_MAX], field)).toFixed(1);
+    el("path", { d, fill: "none", stroke: c.color, "stroke-width": 2, "stroke-linejoin": "round" }, svg);
+  });
+  // end labels, nudged apart if they would overlap
+  const ends = CTRL.map(c => ({ c, v: fieldOf(DAY.ctrl[c.key].frames[T_MAX], field) }));
+  const ys2 = ends.map(e => cy(e.v) - 6);
+  if (Math.abs(ys2[0] - ys2[1]) < 14) { if (ys2[0] < ys2[1]) ys2[0] = ys2[1] - 14; else ys2[1] = ys2[0] - 14; }
+  ends.forEach((e, i) => {
+    const lab = el("text", { x: G.x1 - 2, y: Math.max(12, ys2[i]), "text-anchor": "end", class: "serieslabel", fill: "var(--ink)" }, svg);
+    lab.textContent = e.c.name + " " + fmt(e.v) + (unit ? " " + unit : "");
+  });
+  const cursor = el("line", { x1: 0, x2: 0, y1: G.y0 - 6, y2: 196, stroke: "var(--ink-2)", "stroke-width": 1, "stroke-dasharray": "3 3" }, svg);
+  const dots = CTRL.map(c => el("circle", { r: 4, fill: c.color, stroke: "var(--panel)", "stroke-width": 2 }, svg));
+  charts[id] = { cursor, dots, cy, cx, field, G, unit };
+}
+function attachChartEvents(id) {
+  const svg = $(id);
+  const minuteAt = (ev) => {
+    const ch = charts[id], r = svg.getBoundingClientRect();
+    const x = (ev.clientX - r.left) / r.width * ch.G.w;
+    return { x, m: Math.max(0, Math.min(T_MAX, Math.round((x - ch.G.x0) / (ch.G.x1 - ch.G.x0) * T_MAX))) };
+  };
+  svg.addEventListener("pointerdown", (ev) => { stop(); setTime(minuteAt(ev).m); svg.setPointerCapture(ev.pointerId); });
+  svg.addEventListener("pointermove", (ev) => {
+    const { x, m } = minuteAt(ev), ch = charts[id];
+    if (ev.buttons) setTime(m);
+    if (x < ch.G.x0 || x > ch.G.x1) { hideTip(); return; }
+    showTip(ev, hhmm(m) + ": " + CTRL.map(c => c.name + " " + fmt(fieldOf(DAY.ctrl[c.key].frames[m], ch.field)) + (ch.unit ? " " + ch.unit : "")).join(", "));
+  });
+  svg.addEventListener("pointerleave", hideTip);
+}
+const CHARTS = [["chart-j", "J", ""], ["chart-served", "served", "served"], ["chart-co2", "kg_co2", "kg"]];
+function buildCharts() { CHARTS.forEach(([id, f, u]) => buildChart(id, f, u)); }
+CHARTS.forEach(([id]) => attachChartEvents(id));
+function drawCharts(m) {
+  for (const id in charts) {
+    const ch = charts[id];
+    ch.cursor.setAttribute("x1", ch.cx(m)); ch.cursor.setAttribute("x2", ch.cx(m));
+    CTRL.forEach((c, i) => { ch.dots[i].setAttribute("cx", ch.cx(m)); ch.dots[i].setAttribute("cy", ch.cy(fieldOf(DAY.ctrl[c.key].frames[m], ch.field))); });
+  }
+}
+
+// ---------------------------------------------------------------- fleet table
+$("fleet-note").textContent = "Charge out of " + C + " kWh. The red tick is the " + DATA.b_min + " kWh floor; an aircraft can only take off if it lands with a reserve above it (20 min of cruise plus reaching the nearest other vertiport).";
+const fleet = $("fleet");
+fleet.innerHTML = "<thead><tr><th>Aircraft</th><th>Greedy</th><th>Centralised MILP</th></tr></thead>";
+const tb = document.createElement("tbody"); fleet.appendChild(tb);
+const fleetCells = [];
+for (let a = 0; a < DATA.n_aircraft; a++) {
+  const tr = document.createElement("tr");
+  const th = document.createElement("td"); th.innerHTML = '<span class="num">A' + (a + 1) + '</span>'; tr.appendChild(th);
+  const cells = CTRL.map((c) => {
+    const td = document.createElement("td");
+    td.innerHTML = '<div class="cell"><div class="bar"><i style="background:' + c.color + '"></i><b style="left:' + (100 * DATA.b_min / C) + '%"></b></div><span class="num"></span><span class="state"></span></div>';
+    tr.appendChild(td);
+    return { fill: td.querySelector("i"), num: td.querySelector(".num"), state: td.querySelector(".state") };
+  });
+  tb.appendChild(tr);
+  fleetCells.push(cells);
+}
+function drawFleet(m) {
+  CTRL.forEach((c, i) => {
+    const F = DAY.ctrl[c.key].frames[m];
+    F.ac.forEach((s, a) => {
+      const cell = fleetCells[a][i];
+      cell.fill.style.width = (100 * s[5] / C).toFixed(1) + "%";
+      cell.num.textContent = s[5].toFixed(0) + " kWh";
+      if (s[0] >= 3) cell.state.textContent = s[0] === 4 ? "holding" : (s[6] ? "passenger" : "empty");
+      else cell.state.innerHTML = '<i class="swatch" style="background:' + SITE_COLOR[s[1]] + '"></i>' + STATUS[s[0]] + " " + S[s[1]].name;
+    });
+  });
+}
+
+// ---------------------------------------------------------------- day selector
+DATA.days.forEach((d, i) => {
+  const o = document.createElement("option");
+  o.value = i; o.textContent = d.label + " (" + d.n_requests + " requests)";
+  $("day").appendChild(o);
+});
+function loadDay(i) {
+  DAY = DATA.days[i];
+  window.dayGroups.forEach((hl, k) => hl.setAttribute("opacity", k === i ? 1 : 0));
+  $("eyebrow").textContent = "Air-taxi day replay · " + DAY.label + (i === 0 ? " (data/requests.csv)" : " (generated)") + " · " + S.length + " vertiports · " + DATA.n_aircraft + " aircraft";
+  $("lede").textContent = DAY.n_requests + " requests: " + DAY.n_pre + " pre-booked (known at 07:00) and " + (DAY.n_requests - DAY.n_pre) +
+    " same-day, each with a " + DATA.max_wait + "-minute window. Both controllers run in the same simulator with the same aircraft, batteries, pads and chargers.";
+  const mg = DAY.ctrl.greedy.metrics, mc = DAY.ctrl.central.metrics;
+  $("footnote").textContent = DAY.label + ", end of day: greedy served " + mg.served + " of " + DAY.n_requests + " (" + mg.served_pct.toFixed(0) + "%), J " + fmt(mg.J) +
+    ", " + mg.holding_min + " holding minutes; centralised served " + mc.served + " (" + mc.served_pct.toFixed(0) + "%), J " + fmt(mc.J) + ", " +
+    mc.empty_flights + " empty repositioning flights. Carbon intensity is a placeholder profile until real grid data is added (data/carbon.csv).";
+  buildCharts();
+  setTime(t);
+}
+$("day").addEventListener("change", (e) => loadDay(Number(e.target.value)));
+
+// ---------------------------------------------------------------- time control
+let t = 95, playing = false, last = 0;
+function setTime(v) {
+  t = Math.max(0, Math.min(T_MAX, v));
+  const m = Math.floor(t);
+  $("t").value = m;
+  $("clock").innerHTML = hhmm(m) + "<small>minute " + m + (m >= DATA.day_minutes ? " · after close" : "") + "</small>";
+  CTRL.forEach(c => drawView(c.key, t));
+  drawCharts(m);
+  drawFleet(m);
+}
+function stop() { playing = false; $("play").textContent = "Play"; $("play").setAttribute("aria-pressed", "false"); }
+function loop(ts) {
+  if (!playing) return;
+  const dt = last ? (ts - last) / 1000 : 0; last = ts;
+  const next = t + dt * Number($("speed").value);
+  if (next >= T_MAX) { setTime(T_MAX); stop(); return; }
+  setTime(next);
+  requestAnimationFrame(loop);
+}
+$("play").addEventListener("click", () => {
+  if (playing) { stop(); return; }
+  if (t >= T_MAX) setTime(0);
+  playing = true; last = 0; $("play").textContent = "Pause"; $("play").setAttribute("aria-pressed", "true");
+  requestAnimationFrame(loop);
+});
+$("t").max = T_MAX;
+$("t").addEventListener("input", (e) => { stop(); setTime(Number(e.target.value)); });
+document.querySelectorAll("[data-jump]").forEach(b => b.addEventListener("click", () => { stop(); setTime(Number(b.dataset.jump)); }));
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+  if (e.code === "Space") { e.preventDefault(); $("play").click(); }
+});
+
+// ---------------------------------------------------------------- tooltips
+const tip = $("tip");
+function showTip(ev, text) { tip.textContent = text; tip.hidden = false;
+  const x = Math.min(window.innerWidth - tip.offsetWidth - 8, ev.clientX + 14); tip.style.left = Math.max(8, x) + "px"; tip.style.top = (ev.clientY + 14) + "px"; }
+function hideTip() { tip.hidden = true; }
+document.addEventListener("pointermove", (ev) => {
+  if (ev.target.closest && ev.target.closest(".chart svg:not(#days-chart)")) return;
+  const n = ev.target.closest && ev.target.closest("[data-tip]");
+  if (n) showTip(ev, n.dataset.tip); else hideTip();
+});
+
+loadDay(0);
+</script>

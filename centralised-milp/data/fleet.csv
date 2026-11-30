@@ -1,0 +1,7 @@
+aircraft_id,start_site,start_charge,battery_kwh
+1,HUB,0.71,150
+2,HUB,0.88,150
+3,HUB,0.79,150
+4,C1,0.85,150
+5,C2,0.73,150
+6,C3,0.67,150
