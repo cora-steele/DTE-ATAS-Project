@@ -1,0 +1,171 @@
+==================== demand
+Expected requests per day: 59.9 (35.9 pre-booked + 24.0 same-day), W = 15 min for all
+Expected hub->city share of airport trips: 08:00-09:00 0.59, 16:30-17:30 0.41, whole day 0.50
+actual day: 61 requests, 36 pre-booked, by direction {'hub->city': 29, 'city<->city': 10, 'city->hub': 22}
+seed 1: 57 requests, 36 pre-booked, by direction {'hub->city': 26, 'city->hub': 23, 'city<->city': 8}
+seed 2: 56 requests, 36 pre-booked, by direction {'hub->city': 30, 'city<->city': 10, 'city->hub': 16}
+seed 3: 52 requests, 36 pre-booked, by direction {'city<->city': 10, 'hub->city': 19, 'city->hub': 23}
+saved results/demand_per_hour.png
+==================== greedy
+greedy seed 1: served 34/57 (59.6%), pre-booked 52.8%, on-demand 71.4%, avg wait 2.6 min, S 1468, empty flights 0 (11% of km), grid 1657 kWh, 312.4 kg CO2 (9.19 kg/pax, 0.189 kg/kWh), holding 230 min, diversions 5, min landing margin 0.2 kWh, refused batt/pad/turn/other 0/0/0/0, end battery 137 kWh
+greedy seed 2: served 34/56 (60.7%), pre-booked 63.9%, on-demand 55.0%, avg wait 1.5 min, S 1372, empty flights 0 (0% of km), grid 1229 kWh, 255.0 kg CO2 (7.50 kg/pax, 0.207 kg/kWh), holding 0 min, diversions 0, min landing margin 95.6 kWh, refused batt/pad/turn/other 0/0/0/0, end battery 150 kWh
+greedy seed 3: served 34/52 (65.4%), pre-booked 69.4%, on-demand 56.2%, avg wait 1.3 min, S 1123, empty flights 0 (0% of km), grid 1201 kWh, 245.3 kg CO2 (7.22 kg/pax, 0.204 kg/kWh), holding 0 min, diversions 0, min landing margin 95.7 kWh, refused batt/pad/turn/other 0/0/0/0, end battery 150 kWh
+==================== eval
+ran 10 days x 2 controllers in 217 s
+
+metric (mean +/- sd over days)                          greedy            central (mu=2)
+----------------------------------------------------------------------------------------
+served %                                          59.8 +/- 5.4              88.9 +/- 3.7
+pre-booked served %                               62.5 +/- 8.4              93.9 +/- 5.4
+same-day served %                                 56.0 +/- 5.5              81.0 +/- 7.8
+average wait (min)                               1.36 +/- 0.67             3.69 +/- 0.52
+service cost S (waiting-min)                      1526 +/- 304               614 +/- 178
+empty flights per day                              0.0 +/- 0.0              16.4 +/- 4.4
+empty km share                                 0.022 +/- 0.028           0.222 +/- 0.049
+grid kWh per day                                  1373 +/- 141              1763 +/- 194
+grid kWh per passenger                            38.1 +/- 5.5              32.6 +/- 2.2
+kg CO2 per day                                  269.4 +/- 27.4            289.4 +/- 39.3
+kg CO2 per passenger                             7.48 +/- 1.07             5.34 +/- 0.50
+kg CO2 per pax (battery-adjusted)                7.48 +/- 1.07             5.89 +/- 0.51
+kg CO2 per kWh (charge timing)                 0.196 +/- 0.003           0.164 +/- 0.007
+mean battery at end (kWh)                            148 +/- 6                  88 +/- 8
+holding minutes                                  57.3 +/- 57.1               0.4 +/- 0.7
+diversions                                         1.0 +/- 1.2               0.0 +/- 0.0
+landings below floor                               0.0 +/- 0.0               0.0 +/- 0.0
+lowest landing margin (kWh)                      41.0 +/- 46.7              60.8 +/- 0.4
+departures refused (battery)                       0.0 +/- 0.0               0.0 +/- 0.0
+solve time per plan, mean (s)                                -             0.30 +/- 0.03
+solve time per plan, max (s)                                 -             1.72 +/- 0.74
+MIP gap per plan, mean                                       -         0.0060 +/- 0.0012
+plans with gap > 5%                                          -               0.0 +/- 0.0
+plans hitting time limit                                     -               0.1 +/- 0.3
+solver failures (no solution)                                -               0.0 +/- 0.0
+
+Hindsight bound (perfect knowledge, no battery/pad/stand/charger limits): served % <= 96.3 +/- 3.7
+
+per day: seed, requests, greedy served %, central served %, bound %, central plans / time-limit / failures
+  101   70   61.4   90.0   96.7   152 / 0 / 0
+  102   54   66.7   92.6  100.0   152 / 0 / 0
+  103   57   63.2   94.7   97.4   152 / 0 / 0
+  104   66   51.5   83.3   90.9   152 / 0 / 0
+  105   52   61.5   90.4  100.0   152 / 0 / 0
+  106   53   54.7   92.5   99.1   152 / 0 / 0
+  107   62   58.1   88.7   96.8   152 / 1 / 0
+  108   66   65.2   86.4   98.5   152 / 0 / 0
+  109   61   63.9   85.2   93.4   152 / 0 / 0
+  110   69   52.2   85.5   89.9   152 / 0 / 0
+
+Actual day (data/requests.csv, 61 requests):
+metric (mean +/- sd over days)                          greedy            central (mu=2)
+----------------------------------------------------------------------------------------
+served %                                          52.5 +/- 0.0              88.5 +/- 0.0
+pre-booked served %                               55.6 +/- 0.0              97.2 +/- 0.0
+same-day served %                                 48.0 +/- 0.0              76.0 +/- 0.0
+average wait (min)                               0.91 +/- 0.00             4.02 +/- 0.00
+service cost S (waiting-min)                        1769 +/- 0                 637 +/- 0
+empty flights per day                              0.0 +/- 0.0              24.0 +/- 0.0
+empty km share                                 0.059 +/- 0.000           0.314 +/- 0.000
+grid kWh per day                                    1504 +/- 0                1995 +/- 0
+grid kWh per passenger                            47.0 +/- 0.0              36.9 +/- 0.0
+kg CO2 per day                                   274.8 +/- 0.0             322.4 +/- 0.0
+kg CO2 per passenger                             8.59 +/- 0.00             5.97 +/- 0.00
+kg CO2 per pax (battery-adjusted)                8.59 +/- 0.00             6.62 +/- 0.00
+kg CO2 per kWh (charge timing)                 0.183 +/- 0.000           0.162 +/- 0.000
+mean battery at end (kWh)                            150 +/- 0                  84 +/- 0
+holding minutes                                  164.0 +/- 0.0               0.0 +/- 0.0
+diversions                                         3.0 +/- 0.0               0.0 +/- 0.0
+landings below floor                               0.0 +/- 0.0               0.0 +/- 0.0
+lowest landing margin (kWh)                        0.2 +/- 0.0              60.5 +/- 0.0
+departures refused (battery)                       0.0 +/- 0.0               0.0 +/- 0.0
+solve time per plan, mean (s)                                -             0.29 +/- 0.00
+solve time per plan, max (s)                                 -             1.39 +/- 0.00
+MIP gap per plan, mean                                       -         0.0058 +/- 0.0000
+plans with gap > 5%                                          -               0.0 +/- 0.0
+plans hitting time limit                                     -               0.0 +/- 0.0
+solver failures (no solution)                                -               0.0 +/- 0.0
+  hindsight bound: served % <= 98.4
+
+central serves at least as many as greedy on 10 of 10 days
+saved results/eval.json
+saved results/eval_metrics.png
+saved results/timeline_day.png
+==================== sweep
+ran 40 central days in 639 s
+
+metric (mean +/- sd over days)                            mu=0                      mu=1                      mu=2                      mu=5
+--------------------------------------------------------------------------------------------------------------------------------------------
+served %                                          89.1 +/- 3.5              89.2 +/- 4.1              88.9 +/- 3.7              80.6 +/- 5.0
+pre-booked served %                               94.2 +/- 5.0              94.4 +/- 5.6              93.9 +/- 5.4              85.0 +/- 6.3
+same-day served %                                 81.1 +/- 4.0              81.0 +/- 8.2              81.0 +/- 7.8              73.4 +/- 6.5
+average wait (min)                               3.43 +/- 0.76             3.72 +/- 0.41             3.69 +/- 0.52             3.24 +/- 0.35
+service cost S (waiting-min)                       596 +/- 182               610 +/- 197               614 +/- 178               878 +/- 239
+empty flights per day                             24.8 +/- 3.3              16.9 +/- 3.6              16.4 +/- 4.4              11.1 +/- 3.2
+empty km share                                 0.314 +/- 0.028           0.229 +/- 0.042           0.222 +/- 0.049           0.167 +/- 0.034
+grid kWh per day                                  2284 +/- 164              1769 +/- 148              1763 +/- 194              1417 +/- 151
+grid kWh per passenger                            42.3 +/- 2.8              32.7 +/- 1.7              32.6 +/- 2.2              28.9 +/- 1.2
+kg CO2 per day                                  433.8 +/- 35.1            290.9 +/- 30.5            289.4 +/- 39.3            226.4 +/- 25.9
+kg CO2 per passenger                             8.03 +/- 0.63             5.37 +/- 0.38             5.34 +/- 0.50             4.62 +/- 0.27
+kg CO2 per pax (battery-adjusted)                8.03 +/- 0.62             5.96 +/- 0.40             5.89 +/- 0.51             5.33 +/- 0.28
+kg CO2 per kWh (charge timing)                 0.190 +/- 0.005           0.164 +/- 0.007           0.164 +/- 0.007           0.160 +/- 0.007
+mean battery at end (kWh)                            130 +/- 7                  86 +/- 7                  88 +/- 8                  84 +/- 5
+holding minutes                                    0.1 +/- 0.3               0.2 +/- 0.4               0.4 +/- 0.7               0.1 +/- 0.3
+diversions                                         0.0 +/- 0.0               0.0 +/- 0.0               0.0 +/- 0.0               0.0 +/- 0.0
+landings below floor                               0.0 +/- 0.0               0.0 +/- 0.0               0.0 +/- 0.0               0.0 +/- 0.0
+lowest landing margin (kWh)                       63.7 +/- 2.5              60.6 +/- 0.3              60.8 +/- 0.4              60.7 +/- 0.5
+departures refused (battery)                       0.0 +/- 0.0               0.0 +/- 0.0               0.0 +/- 0.0               0.0 +/- 0.0
+solve time per plan, mean (s)                    1.05 +/- 0.10             0.32 +/- 0.03             0.30 +/- 0.03             0.28 +/- 0.03
+solve time per plan, max (s)                     3.01 +/- 0.01             1.60 +/- 0.48             1.69 +/- 0.68             2.02 +/- 0.96
+MIP gap per plan, mean                       0.0077 +/- 0.0013         0.0061 +/- 0.0012         0.0060 +/- 0.0012         0.0061 +/- 0.0017
+plans with gap > 5%                                0.6 +/- 0.8               0.0 +/- 0.0               0.0 +/- 0.0               0.3 +/- 0.9
+plans hitting time limit                           5.6 +/- 3.3               0.0 +/- 0.0               0.1 +/- 0.3               0.5 +/- 1.3
+solver failures (no solution)                      0.0 +/- 0.0               0.0 +/- 0.0               0.0 +/- 0.0               0.0 +/- 0.0
+saved results/mu_sweep.json
+saved results/mu_sweep.png
+==================== eps
+/Users/vj25495/Documents/MILP/DTE-ATAS-Project/centralised-milp/.venv/lib/python3.9/site-packages/numpy/_core/_methods.py:185: RuntimeWarning: invalid value encountered in subtract
+  x = asanyarray(arr - arrmean)
+ran 50 central days in 5985 s
+
+metric (mean +/- sd over days)                  two-step eps=0           two-step eps=10           two-step eps=30           two-step eps=60             weighted mu=2
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+served %                                          89.1 +/- 3.3              88.4 +/- 4.8              87.8 +/- 4.0              71.5 +/- 4.8              88.9 +/- 3.7
+pre-booked served %                               94.4 +/- 4.7              92.8 +/- 5.3              92.5 +/- 5.6              75.3 +/- 4.6              93.9 +/- 5.4
+same-day served %                                 80.8 +/- 5.2              81.8 +/- 5.8              80.0 +/- 7.7              66.0 +/- 7.9              81.0 +/- 7.8
+average wait (min)                               3.54 +/- 0.75             3.90 +/- 0.58             5.18 +/- 0.75             4.43 +/- 0.50             3.69 +/- 0.52
+service cost S (waiting-min)                       602 +/- 193               648 +/- 232               733 +/- 196              1242 +/- 260               614 +/- 178
+empty flights per day                             24.7 +/- 4.1              18.1 +/- 3.6              16.4 +/- 4.1              11.1 +/- 3.2              16.4 +/- 4.4
+empty km share                                 0.299 +/- 0.037           0.240 +/- 0.042           0.222 +/- 0.042           0.186 +/- 0.038           0.222 +/- 0.049
+grid kWh per day                                  2093 +/- 175              1764 +/- 161              1682 +/- 186              1297 +/- 151              1763 +/- 194
+grid kWh per passenger                            38.7 +/- 2.3              32.8 +/- 1.9              31.5 +/- 2.0              29.9 +/- 2.1              32.6 +/- 2.2
+kg CO2 per day                                  362.0 +/- 38.3            296.2 +/- 34.4            280.2 +/- 37.1            214.3 +/- 28.7            289.4 +/- 39.3
+kg CO2 per passenger                             6.69 +/- 0.52             5.51 +/- 0.45             5.24 +/- 0.44             4.93 +/- 0.45             5.34 +/- 0.50
+kg CO2 per pax (battery-adjusted)                6.92 +/- 0.56             6.18 +/- 0.47             5.97 +/- 0.44             5.61 +/- 0.43             5.89 +/- 0.51
+kg CO2 per kWh (charge timing)                 0.173 +/- 0.006           0.168 +/- 0.007           0.166 +/- 0.007           0.165 +/- 0.005           0.164 +/- 0.007
+mean battery at end (kWh)                            104 +/- 8                  83 +/- 4                  80 +/- 2                  89 +/- 5                  88 +/- 8
+holding minutes                                    0.1 +/- 0.3               0.3 +/- 0.5               0.5 +/- 1.0               0.2 +/- 0.6               0.4 +/- 0.7
+diversions                                         0.0 +/- 0.0               0.0 +/- 0.0               0.0 +/- 0.0               0.0 +/- 0.0               0.0 +/- 0.0
+landings below floor                               0.0 +/- 0.0               0.0 +/- 0.0               0.0 +/- 0.0               0.0 +/- 0.0               0.0 +/- 0.0
+lowest landing margin (kWh)                       60.9 +/- 0.3              60.7 +/- 0.4              60.6 +/- 0.3              60.9 +/- 0.5              60.8 +/- 0.4
+departures refused (battery)                       0.0 +/- 0.0               0.0 +/- 0.0               0.0 +/- 0.0               0.0 +/- 0.0               0.0 +/- 0.0
+solve time per plan, mean (s)                    1.76 +/- 0.23            6.76 +/- 10.32            8.91 +/- 12.06             1.42 +/- 0.10             0.21 +/- 0.02
+solve time per plan, max (s)                     5.86 +/- 0.42        663.54 +/- 1389.45        993.10 +/- 1592.27             3.92 +/- 0.27             1.17 +/- 0.52
+MIP gap per plan, mean                       0.0166 +/- 0.0041               inf +/- nan               inf +/- nan         0.0163 +/- 0.0040         0.0059 +/- 0.0011
+plans with gap > 5%                                4.5 +/- 3.2             11.6 +/- 14.9             11.9 +/- 13.5               4.2 +/- 2.8               0.0 +/- 0.0
+plans hitting time limit                           9.4 +/- 4.9             23.0 +/- 18.4             21.2 +/- 18.9               6.3 +/- 2.8               0.0 +/- 0.0
+solver failures (no solution)                      0.0 +/- 0.0               0.0 +/- 0.0               0.0 +/- 0.0               0.0 +/- 0.0               0.0 +/- 0.0
+objective J = S + 2 kg CO2 (adj.)                 1352 +/- 254              1312 +/- 275              1372 +/- 239              1730 +/- 284              1253 +/- 222
+saved results/eps_sweep.json
+saved results/eps_sweep.png
+==================== replay
+Actual day greedy J   2319 (served 32)   central J   1352 (served 54)
+Day 1      greedy J   2192 (served 43)   central J   1414 (served 63)
+Day 2      greedy J   1659 (served 36)   central J    997 (served 50)
+Day 3      greedy J   1743 (served 36)   central J   1050 (served 54)
+Day 4      greedy J   2583 (served 34)   central J   1417 (served 55)
+Day 5      greedy J   1655 (served 32)   central J    957 (served 47)
+Day 6      greedy J   2021 (served 29)   central J   1058 (served 49)
+Day 7      greedy J   2172 (served 36)   central J   1328 (served 55)
+Day 8      greedy J   2076 (served 43)   central J   1573 (served 57)
+Day 9      greedy J   1930 (served 39)   central J   1260 (served 52)
+Day 10     greedy J   2622 (served 36)   central J   1476 (served 59)
+saved results/air_taxi_replay.html (4115 kB)

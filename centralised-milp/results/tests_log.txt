@@ -1,0 +1,92 @@
+T0 constraint IDs in airtaxi_model.py
+  [PASS] C1 present in a comment (1 mentions)
+  [PASS] C2 present in a comment (2 mentions)
+  [PASS] C3 present in a comment (1 mentions)
+  [PASS] C4 present in a comment (1 mentions)
+  [PASS] C5 present in a comment (1 mentions)
+  [PASS] C6 present in a comment (1 mentions)
+  [PASS] C7 present in a comment (1 mentions)
+  [PASS] C8 present in a comment (1 mentions)
+  [PASS] C9 present in a comment (2 mentions)
+  [PASS] C10 present in a comment (1 mentions)
+  [PASS] C11 present in a comment (1 mentions)
+  [PASS] C12 present in a comment (1 mentions)
+  [PASS] C13 present in a comment (1 mentions)
+  [PASS] C14 present in a comment (2 mentions)
+T1 sanity check
+Sanity check, 20 km trip:
+  flight time tau = 9 min (expect about 9)
+  energy E = 22.0 kWh = 12.0 hover + 10.0 cruise (expect about 22 = 12 + 10)
+  recharge time at 300 kW x eta 0.92 = 4.8 min (expect about 5)
+  OK
+  [PASS] tau, E, R sanity 
+T2 one literal snapshot (now = 60), checked constraint by constraint
+  status Optimal, 0.61 s, gap 0.0172, 1627 vars (820 integer), 3728 rows
+  rows per constraint: {'C1': 5, 'C3': 125, 'C4': 270, 'C5': 2100, 'C6': 90, 'C7': 180, 'C8': 270, 'C10': 70, 'C11': 90, 'C12': 90, 'C13': 90, 'EXP1': 174, 'EXP2': 174}
+    aircraft 0 flies HUB -> C4 at minute 60, battery 140.0 kWh, carrying [3]
+    aircraft 2 flies C1 -> HUB at minute 70, battery 95.8 kWh, carrying [1]
+    aircraft 0 flies C4 -> HUB at minute 82, battery 116.7 kWh, carrying [4]
+    declined: [0, 2]
+  [PASS] snapshot C1 
+  [PASS] snapshot C2 
+  [PASS] snapshot C3 
+  [PASS] snapshot C4 
+  [PASS] snapshot C5 
+  [PASS] snapshot C6 
+  [PASS] snapshot C7 
+  [PASS] snapshot C8 
+  [PASS] snapshot C9 
+  [PASS] snapshot C10 
+  [PASS] snapshot C11 
+  [PASS] snapshot C12 
+  [PASS] snapshot C13 
+  [PASS] snapshot C14 
+  [PASS] snapshot: pre-booked request 4 never planned before it is ready 
+  [PASS] snapshot: request 5 (ready after the horizon) left for a later plan 
+  crowded C1: status Time limit reached, departures (minute, aircraft, to) [(69, 2, 'HUB'), (89, 2, 'C1')], declined [0, 1, 2]
+  [PASS] crowded C1 
+  [PASS] crowded C2 
+  [PASS] crowded C3 
+  [PASS] crowded C4 
+  [PASS] crowded C5 
+  [PASS] crowded C6 
+  [PASS] crowded C7 
+  [PASS] crowded C8 
+  [PASS] crowded C9 
+  [PASS] crowded C10 
+  [PASS] crowded C11 
+  [PASS] crowded C12 
+  [PASS] crowded C13 
+  [PASS] crowded C14 
+  [PASS] crowded: 1-pad C1 launches at most one per minute [69]
+  [PASS] crowded: at most 1 aircraft on the C1 charger (max 1.00)
+T3 demand = 0 (60 min, start battery 60 kWh)
+  [PASS] mu=2: no flights (0 flights)
+  [PASS] mu=2: batteries never go down (charged 0.0 kWh, end mean 60.0 kWh)
+  [PASS] mu=2: every plan solved (12 plans)
+  [PASS] mu=0: no flights (0 flights)
+  [PASS] mu=0: batteries never go down (charged 237.3 kWh, end mean 139.1 kWh)
+  [PASS] mu=0: every plan solved (12 plans)
+T4 one aircraft, one request (re-plan every minute)
+  [PASS] aircraft already at origin (departs 3, expected 3, flights 1)
+  [PASS] pre-booked, must reposition first (9 min flight + turnaround) (departs 19, expected 19, flights 2)
+  [PASS] same-day 'go now', no aircraft there: 19 min > W -> declined (departs None, expected None, flights 0)
+  [PASS] same-day booked 25 min ahead: repositions in time (departs 30, expected 30, flights 2)
+  [PASS] low battery: charge 6 min first (70 kWh -> 95.8 needed) (departs 6, expected 6, flights 1)
+T5 tiny day, literal model (dt 1, H 30, re-plan 5) vs greedy
+  greedy  seed 1: served 17/29 (58.6%), pre-booked 64.7%, on-demand 50.0%, avg wait 0.4 min, S 727, empty flights 0 (0% of km), grid 506 kWh, 97.0 kg CO2 (5.71 kg/pax, 0.192 kg/kWh), holding 0 min, diversions 0, min landing margin 111.7 kWh, refused batt/pad/turn/other 0/0/0/0, end battery 150 kWh
+  central seed 1: served 26/29 (89.7%), pre-booked 94.1%, on-demand 83.3%, avg wait 1.0 min, S 207, empty flights 9 (28% of km), grid 773 kWh, 128.9 kg CO2 (4.96 kg/pax, 0.167 kg/kWh), holding 0 min, diversions 0, min landing margin 61.6 kWh, refused batt/pad/turn/other 0/0/0/0, end battery 98 kWh
+  central solver: 152 plans, mean 0.32 s, max 1.85 s, mean gap 0.0063, gap > 5%: 0, time limit hits 0, failures 0
+  [PASS] seed 1: no departure refused for battery / reserve 
+  [PASS] seed 1: zero diversions, zero landings below floor 
+  [PASS] seed 1: every plan has a solution 
+  [PASS] seed 1: central serves at least as many as greedy (26 vs 17)
+  greedy  seed 2: served 16/24 (66.7%), pre-booked 68.8%, on-demand 62.5%, avg wait 1.4 min, S 502, empty flights 0 (0% of km), grid 478 kWh, 97.2 kg CO2 (6.07 kg/pax, 0.203 kg/kWh), holding 0 min, diversions 0, min landing margin 111.7 kWh, refused batt/pad/turn/other 0/0/0/0, end battery 150 kWh
+  central seed 2: served 20/24 (83.3%), pre-booked 87.5%, on-demand 75.0%, avg wait 1.0 min, S 260, empty flights 7 (29% of km), grid 657 kWh, 100.2 kg CO2 (5.01 kg/pax, 0.152 kg/kWh), holding 0 min, diversions 0, min landing margin 60.6 kWh, refused batt/pad/turn/other 0/0/0/0, end battery 120 kWh
+  central solver: 152 plans, mean 0.30 s, max 1.56 s, mean gap 0.0061, gap > 5%: 0, time limit hits 0, failures 0
+  [PASS] seed 2: no departure refused for battery / reserve 
+  [PASS] seed 2: zero diversions, zero landings below floor 
+  [PASS] seed 2: every plan has a solution 
+  [PASS] seed 2: central serves at least as many as greedy (20 vs 16)
+
+66 checks, 0 failed
