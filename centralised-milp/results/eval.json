@@ -1,0 +1,7519 @@
+{
+ "cfg": {
+  "dt": 5,
+  "H": 50,
+  "replan": 5,
+  "mu": 2.0
+ },
+ "seeds": [
+  101,
+  102,
+  103,
+  104,
+  105,
+  106,
+  107,
+  108,
+  109,
+  110
+ ],
+ "greedy": [
+  {
+   "n_req": 70,
+   "served": 43,
+   "n_pre": 36,
+   "pre_served": 23,
+   "od_served": 20,
+   "wait_sum": 40.0,
+   "S": 1660.0,
+   "flights": 43,
+   "empty_flights": 0,
+   "km": 1084.2402591286625,
+   "empty_km": 0.0,
+   "grid_kwh": 1382.1957930047092,
+   "kg_co2": 266.174156517852,
+   "holding_min": 4,
+   "diversions": 0,
+   "landings_below_floor": 0,
+   "min_landing_margin_kwh": 95.91889496346207,
+   "refused_battery": 0,
+   "refused_pad": 1,
+   "refused_turn": 0,
+   "refused_other": 0,
+   "served_pct": 61.42857142857143,
+   "pre_served_pct": 63.888888888888886,
+   "od_served_pct": 58.8235294117647,
+   "avg_wait_min": 0.9302325581395349,
+   "empty_km_share": 0.0,
+   "grid_kwh_per_pax": 32.14408820941184,
+   "kg_co2_per_pax": 6.1900966632058605,
+   "kg_co2_per_kwh": 0.19257340954513028,
+   "end_battery_mean_kwh": 150.0,
+   "kg_co2_adj": 266.174156517852,
+   "kg_co2_adj_per_pax": 6.1900966632058605,
+   "wall_s": 0.013175010681152344,
+   "seed": 101,
+   "controller": "greedy",
+   "mu": 0.0,
+   "objective": "-",
+   "eps": null,
+   "J": 2192.348313035704
+  },
+  {
+   "n_req": 54,
+   "served": 36,
+   "n_pre": 36,
+   "pre_served": 27,
+   "od_served": 9,
+   "wait_sum": 76.0,
+   "S": 1156.0,
+   "flights": 36,
+   "empty_flights": 0,
+   "km": 999.3701345869441,
+   "empty_km": 21.185428954826474,
+   "grid_kwh": 1265.2764872728558,
+   "kg_co2": 251.50402387816817,
+   "holding_min": 63,
+   "diversions": 1,
+   "landings_below_floor": 0,
+   "min_landing_margin_kwh": 0.8693009975549728,
+   "refused_battery": 0,
+   "refused_pad": 1,
+   "refused_turn": 0,
+   "refused_other": 0,
+   "served_pct": 66.66666666666667,
+   "pre_served_pct": 75.0,
+   "od_served_pct": 50.0,
+   "avg_wait_min": 2.111111111111111,
+   "empty_km_share": 0.021198781333987688,
+   "grid_kwh_per_pax": 35.146569090912664,
+   "kg_co2_per_pax": 6.986222885504671,
+   "kg_co2_per_kwh": 0.1987739647484112,
+   "end_battery_mean_kwh": 131.47821683292582,
+   "kg_co2_adj": 251.50402387816817,
+   "kg_co2_adj_per_pax": 6.986222885504671,
+   "wall_s": 0.01204991340637207,
+   "seed": 102,
+   "controller": "greedy",
+   "mu": 0.0,
+   "objective": "-",
+   "eps": null,
+   "J": 1659.0080477563363
+  },
+  {
+   "n_req": 57,
+   "served": 36,
+   "n_pre": 36,
+   "pre_served": 23,
+   "od_served": 13,
+   "wait_sum": 20.0,
+   "S": 1280.0,
+   "flights": 36,
+   "empty_flights": 0,
+   "km": 947.3233163646958,
+   "empty_km": 0.0,
+   "grid_kwh": 1207.7844110677697,
+   "kg_co2": 231.5205731609912,
+   "holding_min": 0,
+   "diversions": 0,
+   "landings_below_floor": 0,
+   "min_landing_margin_kwh": 95.91889496346207,
+   "refused_battery": 0,
+   "refused_pad": 0,
+   "refused_turn": 0,
+   "refused_other": 0,
+   "served_pct": 63.1578947368421,
+   "pre_served_pct": 63.888888888888886,
+   "od_served_pct": 61.904761904761905,
+   "avg_wait_min": 0.5555555555555556,
+   "empty_km_share": 0.0,
+   "grid_kwh_per_pax": 33.549566974104714,
+   "kg_co2_per_pax": 6.431127032249756,
+   "kg_co2_per_kwh": 0.19169031413173324,
+   "end_battery_mean_kwh": 150.0,
+   "kg_co2_adj": 231.5205731609912,
+   "kg_co2_adj_per_pax": 6.431127032249756,
+   "wall_s": 0.01248311996459961,
+   "seed": 103,
+   "controller": "greedy",
+   "mu": 0.0,
+   "objective": "-",
+   "eps": null,
+   "J": 1743.0411463219825
+  },
+  {
+   "n_req": 66,
+   "served": 34,
+   "n_pre": 36,
+   "pre_served": 18,
+   "od_served": 16,
+   "wait_sum": 50.0,
+   "S": 1970.0,
+   "flights": 34,
+   "empty_flights": 0,
+   "km": 1010.0300789465837,
+   "empty_km": 50.53397372065649,
+   "grid_kwh": 1556.5027979303559,
+   "kg_co2": 306.3869490107838,
+   "holding_min": 149,
+   "diversions": 3,
+   "landings_below_floor": 0,
+   "min_landing_margin_kwh": 0.15534209311449132,
+   "refused_battery": 0,
+   "refused_pad": 0,
+   "refused_turn": 0,
+   "refused_other": 0,
+   "served_pct": 51.515151515151516,
+   "pre_served_pct": 50.0,
+   "od_served_pct": 53.333333333333336,
+   "avg_wait_min": 1.4705882352941178,
+   "empty_km_share": 0.050032147333039005,
+   "grid_kwh_per_pax": 45.77949405677517,
+   "kg_co2_per_pax": 9.011380853258347,
+   "kg_co2_per_kwh": 0.19684317266771323,
+   "end_battery_mean_kwh": 146.57792243710585,
+   "kg_co2_adj": 306.3869490107838,
+   "kg_co2_adj_per_pax": 9.011380853258347,
+   "wall_s": 0.012472152709960938,
+   "seed": 104,
+   "controller": "greedy",
+   "mu": 0.0,
+   "objective": "-",
+   "eps": null,
+   "J": 2582.7738980215677
+  },
+  {
+   "n_req": 52,
+   "served": 32,
+   "n_pre": 36,
+   "pre_served": 23,
+   "od_served": 9,
+   "wait_sum": 6.0,
+   "S": 1206.0,
+   "flights": 32,
+   "empty_flights": 0,
+   "km": 870.8647960301711,
+   "empty_km": 0.0,
+   "grid_kwh": 1114.0569543642246,
+   "kg_co2": 224.3885242203894,
+   "holding_min": 0,
+   "diversions": 0,
+   "landings_below_floor": 0,
+   "min_landing_margin_kwh": 95.91889496346207,
+   "refused_battery": 0,
+   "refused_pad": 0,
+   "refused_turn": 0,
+   "refused_other": 0,
+   "served_pct": 61.53846153846154,
+   "pre_served_pct": 63.888888888888886,
+   "od_served_pct": 56.25,
+   "avg_wait_min": 0.1875,
+   "empty_km_share": 0.0,
+   "grid_kwh_per_pax": 34.81427982388202,
+   "kg_co2_per_pax": 7.012141381887169,
+   "kg_co2_per_kwh": 0.20141566671377634,
+   "end_battery_mean_kwh": 150.0,
+   "kg_co2_adj": 224.3885242203894,
+   "kg_co2_adj_per_pax": 7.012141381887169,
+   "wall_s": 0.012732267379760742,
+   "seed": 105,
+   "controller": "greedy",
+   "mu": 0.0,
+   "objective": "-",
+   "eps": null,
+   "J": 1654.7770484407788
+  },
+  {
+   "n_req": 53,
+   "served": 29,
+   "n_pre": 36,
+   "pre_served": 18,
+   "od_served": 11,
+   "wait_sum": 29.0,
+   "S": 1469.0,
+   "flights": 29,
+   "empty_flights": 0,
+   "km": 863.2450030671628,
+   "empty_km": 68.13469664311035,
+   "grid_kwh": 1425.133153840851,
+   "kg_co2": 276.2257351457779,
+   "holding_min": 145,
+   "diversions": 3,
+   "landings_below_floor": 0,
+   "min_landing_margin_kwh": 0.49185702906612505,
+   "refused_battery": 0,
+   "refused_pad": 1,
+   "refused_turn": 0,
+   "refused_other": 0,
+   "served_pct": 54.716981132075475,
+   "pre_served_pct": 50.0,
+   "od_served_pct": 64.70588235294117,
+   "avg_wait_min": 1.0,
+   "empty_km_share": 0.07892857346526602,
+   "grid_kwh_per_pax": 49.14252254623624,
+   "kg_co2_per_pax": 9.52502534985441,
+   "kg_co2_per_kwh": 0.19382450994233544,
+   "end_battery_mean_kwh": 150.0,
+   "kg_co2_adj": 276.2257351457779,
+   "kg_co2_adj_per_pax": 9.52502534985441,
+   "wall_s": 0.013335943222045898,
+   "seed": 106,
+   "controller": "greedy",
+   "mu": 0.0,
+   "objective": "-",
+   "eps": null,
+   "J": 2021.4514702915558
+  },
+  {
+   "n_req": 62,
+   "served": 36,
+   "n_pre": 36,
+   "pre_served": 23,
+   "od_served": 13,
+   "wait_sum": 69.0,
+   "S": 1629.0,
+   "flights": 36,
+   "empty_flights": 0,
+   "km": 922.9660437764716,
+   "empty_km": 0.0,
+   "grid_kwh": 1361.938067269823,
+   "kg_co2": 271.43530146546976,
+   "holding_min": 77,
+   "diversions": 0,
+   "landings_below_floor": 0,
+   "min_landing_margin_kwh": 30.577671046557242,
+   "refused_battery": 0,
+   "refused_pad": 0,
+   "refused_turn": 0,
+   "refused_other": 0,
+   "served_pct": 58.064516129032256,
+   "pre_served_pct": 63.888888888888886,
+   "od_served_pct": 50.0,
+   "avg_wait_min": 1.9166666666666667,
+   "empty_km_share": 0.0,
+   "grid_kwh_per_pax": 37.831612979717306,
+   "kg_co2_per_pax": 7.539869485151938,
+   "kg_co2_per_kwh": 0.1993007670382517,
+   "end_battery_mean_kwh": 150.0,
+   "kg_co2_adj": 271.43530146546976,
+   "kg_co2_adj_per_pax": 7.539869485151938,
+   "wall_s": 0.011805057525634766,
+   "seed": 107,
+   "controller": "greedy",
+   "mu": 0.0,
+   "objective": "-",
+   "eps": null,
+   "J": 2171.8706029309396
+  },
+  {
+   "n_req": 66,
+   "served": 43,
+   "n_pre": 36,
+   "pre_served": 26,
+   "od_served": 17,
+   "wait_sum": 85.0,
+   "S": 1465.0,
+   "flights": 43,
+   "empty_flights": 0,
+   "km": 1346.4392338560888,
+   "empty_km": 0.0,
+   "grid_kwh": 1535.5648010087473,
+   "kg_co2": 305.260436778659,
+   "holding_min": 9,
+   "diversions": 0,
+   "landings_below_floor": 0,
+   "min_landing_margin_kwh": 88.72056128117434,
+   "refused_battery": 0,
+   "refused_pad": 0,
+   "refused_turn": 0,
+   "refused_other": 0,
+   "served_pct": 65.15151515151516,
+   "pre_served_pct": 72.22222222222223,
+   "od_served_pct": 56.666666666666664,
+   "avg_wait_min": 1.9767441860465116,
+   "empty_km_share": 0.0,
+   "grid_kwh_per_pax": 35.71080932578482,
+   "kg_co2_per_pax": 7.099079925085094,
+   "kg_co2_per_kwh": 0.19879358824722118,
+   "end_battery_mean_kwh": 150.0,
+   "kg_co2_adj": 305.260436778659,
+   "kg_co2_adj_per_pax": 7.099079925085094,
+   "wall_s": 0.013350963592529297,
+   "seed": 108,
+   "controller": "greedy",
+   "mu": 0.0,
+   "objective": "-",
+   "eps": null,
+   "J": 2075.520873557318
+  },
+  {
+   "n_req": 61,
+   "served": 39,
+   "n_pre": 36,
+   "pre_served": 24,
+   "od_served": 15,
+   "wait_sum": 56.0,
+   "S": 1376.0,
+   "flights": 39,
+   "empty_flights": 0,
+   "km": 1095.1742139800454,
+   "empty_km": 22.81327683608823,
+   "grid_kwh": 1429.4425075978527,
+   "kg_co2": 276.93367470850666,
+   "holding_min": 41,
+   "diversions": 1,
+   "landings_below_floor": 0,
+   "min_landing_margin_kwh": 0.8389111620982774,
+   "refused_battery": 0,
+   "refused_pad": 0,
+   "refused_turn": 0,
+   "refused_other": 0,
+   "served_pct": 63.9344262295082,
+   "pre_served_pct": 66.66666666666667,
+   "od_served_pct": 60.0,
+   "avg_wait_min": 1.435897435897436,
+   "empty_km_share": 0.02083072861365224,
+   "grid_kwh_per_pax": 36.65237198968853,
+   "kg_co2_per_pax": 7.100863454064274,
+   "kg_co2_per_kwh": 0.19373544108037458,
+   "end_battery_mean_kwh": 150.0,
+   "kg_co2_adj": 276.93367470850666,
+   "kg_co2_adj_per_pax": 7.100863454064274,
+   "wall_s": 0.011198997497558594,
+   "seed": 109,
+   "controller": "greedy",
+   "mu": 0.0,
+   "objective": "-",
+   "eps": null,
+   "J": 1929.8673494170134
+  },
+  {
+   "n_req": 69,
+   "served": 36,
+   "n_pre": 36,
+   "pre_served": 20,
+   "od_served": 16,
+   "wait_sum": 74.0,
+   "S": 2054.0,
+   "flights": 36,
+   "empty_flights": 0,
+   "km": 1013.2966678951932,
+   "empty_km": 45.62655367217646,
+   "grid_kwh": 1454.5090586386912,
+   "kg_co2": 284.1151512664113,
+   "holding_min": 85,
+   "diversions": 2,
+   "landings_below_floor": 0,
+   "min_landing_margin_kwh": 0.1867231639117719,
+   "refused_battery": 0,
+   "refused_pad": 0,
+   "refused_turn": 0,
+   "refused_other": 0,
+   "served_pct": 52.17391304347826,
+   "pre_served_pct": 55.55555555555556,
+   "od_served_pct": 48.484848484848484,
+   "avg_wait_min": 2.0555555555555554,
+   "empty_km_share": 0.045027833523770835,
+   "grid_kwh_per_pax": 40.40302940663031,
+   "kg_co2_per_pax": 7.892087535178092,
+   "kg_co2_per_kwh": 0.19533405418067407,
+   "end_battery_mean_kwh": 150.0,
+   "kg_co2_adj": 284.1151512664113,
+   "kg_co2_adj_per_pax": 7.892087535178092,
+   "wall_s": 0.012037992477416992,
+   "seed": 110,
+   "controller": "greedy",
+   "mu": 0.0,
+   "objective": "-",
+   "eps": null,
+   "J": 2622.230302532823
+  }
+ ],
+ "central": [
+  {
+   "n_req": 70,
+   "served": 63,
+   "n_pre": 36,
+   "pre_served": 34,
+   "od_served": 29,
+   "wait_sum": 257.0,
+   "S": 677.0,
+   "flights": 87,
+   "empty_flights": 24,
+   "km": 2122.922911835955,
+   "empty_km": 534.2912904655184,
+   "grid_kwh": 2057.1818096970064,
+   "kg_co2": 328.9687515044996,
+   "holding_min": 2,
+   "diversions": 0,
+   "landings_below_floor": 0,
+   "min_landing_margin_kwh": 61.01068418622893,
+   "refused_battery": 0,
+   "refused_pad": 0,
+   "refused_turn": 0,
+   "refused_other": 0,
+   "served_pct": 90.0,
+   "pre_served_pct": 94.44444444444444,
+   "od_served_pct": 85.29411764705883,
+   "avg_wait_min": 4.079365079365079,
+   "empty_km_share": 0.25167719820944906,
+   "grid_kwh_per_pax": 32.6536795190001,
+   "kg_co2_per_pax": 5.221726214357137,
+   "kg_co2_per_kwh": 0.15991233733150306,
+   "end_battery_mean_kwh": 79.60763483387777,
+   "kg_co2_adj": 368.4503569305353,
+   "kg_co2_adj_per_pax": 5.848418363976751,
+   "n_plans": 152,
+   "solve_time_mean_s": 0.34293695500022486,
+   "solve_time_max_s": 1.5033669471740723,
+   "gap_mean": 0.004223366412157836,
+   "gap_over_5pct": 0,
+   "n_time_limit": 0,
+   "solve_time_step1_mean_s": 0.34293695500022486,
+   "solve_time_step2_mean_s": 0.0,
+   "n_failures": 0,
+   "n_int_mean": 1466.7894736842106,
+   "wall_s": 53.90378379821777,
+   "seed": 101,
+   "controller": "central",
+   "mu": 2.0,
+   "objective": "weighted",
+   "eps": null,
+   "J": 1413.9007138610705
+  },
+  {
+   "n_req": 54,
+   "served": 50,
+   "n_pre": 36,
+   "pre_served": 35,
+   "od_served": 15,
+   "wait_sum": 194.0,
+   "S": 434.0,
+   "flights": 62,
+   "empty_flights": 12,
+   "km": 1629.8771817288691,
+   "empty_km": 277.6729499255576,
+   "grid_kwh": 1546.949034312541,
+   "kg_co2": 256.72859546128905,
+   "holding_min": 0,
+   "diversions": 0,
+   "landings_below_floor": 0,
+   "min_landing_margin_kwh": 60.8158879790025,
+   "refused_battery": 0,
+   "refused_pad": 0,
+   "refused_turn": 0,
+   "refused_other": 0,
+   "served_pct": 92.5925925925926,
+   "pre_served_pct": 97.22222222222223,
+   "od_served_pct": 83.33333333333333,
+   "avg_wait_min": 3.88,
+   "empty_km_share": 0.17036433974185708,
+   "grid_kwh_per_pax": 30.93898068625082,
+   "kg_co2_per_pax": 5.134571909225781,
+   "kg_co2_per_kwh": 0.16595801785763314,
+   "end_battery_mean_kwh": 93.12575345051688,
+   "kg_co2_adj": 281.4431256593657,
+   "kg_co2_adj_per_pax": 5.628862513187314,
+   "n_plans": 152,
+   "solve_time_mean_s": 0.25100176114785044,
+   "solve_time_max_s": 1.7349228858947754,
+   "gap_mean": 0.006751623981217273,
+   "gap_over_5pct": 0,
+   "n_time_limit": 0,
+   "solve_time_step1_mean_s": 0.25100176114785044,
+   "solve_time_step2_mean_s": 0.0,
+   "n_failures": 0,
+   "n_int_mean": 1484.8157894736842,
+   "wall_s": 39.95275902748108,
+   "seed": 102,
+   "controller": "central",
+   "mu": 2.0,
+   "objective": "weighted",
+   "eps": null,
+   "J": 996.8862513187314
+  },
+  {
+   "n_req": 57,
+   "served": 54,
+   "n_pre": 36,
+   "pre_served": 35,
+   "od_served": 19,
+   "wait_sum": 186.0,
+   "S": 366.0,
+   "flights": 75,
+   "empty_flights": 21,
+   "km": 2067.5887767851627,
+   "empty_km": 607.2608527759523,
+   "grid_kwh": 1914.322734653601,
+   "kg_co2": 310.3290337817617,
+   "holding_min": 0,
+   "diversions": 0,
+   "landings_below_floor": 0,
+   "min_landing_margin_kwh": 61.59079024990879,
+   "refused_battery": 0,
+   "refused_pad": 0,
+   "refused_turn": 0,
+   "refused_other": 0,
+   "served_pct": 94.73684210526316,
+   "pre_served_pct": 97.22222222222223,
+   "od_served_pct": 90.47619047619048,
+   "avg_wait_min": 3.4444444444444446,
+   "empty_km_share": 0.29370485059421036,
+   "grid_kwh_per_pax": 35.450421012103725,
+   "kg_co2_per_pax": 5.746833958921513,
+   "kg_co2_per_kwh": 0.1621090467997373,
+   "end_battery_mean_kwh": 86.98042124812162,
+   "kg_co2_adj": 341.75667144006366,
+   "kg_co2_adj_per_pax": 6.328827248890068,
+   "n_plans": 152,
+   "solve_time_mean_s": 0.2778157780044957,
+   "solve_time_max_s": 1.1461231708526611,
+   "gap_mean": 0.006841020091049569,
+   "gap_over_5pct": 0,
+   "n_time_limit": 0,
+   "solve_time_step1_mean_s": 0.2778157780044957,
+   "solve_time_step2_mean_s": 0.0,
+   "n_failures": 0,
+   "n_int_mean": 1471.4407894736842,
+   "wall_s": 44.0256609916687,
+   "seed": 103,
+   "controller": "central",
+   "mu": 2.0,
+   "objective": "weighted",
+   "eps": null,
+   "J": 1049.5133428801273
+  },
+  {
+   "n_req": 66,
+   "served": 55,
+   "n_pre": 36,
+   "pre_served": 31,
+   "od_served": 24,
+   "wait_sum": 165.0,
+   "S": 825.0,
+   "flights": 67,
+   "empty_flights": 12,
+   "km": 1846.777506343959,
+   "empty_km": 300.23822764828424,
+   "grid_kwh": 1630.4868161489314,
+   "kg_co2": 254.36658971863108,
+   "holding_min": 1,
+   "diversions": 0,
+   "landings_below_floor": 0,
+   "min_landing_margin_kwh": 60.437736882722746,
+   "refused_battery": 0,
+   "refused_pad": 0,
+   "refused_turn": 0,
+   "refused_other": 0,
+   "served_pct": 83.33333333333333,
+   "pre_served_pct": 86.11111111111111,
+   "od_served_pct": 80.0,
+   "avg_wait_min": 3.0,
+   "empty_km_share": 0.16257411984763767,
+   "grid_kwh_per_pax": 29.645214839071482,
+   "kg_co2_per_pax": 4.624847085793292,
+   "kg_co2_per_kwh": 0.15600652958324612,
+   "end_battery_mean_kwh": 77.52651961417256,
+   "kg_co2_adj": 296.12158731401865,
+   "kg_co2_adj_per_pax": 5.384028860254885,
+   "n_plans": 152,
+   "solve_time_mean_s": 0.3006351966606943,
+   "solve_time_max_s": 1.2312569618225098,
+   "gap_mean": 0.005900095067429454,
+   "gap_over_5pct": 0,
+   "n_time_limit": 0,
+   "solve_time_step1_mean_s": 0.3006351966606943,
+   "solve_time_step2_mean_s": 0.0,
+   "n_failures": 0,
+   "n_int_mean": 1482.1315789473683,
+   "wall_s": 47.5361442565918,
+   "seed": 104,
+   "controller": "central",
+   "mu": 2.0,
+   "objective": "weighted",
+   "eps": null,
+   "J": 1417.2431746280372
+  },
+  {
+   "n_req": 52,
+   "served": 47,
+   "n_pre": 36,
+   "pre_served": 36,
+   "od_served": 11,
+   "wait_sum": 147.0,
+   "S": 447.0,
+   "flights": 60,
+   "empty_flights": 13,
+   "km": 1588.9758964778478,
+   "empty_km": 325.49182578127215,
+   "grid_kwh": 1501.5408272946484,
+   "kg_co2": 230.60902440609226,
+   "holding_min": 0,
+   "diversions": 0,
+   "landings_below_floor": 0,
+   "min_landing_margin_kwh": 60.57658652014169,
+   "refused_battery": 0,
+   "refused_pad": 0,
+   "refused_turn": 0,
+   "refused_other": 0,
+   "served_pct": 90.38461538461539,
+   "pre_served_pct": 100.0,
+   "od_served_pct": 68.75,
+   "avg_wait_min": 3.127659574468085,
+   "empty_km_share": 0.20484377799736492,
+   "grid_kwh_per_pax": 31.94767717648188,
+   "kg_co2_per_pax": 4.9065749873636655,
+   "kg_co2_per_kwh": 0.1535815878024339,
+   "end_battery_mean_kwh": 93.57160214535865,
+   "kg_co2_adj": 254.83651336686896,
+   "kg_co2_adj_per_pax": 5.422053475890829,
+   "n_plans": 152,
+   "solve_time_mean_s": 0.2776321047230771,
+   "solve_time_max_s": 0.9023869037628174,
+   "gap_mean": 0.005886260707583484,
+   "gap_over_5pct": 0,
+   "n_time_limit": 0,
+   "solve_time_step1_mean_s": 0.2776321047230771,
+   "solve_time_step2_mean_s": 0.0,
+   "n_failures": 0,
+   "n_int_mean": 1481.0855263157894,
+   "wall_s": 43.95352077484131,
+   "seed": 105,
+   "controller": "central",
+   "mu": 2.0,
+   "objective": "weighted",
+   "eps": null,
+   "J": 956.673026733738
+  },
+  {
+   "n_req": 53,
+   "served": 49,
+   "n_pre": 36,
+   "pre_served": 35,
+   "od_served": 14,
+   "wait_sum": 197.0,
+   "S": 437.0,
+   "flights": 67,
+   "empty_flights": 18,
+   "km": 1884.0964764419807,
+   "empty_km": 541.2838457024459,
+   "grid_kwh": 1783.351081289952,
+   "kg_co2": 291.2583558349804,
+   "holding_min": 0,
+   "diversions": 0,
+   "landings_below_floor": 0,
+   "min_landing_margin_kwh": 61.21338533669734,
+   "refused_battery": 0,
+   "refused_pad": 0,
+   "refused_turn": 0,
+   "refused_other": 0,
+   "served_pct": 92.45283018867924,
+   "pre_served_pct": 97.22222222222223,
+   "od_served_pct": 82.3529411764706,
+   "avg_wait_min": 4.020408163265306,
+   "empty_km_share": 0.28729093890384666,
+   "grid_kwh_per_pax": 36.39492002632555,
+   "kg_co2_per_pax": 5.944048078264906,
+   "kg_co2_per_kwh": 0.1633208171350671,
+   "end_battery_mean_kwh": 98.18912609429383,
+   "kg_co2_adj": 310.4417017863225,
+   "kg_co2_adj_per_pax": 6.335544934414744,
+   "n_plans": 152,
+   "solve_time_mean_s": 0.2745357579306552,
+   "solve_time_max_s": 0.9778289794921875,
+   "gap_mean": 0.004251098740960724,
+   "gap_over_5pct": 0,
+   "n_time_limit": 0,
+   "solve_time_step1_mean_s": 0.2745357579306552,
+   "solve_time_step2_mean_s": 0.0,
+   "n_failures": 0,
+   "n_int_mean": 1477.4407894736842,
+   "wall_s": 43.570608139038086,
+   "seed": 106,
+   "controller": "central",
+   "mu": 2.0,
+   "objective": "weighted",
+   "eps": null,
+   "J": 1057.883403572645
+  },
+  {
+   "n_req": 62,
+   "served": 55,
+   "n_pre": 36,
+   "pre_served": 31,
+   "od_served": 24,
+   "wait_sum": 208.0,
+   "S": 628.0,
+   "flights": 74,
+   "empty_flights": 19,
+   "km": 1916.424585657764,
+   "empty_km": 459.5616147017586,
+   "grid_kwh": 1805.5391253428274,
+   "kg_co2": 316.07075749176647,
+   "holding_min": 0,
+   "diversions": 0,
+   "landings_below_floor": 0,
+   "min_landing_margin_kwh": 60.81392286313023,
+   "refused_battery": 0,
+   "refused_pad": 0,
+   "refused_turn": 0,
+   "refused_other": 0,
+   "served_pct": 88.70967741935483,
+   "pre_served_pct": 86.11111111111111,
+   "od_served_pct": 92.3076923076923,
+   "avg_wait_min": 3.7818181818181817,
+   "empty_km_share": 0.23980156492514718,
+   "grid_kwh_per_pax": 32.82798409714232,
+   "kg_co2_per_pax": 5.746741045304845,
+   "kg_co2_per_kwh": 0.1750561663579306,
+   "end_battery_mean_kwh": 84.89728374775261,
+   "kg_co2_adj": 349.7739964412324,
+   "kg_co2_adj_per_pax": 6.359527208022407,
+   "n_plans": 152,
+   "solve_time_mean_s": 0.29912026618656357,
+   "solve_time_max_s": 3.0033679008483887,
+   "gap_mean": 0.0074696559231036495,
+   "gap_over_5pct": 0,
+   "n_time_limit": 1,
+   "solve_time_step1_mean_s": 0.29912026618656357,
+   "solve_time_step2_mean_s": 0.0,
+   "n_failures": 0,
+   "n_int_mean": 1474.9605263157894,
+   "wall_s": 47.2352089881897,
+   "seed": 107,
+   "controller": "central",
+   "mu": 2.0,
+   "objective": "weighted",
+   "eps": null,
+   "J": 1327.5479928824648
+  },
+  {
+   "n_req": 66,
+   "served": 57,
+   "n_pre": 36,
+   "pre_served": 36,
+   "od_served": 21,
+   "wait_sum": 270.0,
+   "S": 810.0,
+   "flights": 76,
+   "empty_flights": 19,
+   "km": 2199.812599789719,
+   "empty_km": 525.4944907316445,
+   "grid_kwh": 1945.8438226827946,
+   "kg_co2": 341.2442336622709,
+   "holding_min": 0,
+   "diversions": 0,
+   "landings_below_floor": 0,
+   "min_landing_margin_kwh": 60.71166894674114,
+   "refused_battery": 0,
+   "refused_pad": 0,
+   "refused_turn": 0,
+   "refused_other": 0,
+   "served_pct": 86.36363636363636,
+   "pre_served_pct": 100.0,
+   "od_served_pct": 70.0,
+   "avg_wait_min": 4.7368421052631575,
+   "empty_km_share": 0.23888148053242206,
+   "grid_kwh_per_pax": 34.137610924259555,
+   "kg_co2_per_pax": 5.986740941443349,
+   "kg_co2_per_kwh": 0.17537082353905825,
+   "end_battery_mean_kwh": 78.79500282888513,
+   "kg_co2_adj": 381.6135512241953,
+   "kg_co2_adj_per_pax": 6.6949745828806195,
+   "n_plans": 152,
+   "solve_time_mean_s": 0.31412380933761597,
+   "solve_time_max_s": 2.2826528549194336,
+   "gap_mean": 0.00492042410744669,
+   "gap_over_5pct": 0,
+   "n_time_limit": 0,
+   "solve_time_step1_mean_s": 0.31412380933761597,
+   "solve_time_step2_mean_s": 0.0,
+   "n_failures": 0,
+   "n_int_mean": 1466.5,
+   "wall_s": 49.54972791671753,
+   "seed": 108,
+   "controller": "central",
+   "mu": 2.0,
+   "objective": "weighted",
+   "eps": null,
+   "J": 1573.2271024483907
+  },
+  {
+   "n_req": 61,
+   "served": 52,
+   "n_pre": 36,
+   "pre_served": 33,
+   "od_served": 19,
+   "wait_sum": 178.0,
+   "S": 718.0,
+   "flights": 63,
+   "empty_flights": 11,
+   "km": 1619.8367392744524,
+   "empty_km": 250.6518017044833,
+   "grid_kwh": 1552.6251219460823,
+   "kg_co2": 245.87551826534772,
+   "holding_min": 0,
+   "diversions": 0,
+   "landings_below_floor": 0,
+   "min_landing_margin_kwh": 60.44552819162732,
+   "refused_battery": 0,
+   "refused_pad": 0,
+   "refused_turn": 0,
+   "refused_other": 0,
+   "served_pct": 85.24590163934427,
+   "pre_served_pct": 91.66666666666667,
+   "od_served_pct": 76.0,
+   "avg_wait_min": 3.423076923076923,
+   "empty_km_share": 0.15473892870015638,
+   "grid_kwh_per_pax": 29.858175422040045,
+   "kg_co2_per_pax": 4.728375351256687,
+   "kg_co2_per_kwh": 0.1583611618734881,
+   "end_battery_mean_kwh": 92.83279042552766,
+   "kg_co2_adj": 270.91007872441804,
+   "kg_co2_adj_per_pax": 5.209809206238808,
+   "n_plans": 152,
+   "solve_time_mean_s": 0.29310252321393865,
+   "solve_time_max_s": 1.6507608890533447,
+   "gap_mean": 0.006205678598955167,
+   "gap_over_5pct": 0,
+   "n_time_limit": 0,
+   "solve_time_step1_mean_s": 0.29310252321393865,
+   "solve_time_step2_mean_s": 0.0,
+   "n_failures": 0,
+   "n_int_mean": 1488.0065789473683,
+   "wall_s": 46.268563985824585,
+   "seed": 109,
+   "controller": "central",
+   "mu": 2.0,
+   "objective": "weighted",
+   "eps": null,
+   "J": 1259.8201574488362
+  },
+  {
+   "n_req": 69,
+   "served": 59,
+   "n_pre": 36,
+   "pre_served": 32,
+   "od_served": 27,
+   "wait_sum": 201.0,
+   "S": 801.0,
+   "flights": 74,
+   "empty_flights": 15,
+   "km": 1920.1292160945861,
+   "empty_km": 423.9282468529643,
+   "grid_kwh": 1896.0886188353945,
+   "kg_co2": 318.3494147598412,
+   "holding_min": 1,
+   "diversions": 0,
+   "landings_below_floor": 0,
+   "min_landing_margin_kwh": 60.65598688616302,
+   "refused_battery": 0,
+   "refused_pad": 0,
+   "refused_turn": 0,
+   "refused_other": 0,
+   "served_pct": 85.5072463768116,
+   "pre_served_pct": 88.88888888888889,
+   "od_served_pct": 81.81818181818181,
+   "avg_wait_min": 3.406779661016949,
+   "empty_km_share": 0.22078110332345544,
+   "grid_kwh_per_pax": 32.13709523449821,
+   "kg_co2_per_pax": 5.395752792539681,
+   "kg_co2_per_kwh": 0.16789796193986758,
+   "end_battery_mean_kwh": 98.13948688021146,
+   "kg_co2_adj": 337.5869861570015,
+   "kg_co2_adj_per_pax": 5.72181332469494,
+   "n_plans": 152,
+   "solve_time_mean_s": 0.33999052173212957,
+   "solve_time_max_s": 2.7616279125213623,
+   "gap_mean": 0.00711091710849968,
+   "gap_over_5pct": 0,
+   "n_time_limit": 0,
+   "solve_time_step1_mean_s": 0.33999052173212957,
+   "solve_time_step2_mean_s": 0.0,
+   "n_failures": 0,
+   "n_int_mean": 1480.9407894736842,
+   "wall_s": 53.430964946746826,
+   "seed": 110,
+   "controller": "central",
+   "mu": 2.0,
+   "objective": "weighted",
+   "eps": null,
+   "J": 1476.173972314003
+  }
+ ],
+ "actual": {
+  "greedy": {
+   "n_req": 61,
+   "served": 32,
+   "n_pre": 36,
+   "pre_served": 20,
+   "od_served": 12,
+   "wait_sum": 29.0,
+   "S": 1769.0,
+   "flights": 32,
+   "empty_flights": 0,
+   "km": 859.8272003804578,
+   "empty_km": 50.53397372065649,
+   "grid_kwh": 1503.7104349893818,
+   "kg_co2": 274.80420587294407,
+   "holding_min": 164,
+   "diversions": 3,
+   "landings_below_floor": 0,
+   "min_landing_margin_kwh": 0.15534209311449132,
+   "refused_battery": 0,
+   "refused_pad": 0,
+   "refused_turn": 0,
+   "refused_other": 0,
+   "served_pct": 52.459016393442624,
+   "pre_served_pct": 55.55555555555556,
+   "od_served_pct": 48.0,
+   "avg_wait_min": 0.90625,
+   "empty_km_share": 0.05877224365348774,
+   "grid_kwh_per_pax": 46.99095109341818,
+   "kg_co2_per_pax": 8.587631433529502,
+   "kg_co2_per_kwh": 0.18275074740362798,
+   "end_battery_mean_kwh": 150.0,
+   "kg_co2_adj": 274.80420587294407,
+   "kg_co2_adj_per_pax": 8.587631433529502,
+   "wall_s": 0.01272892951965332,
+   "seed": 42,
+   "controller": "greedy",
+   "mu": 0.0,
+   "objective": "-",
+   "eps": null,
+   "J": 2318.608411745888
+  },
+  "central": {
+   "n_req": 61,
+   "served": 54,
+   "n_pre": 36,
+   "pre_served": 35,
+   "od_served": 19,
+   "wait_sum": 217.0,
+   "S": 637.0,
+   "flights": 78,
+   "empty_flights": 24,
+   "km": 2182.8113853552436,
+   "empty_km": 685.7327097784691,
+   "grid_kwh": 1995.052368205552,
+   "kg_co2": 322.39848955058955,
+   "holding_min": 0,
+   "diversions": 0,
+   "landings_below_floor": 0,
+   "min_landing_margin_kwh": 60.51879360890587,
+   "refused_battery": 0,
+   "refused_pad": 0,
+   "refused_turn": 0,
+   "refused_other": 0,
+   "served_pct": 88.52459016393442,
+   "pre_served_pct": 97.22222222222223,
+   "od_served_pct": 76.0,
+   "avg_wait_min": 4.018518518518518,
+   "empty_km_share": 0.3141511512992539,
+   "grid_kwh_per_pax": 36.94541422602874,
+   "kg_co2_per_pax": 5.970342399084991,
+   "kg_co2_per_kwh": 0.16159901097762688,
+   "end_battery_mean_kwh": 83.75708101191377,
+   "kg_co2_adj": 357.3472760538794,
+   "kg_co2_adj_per_pax": 6.6175421491459145,
+   "n_plans": 152,
+   "solve_time_mean_s": 0.28599192907935694,
+   "solve_time_max_s": 1.392322063446045,
+   "gap_mean": 0.005763818031236517,
+   "gap_over_5pct": 0,
+   "n_time_limit": 0,
+   "solve_time_step1_mean_s": 0.28599192907935694,
+   "solve_time_step2_mean_s": 0.0,
+   "n_failures": 0,
+   "n_int_mean": 1464.1381578947369,
+   "wall_s": 45.15647006034851,
+   "seed": 42,
+   "controller": "central",
+   "mu": 2.0,
+   "objective": "weighted",
+   "eps": null,
+   "J": 1351.6945521077587
+  }
+ },
+ "bounds": [
+  {
+   "served_lb": 67.00000012706057,
+   "served_ub": 67.66666666666666,
+   "status": "Time limit reached",
+   "seed": 101,
+   "n_req": 70,
+   "served_pct_ub": 96.66666666666666
+  },
+  {
+   "served_lb": 54.0,
+   "served_ub": 54.0,
+   "status": "Optimal",
+   "seed": 102,
+   "n_req": 54,
+   "served_pct_ub": 100.0
+  },
+  {
+   "served_lb": 55.0,
+   "served_ub": 55.5,
+   "status": "Time limit reached",
+   "seed": 103,
+   "n_req": 57,
+   "served_pct_ub": 97.36842105263158
+  },
+  {
+   "served_lb": 60.0,
+   "served_ub": 60.0,
+   "status": "Optimal",
+   "seed": 104,
+   "n_req": 66,
+   "served_pct_ub": 90.9090909090909
+  },
+  {
+   "served_lb": 51.999999999999986,
+   "served_ub": 52.0,
+   "status": "Optimal",
+   "seed": 105,
+   "n_req": 52,
+   "served_pct_ub": 100.0
+  },
+  {
+   "served_lb": 52.00000000000002,
+   "served_ub": 52.5,
+   "status": "Time limit reached",
+   "seed": 106,
+   "n_req": 53,
+   "served_pct_ub": 99.05660377358491
+  },
+  {
+   "served_lb": 60.0,
+   "served_ub": 60.0,
+   "status": "Optimal",
+   "seed": 107,
+   "n_req": 62,
+   "served_pct_ub": 96.7741935483871
+  },
+  {
+   "served_lb": 65.0,
+   "served_ub": 65.0,
+   "status": "Optimal",
+   "seed": 108,
+   "n_req": 66,
+   "served_pct_ub": 98.48484848484848
+  },
+  {
+   "served_lb": 57.0,
+   "served_ub": 57.0,
+   "status": "Optimal",
+   "seed": 109,
+   "n_req": 61,
+   "served_pct_ub": 93.44262295081967
+  },
+  {
+   "served_lb": 62.0,
+   "served_ub": 62.0,
+   "status": "Optimal",
+   "seed": 110,
+   "n_req": 69,
+   "served_pct_ub": 89.85507246376811
+  }
+ ],
+ "actual_bound": {
+  "served_lb": 60.0,
+  "served_ub": 60.0,
+  "status": "Optimal",
+  "seed": 42,
+  "n_req": 61,
+  "served_pct_ub": 98.36065573770492
+ },
+ "timeline_seed": 42,
+ "timeline": {
+  "greedy": [
+   {
+    "minute": 0,
+    "parked": [
+     3,
+     1,
+     1,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 37,
+    "mean_battery": 120.00116666666668,
+    "airborne": 0,
+    "charging": 6
+   },
+   {
+    "minute": 5,
+    "parked": [
+     3,
+     1,
+     1,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 37,
+    "mean_battery": 137.92693335705403,
+    "airborne": 0,
+    "charging": 6
+   },
+   {
+    "minute": 10,
+    "parked": [
+     3,
+     1,
+     1,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 37,
+    "mean_battery": 147.5915600076689,
+    "airborne": 0,
+    "charging": 6
+   },
+   {
+    "minute": 15,
+    "parked": [
+     3,
+     1,
+     1,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 38,
+    "mean_battery": 150.0,
+    "airborne": 0,
+    "charging": 6
+   },
+   {
+    "minute": 20,
+    "parked": [
+     2,
+     1,
+     1,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 37,
+    "mean_battery": 146.59627850775954,
+    "airborne": 1,
+    "charging": 5
+   },
+   {
+    "minute": 25,
+    "parked": [
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 36,
+    "mean_battery": 142.33994775358758,
+    "airborne": 2,
+    "charging": 4
+   },
+   {
+    "minute": 30,
+    "parked": [
+     1,
+     2,
+     1,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 36,
+    "mean_battery": 144.36458238856008,
+    "airborne": 1,
+    "charging": 4
+   },
+   {
+    "minute": 35,
+    "parked": [
+     1,
+     2,
+     2,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 36,
+    "mean_battery": 146.4305154134425,
+    "airborne": 0,
+    "charging": 5
+   },
+   {
+    "minute": 40,
+    "parked": [
+     1,
+     2,
+     2,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "booked_ahead": 35,
+    "mean_battery": 148.9049769868719,
+    "airborne": 0,
+    "charging": 5
+   },
+   {
+    "minute": 45,
+    "parked": [
+     1,
+     2,
+     2,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "booked_ahead": 35,
+    "mean_battery": 150.0,
+    "airborne": 0,
+    "charging": 5
+   },
+   {
+    "minute": 50,
+    "parked": [
+     1,
+     2,
+     2,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "booked_ahead": 34,
+    "mean_battery": 145.28676021352905,
+    "airborne": 1,
+    "charging": 4
+   },
+   {
+    "minute": 55,
+    "parked": [
+     0,
+     2,
+     2,
+     0,
+     0
+    ],
+    "queue": [
+     2,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 31,
+    "mean_battery": 140.57352042705813,
+    "airborne": 2,
+    "charging": 3
+   },
+   {
+    "minute": 60,
+    "parked": [
+     1,
+     2,
+     2,
+     0,
+     0
+    ],
+    "queue": [
+     2,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 31,
+    "mean_battery": 141.30940816413934,
+    "airborne": 1,
+    "charging": 4
+   },
+   {
+    "minute": 65,
+    "parked": [
+     1,
+     2,
+     2,
+     1,
+     0
+    ],
+    "queue": [
+     2,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 31,
+    "mean_battery": 145.35333919744116,
+    "airborne": 0,
+    "charging": 5
+   },
+   {
+    "minute": 70,
+    "parked": [
+     0,
+     2,
+     2,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 33,
+    "mean_battery": 144.27297787241417,
+    "airborne": 1,
+    "charging": 4
+   },
+   {
+    "minute": 75,
+    "parked": [
+     0,
+     2,
+     2,
+     1,
+     0
+    ],
+    "queue": [
+     2,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 32,
+    "mean_battery": 145.22684240938997,
+    "airborne": 1,
+    "charging": 4
+   },
+   {
+    "minute": 80,
+    "parked": [
+     0,
+     2,
+     2,
+     1,
+     0
+    ],
+    "queue": [
+     2,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 32,
+    "mean_battery": 145.22684240938997,
+    "airborne": 1,
+    "charging": 4
+   },
+   {
+    "minute": 85,
+    "parked": [
+     0,
+     2,
+     2,
+     2,
+     0
+    ],
+    "queue": [
+     2,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 33,
+    "mean_battery": 147.22332430684196,
+    "airborne": 0,
+    "charging": 5
+   },
+   {
+    "minute": 90,
+    "parked": [
+     0,
+     2,
+     2,
+     2,
+     0
+    ],
+    "queue": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 32,
+    "mean_battery": 149.35435839733765,
+    "airborne": 0,
+    "charging": 5
+   },
+   {
+    "minute": 95,
+    "parked": [
+     0,
+     2,
+     2,
+     1,
+     0
+    ],
+    "queue": [
+     3,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 30,
+    "mean_battery": 145.28676021352905,
+    "airborne": 1,
+    "charging": 4
+   },
+   {
+    "minute": 100,
+    "parked": [
+     0,
+     2,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 27,
+    "mean_battery": 137.12932305634976,
+    "airborne": 3,
+    "charging": 2
+   },
+   {
+    "minute": 105,
+    "parked": [
+     0,
+     2,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     3,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 27,
+    "mean_battery": 137.12932305634976,
+    "airborne": 3,
+    "charging": 2
+   },
+   {
+    "minute": 110,
+    "parked": [
+     1,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     3,
+     0,
+     0,
+     0,
+     1
+    ],
+    "booked_ahead": 26,
+    "mean_battery": 140.747953135425,
+    "airborne": 1,
+    "charging": 3
+   },
+   {
+    "minute": 115,
+    "parked": [
+     2,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     2,
+     0,
+     0,
+     0,
+     1
+    ],
+    "booked_ahead": 26,
+    "mean_battery": 147.54045422376257,
+    "airborne": 0,
+    "charging": 4
+   },
+   {
+    "minute": 120,
+    "parked": [
+     1,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     1,
+     0,
+     0,
+     0,
+     1
+    ],
+    "booked_ahead": 26,
+    "mean_battery": 146.53636070362043,
+    "airborne": 1,
+    "charging": 3
+   },
+   {
+    "minute": 125,
+    "parked": [
+     0,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 26,
+    "mean_battery": 142.79930587804665,
+    "airborne": 2,
+    "charging": 2
+   },
+   {
+    "minute": 130,
+    "parked": [
+     0,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 26,
+    "mean_battery": 140.79930587804665,
+    "airborne": 2,
+    "charging": 2
+   },
+   {
+    "minute": 135,
+    "parked": [
+     0,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     1,
+     0,
+     0,
+     0,
+     1
+    ],
+    "booked_ahead": 24,
+    "mean_battery": 137.4659725447133,
+    "airborne": 2,
+    "charging": 2
+   },
+   {
+    "minute": 140,
+    "parked": [
+     0,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     1,
+     0,
+     0,
+     1,
+     1
+    ],
+    "booked_ahead": 23,
+    "mean_battery": 134.13263921138,
+    "airborne": 2,
+    "charging": 2
+   },
+   {
+    "minute": 145,
+    "parked": [
+     0,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     1,
+     0,
+     0,
+     1,
+     1
+    ],
+    "booked_ahead": 23,
+    "mean_battery": 130.79930587804665,
+    "airborne": 2,
+    "charging": 2
+   },
+   {
+    "minute": 150,
+    "parked": [
+     0,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "booked_ahead": 25,
+    "mean_battery": 127.46597254471332,
+    "airborne": 2,
+    "charging": 2
+   },
+   {
+    "minute": 155,
+    "parked": [
+     0,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 25,
+    "mean_battery": 124.13263921137998,
+    "airborne": 2,
+    "charging": 2
+   },
+   {
+    "minute": 160,
+    "parked": [
+     0,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "booked_ahead": 24,
+    "mean_battery": 120.79930587804665,
+    "airborne": 2,
+    "charging": 2
+   },
+   {
+    "minute": 165,
+    "parked": [
+     0,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "booked_ahead": 25,
+    "mean_battery": 117.46597254471332,
+    "airborne": 2,
+    "charging": 2
+   },
+   {
+    "minute": 170,
+    "parked": [
+     0,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     1,
+     0,
+     0,
+     0,
+     2
+    ],
+    "booked_ahead": 23,
+    "mean_battery": 114.13263921137998,
+    "airborne": 2,
+    "charging": 2
+   },
+   {
+    "minute": 175,
+    "parked": [
+     0,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     2,
+     0,
+     0,
+     0,
+     1
+    ],
+    "booked_ahead": 22,
+    "mean_battery": 109.06225105247286,
+    "airborne": 2,
+    "charging": 2
+   },
+   {
+    "minute": 180,
+    "parked": [
+     1,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     2,
+     0,
+     0,
+     0,
+     1
+    ],
+    "booked_ahead": 22,
+    "mean_battery": 106.09186289356573,
+    "airborne": 1,
+    "charging": 3
+   },
+   {
+    "minute": 185,
+    "parked": [
+     1,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 22,
+    "mean_battery": 109.92519622689908,
+    "airborne": 1,
+    "charging": 3
+   },
+   {
+    "minute": 190,
+    "parked": [
+     2,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 22,
+    "mean_battery": 117.59186289356575,
+    "airborne": 0,
+    "charging": 4
+   },
+   {
+    "minute": 195,
+    "parked": [
+     2,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 22,
+    "mean_battery": 125.25852956023242,
+    "airborne": 0,
+    "charging": 4
+   },
+   {
+    "minute": 200,
+    "parked": [
+     2,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 22,
+    "mean_battery": 132.92519622689906,
+    "airborne": 0,
+    "charging": 4
+   },
+   {
+    "minute": 205,
+    "parked": [
+     2,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 22,
+    "mean_battery": 140.22893635920244,
+    "airborne": 0,
+    "charging": 4
+   },
+   {
+    "minute": 210,
+    "parked": [
+     2,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 22,
+    "mean_battery": 146.01525696250235,
+    "airborne": 0,
+    "charging": 4
+   },
+   {
+    "minute": 215,
+    "parked": [
+     2,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 22,
+    "mean_battery": 148.98853050999443,
+    "airborne": 0,
+    "charging": 4
+   },
+   {
+    "minute": 220,
+    "parked": [
+     2,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 22,
+    "mean_battery": 150.0,
+    "airborne": 0,
+    "charging": 4
+   },
+   {
+    "minute": 225,
+    "parked": [
+     2,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 22,
+    "mean_battery": 150.0,
+    "airborne": 0,
+    "charging": 4
+   },
+   {
+    "minute": 230,
+    "parked": [
+     2,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "booked_ahead": 21,
+    "mean_battery": 150.0,
+    "airborne": 0,
+    "charging": 4
+   },
+   {
+    "minute": 235,
+    "parked": [
+     2,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "booked_ahead": 21,
+    "mean_battery": 150.0,
+    "airborne": 0,
+    "charging": 4
+   },
+   {
+    "minute": 240,
+    "parked": [
+     2,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "booked_ahead": 21,
+    "mean_battery": 150.0,
+    "airborne": 0,
+    "charging": 4
+   },
+   {
+    "minute": 245,
+    "parked": [
+     2,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 21,
+    "mean_battery": 150.0,
+    "airborne": 0,
+    "charging": 4
+   },
+   {
+    "minute": 250,
+    "parked": [
+     2,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 21,
+    "mean_battery": 150.0,
+    "airborne": 0,
+    "charging": 4
+   },
+   {
+    "minute": 255,
+    "parked": [
+     2,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 21,
+    "mean_battery": 150.0,
+    "airborne": 0,
+    "charging": 4
+   },
+   {
+    "minute": 260,
+    "parked": [
+     2,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 21,
+    "mean_battery": 150.0,
+    "airborne": 0,
+    "charging": 4
+   },
+   {
+    "minute": 265,
+    "parked": [
+     2,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 21,
+    "mean_battery": 150.0,
+    "airborne": 0,
+    "charging": 4
+   },
+   {
+    "minute": 270,
+    "parked": [
+     2,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 21,
+    "mean_battery": 150.0,
+    "airborne": 0,
+    "charging": 4
+   },
+   {
+    "minute": 275,
+    "parked": [
+     2,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 21,
+    "mean_battery": 150.0,
+    "airborne": 0,
+    "charging": 4
+   },
+   {
+    "minute": 280,
+    "parked": [
+     1,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 20,
+    "mean_battery": 146.59627850775954,
+    "airborne": 1,
+    "charging": 3
+   },
+   {
+    "minute": 285,
+    "parked": [
+     1,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 20,
+    "mean_battery": 146.59627850775954,
+    "airborne": 1,
+    "charging": 3
+   },
+   {
+    "minute": 290,
+    "parked": [
+     1,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 20,
+    "mean_battery": 145.59627850775954,
+    "airborne": 1,
+    "charging": 3
+   },
+   {
+    "minute": 295,
+    "parked": [
+     1,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 20,
+    "mean_battery": 143.92961184109288,
+    "airborne": 1,
+    "charging": 3
+   },
+   {
+    "minute": 300,
+    "parked": [
+     1,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 20,
+    "mean_battery": 142.26294517442622,
+    "airborne": 1,
+    "charging": 3
+   },
+   {
+    "minute": 305,
+    "parked": [
+     1,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 20,
+    "mean_battery": 140.59627850775954,
+    "airborne": 1,
+    "charging": 3
+   },
+   {
+    "minute": 310,
+    "parked": [
+     1,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 20,
+    "mean_battery": 138.92961184109288,
+    "airborne": 1,
+    "charging": 3
+   },
+   {
+    "minute": 315,
+    "parked": [
+     1,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 19,
+    "mean_battery": 138.25922368218573,
+    "airborne": 1,
+    "charging": 3
+   },
+   {
+    "minute": 320,
+    "parked": [
+     2,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 19,
+    "mean_battery": 142.68788978901955,
+    "airborne": 0,
+    "charging": 4
+   },
+   {
+    "minute": 325,
+    "parked": [
+     2,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 19,
+    "mean_battery": 147.7118138488622,
+    "airborne": 0,
+    "charging": 4
+   },
+   {
+    "minute": 330,
+    "parked": [
+     2,
+     3,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 19,
+    "mean_battery": 150.0,
+    "airborne": 0,
+    "charging": 4
+   },
+   {
+    "minute": 335,
+    "parked": [
+     2,
+     2,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 18,
+    "mean_battery": 146.59627850775954,
+    "airborne": 1,
+    "charging": 4
+   },
+   {
+    "minute": 340,
+    "parked": [
+     1,
+     2,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 18,
+    "mean_battery": 142.7205999268484,
+    "airborne": 2,
+    "charging": 3
+   },
+   {
+    "minute": 345,
+    "parked": [
+     2,
+     2,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 18,
+    "mean_battery": 144.7452345618209,
+    "airborne": 1,
+    "charging": 4
+   },
+   {
+    "minute": 350,
+    "parked": [
+     2,
+     2,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 18,
+    "mean_battery": 148.32123174522295,
+    "airborne": 0,
+    "charging": 5
+   },
+   {
+    "minute": 355,
+    "parked": [
+     2,
+     2,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 18,
+    "mean_battery": 149.97667633212384,
+    "airborne": 0,
+    "charging": 5
+   },
+   {
+    "minute": 360,
+    "parked": [
+     2,
+     2,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 18,
+    "mean_battery": 150.0,
+    "airborne": 0,
+    "charging": 5
+   },
+   {
+    "minute": 365,
+    "parked": [
+     2,
+     2,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 18,
+    "mean_battery": 150.0,
+    "airborne": 0,
+    "charging": 5
+   },
+   {
+    "minute": 370,
+    "parked": [
+     2,
+     2,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 18,
+    "mean_battery": 150.0,
+    "airborne": 0,
+    "charging": 5
+   },
+   {
+    "minute": 375,
+    "parked": [
+     2,
+     2,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 18,
+    "mean_battery": 150.0,
+    "airborne": 0,
+    "charging": 5
+   },
+   {
+    "minute": 380,
+    "parked": [
+     2,
+     2,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 18,
+    "mean_battery": 150.0,
+    "airborne": 0,
+    "charging": 5
+   },
+   {
+    "minute": 385,
+    "parked": [
+     2,
+     2,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 18,
+    "mean_battery": 150.0,
+    "airborne": 0,
+    "charging": 5
+   },
+   {
+    "minute": 390,
+    "parked": [
+     2,
+     2,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 18,
+    "mean_battery": 150.0,
+    "airborne": 0,
+    "charging": 5
+   },
+   {
+    "minute": 395,
+    "parked": [
+     2,
+     2,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 18,
+    "mean_battery": 150.0,
+    "airborne": 0,
+    "charging": 5
+   },
+   {
+    "minute": 400,
+    "parked": [
+     2,
+     2,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 18,
+    "mean_battery": 150.0,
+    "airborne": 0,
+    "charging": 5
+   },
+   {
+    "minute": 405,
+    "parked": [
+     2,
+     2,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 18,
+    "mean_battery": 150.0,
+    "airborne": 0,
+    "charging": 5
+   },
+   {
+    "minute": 410,
+    "parked": [
+     2,
+     2,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 18,
+    "mean_battery": 150.0,
+    "airborne": 0,
+    "charging": 5
+   },
+   {
+    "minute": 415,
+    "parked": [
+     2,
+     2,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 18,
+    "mean_battery": 150.0,
+    "airborne": 0,
+    "charging": 5
+   },
+   {
+    "minute": 420,
+    "parked": [
+     2,
+     2,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "booked_ahead": 17,
+    "mean_battery": 150.0,
+    "airborne": 0,
+    "charging": 5
+   },
+   {
+    "minute": 425,
+    "parked": [
+     2,
+     2,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "booked_ahead": 18,
+    "mean_battery": 150.0,
+    "airborne": 0,
+    "charging": 5
+   },
+   {
+    "minute": 430,
+    "parked": [
+     2,
+     2,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "booked_ahead": 18,
+    "mean_battery": 150.0,
+    "airborne": 0,
+    "charging": 5
+   },
+   {
+    "minute": 435,
+    "parked": [
+     1,
+     2,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 17,
+    "mean_battery": 146.59627850775954,
+    "airborne": 1,
+    "charging": 4
+   },
+   {
+    "minute": 440,
+    "parked": [
+     1,
+     2,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 17,
+    "mean_battery": 146.59627850775954,
+    "airborne": 1,
+    "charging": 4
+   },
+   {
+    "minute": 445,
+    "parked": [
+     1,
+     3,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 17,
+    "mean_battery": 148.19743817333688,
+    "airborne": 0,
+    "charging": 4
+   },
+   {
+    "minute": 450,
+    "parked": [
+     1,
+     3,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 17,
+    "mean_battery": 149.90650742962552,
+    "airborne": 0,
+    "charging": 4
+   },
+   {
+    "minute": 455,
+    "parked": [
+     1,
+     3,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "booked_ahead": 16,
+    "mean_battery": 150.0,
+    "airborne": 0,
+    "charging": 4
+   },
+   {
+    "minute": 460,
+    "parked": [
+     0,
+     3,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "booked_ahead": 16,
+    "mean_battery": 146.59627850775954,
+    "airborne": 1,
+    "charging": 3
+   },
+   {
+    "minute": 465,
+    "parked": [
+     0,
+     3,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     2,
+     0
+    ],
+    "booked_ahead": 15,
+    "mean_battery": 146.59627850775954,
+    "airborne": 1,
+    "charging": 3
+   },
+   {
+    "minute": 470,
+    "parked": [
+     0,
+     3,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "booked_ahead": 15,
+    "mean_battery": 144.92961184109288,
+    "airborne": 1,
+    "charging": 3
+   },
+   {
+    "minute": 475,
+    "parked": [
+     0,
+     3,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "booked_ahead": 15,
+    "mean_battery": 143.26294517442622,
+    "airborne": 1,
+    "charging": 3
+   },
+   {
+    "minute": 480,
+    "parked": [
+     0,
+     3,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 15,
+    "mean_battery": 141.59627850775954,
+    "airborne": 1,
+    "charging": 3
+   },
+   {
+    "minute": 485,
+    "parked": [
+     0,
+     3,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 15,
+    "mean_battery": 139.92961184109288,
+    "airborne": 1,
+    "charging": 3
+   },
+   {
+    "minute": 490,
+    "parked": [
+     0,
+     3,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 15,
+    "mean_battery": 138.26294517442622,
+    "airborne": 1,
+    "charging": 3
+   },
+   {
+    "minute": 495,
+    "parked": [
+     0,
+     3,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 15,
+    "mean_battery": 136.59627850775954,
+    "airborne": 1,
+    "charging": 3
+   },
+   {
+    "minute": 500,
+    "parked": [
+     0,
+     3,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 15,
+    "mean_battery": 134.92961184109288,
+    "airborne": 1,
+    "charging": 3
+   },
+   {
+    "minute": 505,
+    "parked": [
+     0,
+     3,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "booked_ahead": 14,
+    "mean_battery": 133.26294517442622,
+    "airborne": 1,
+    "charging": 3
+   },
+   {
+    "minute": 510,
+    "parked": [
+     0,
+     3,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "booked_ahead": 14,
+    "mean_battery": 131.59627850775954,
+    "airborne": 1,
+    "charging": 3
+   },
+   {
+    "minute": 515,
+    "parked": [
+     0,
+     3,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "booked_ahead": 15,
+    "mean_battery": 127.52589034885243,
+    "airborne": 1,
+    "charging": 3
+   },
+   {
+    "minute": 520,
+    "parked": [
+     0,
+     3,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 14,
+    "mean_battery": 127.52589034885243,
+    "airborne": 1,
+    "charging": 3
+   },
+   {
+    "minute": 525,
+    "parked": [
+     1,
+     2,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     3,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 12,
+    "mean_battery": 127.18883552327863,
+    "airborne": 1,
+    "charging": 4
+   },
+   {
+    "minute": 530,
+    "parked": [
+     1,
+     2,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     3,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 12,
+    "mean_battery": 131.02216885661196,
+    "airborne": 1,
+    "charging": 4
+   },
+   {
+    "minute": 535,
+    "parked": [
+     2,
+     2,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     2,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 12,
+    "mean_battery": 135.98226868592386,
+    "airborne": 0,
+    "charging": 5
+   },
+   {
+    "minute": 540,
+    "parked": [
+     2,
+     2,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 12,
+    "mean_battery": 141.7301680270488,
+    "airborne": 0,
+    "charging": 5
+   },
+   {
+    "minute": 545,
+    "parked": [
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 10,
+    "mean_battery": 136.8034431978095,
+    "airborne": 2,
+    "charging": 4
+   },
+   {
+    "minute": 550,
+    "parked": [
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 10,
+    "mean_battery": 139.50390033696772,
+    "airborne": 2,
+    "charging": 4
+   },
+   {
+    "minute": 555,
+    "parked": [
+     3,
+     1,
+     0,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 9,
+    "mean_battery": 137.28430160435752,
+    "airborne": 2,
+    "charging": 4
+   },
+   {
+    "minute": 560,
+    "parked": [
+     2,
+     1,
+     0,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 9,
+    "mean_battery": 138.5332082193746,
+    "airborne": 2,
+    "charging": 4
+   },
+   {
+    "minute": 565,
+    "parked": [
+     2,
+     1,
+     0,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 8,
+    "mean_battery": 137.83935390870877,
+    "airborne": 2,
+    "charging": 4
+   },
+   {
+    "minute": 570,
+    "parked": [
+     2,
+     1,
+     0,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 8,
+    "mean_battery": 140.28293891630474,
+    "airborne": 2,
+    "charging": 4
+   },
+   {
+    "minute": 575,
+    "parked": [
+     2,
+     0,
+     1,
+     1,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "booked_ahead": 6,
+    "mean_battery": 139.3086269546103,
+    "airborne": 1,
+    "charging": 5
+   },
+   {
+    "minute": 580,
+    "parked": [
+     2,
+     0,
+     1,
+     1,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "booked_ahead": 6,
+    "mean_battery": 143.44411023195255,
+    "airborne": 1,
+    "charging": 5
+   },
+   {
+    "minute": 585,
+    "parked": [
+     2,
+     0,
+     0,
+     1,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "booked_ahead": 5,
+    "mean_battery": 140.51399068425087,
+    "airborne": 2,
+    "charging": 4
+   },
+   {
+    "minute": 590,
+    "parked": [
+     2,
+     0,
+     0,
+     1,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "booked_ahead": 6,
+    "mean_battery": 139.31192929846915,
+    "airborne": 2,
+    "charging": 4
+   },
+   {
+    "minute": 595,
+    "parked": [
+     3,
+     0,
+     0,
+     1,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "booked_ahead": 6,
+    "mean_battery": 143.68325561161592,
+    "airborne": 1,
+    "charging": 5
+   },
+   {
+    "minute": 600,
+    "parked": [
+     4,
+     0,
+     0,
+     1,
+     1
+    ],
+    "queue": [
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 5,
+    "mean_battery": 147.7013960592216,
+    "airborne": 0,
+    "charging": 6
+   },
+   {
+    "minute": 605,
+    "parked": [
+     4,
+     0,
+     0,
+     1,
+     1
+    ],
+    "queue": [
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 5,
+    "mean_battery": 149.71621695159504,
+    "airborne": 0,
+    "charging": 6
+   },
+   {
+    "minute": 610,
+    "parked": [
+     4,
+     0,
+     0,
+     1,
+     1
+    ],
+    "queue": [
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 5,
+    "mean_battery": 150.0,
+    "airborne": 0,
+    "charging": 6
+   },
+   {
+    "minute": 615,
+    "parked": [
+     4,
+     0,
+     0,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 4,
+    "mean_battery": 145.28676021352905,
+    "airborne": 1,
+    "charging": 5
+   },
+   {
+    "minute": 620,
+    "parked": [
+     4,
+     0,
+     0,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "booked_ahead": 3,
+    "mean_battery": 145.28676021352905,
+    "airborne": 1,
+    "charging": 5
+   },
+   {
+    "minute": 625,
+    "parked": [
+     4,
+     0,
+     0,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "booked_ahead": 2,
+    "mean_battery": 141.7663171964383,
+    "airborne": 1,
+    "charging": 5
+   },
+   {
+    "minute": 630,
+    "parked": [
+     4,
+     0,
+     0,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "booked_ahead": 3,
+    "mean_battery": 144.41745803935774,
+    "airborne": 1,
+    "charging": 5
+   },
+   {
+    "minute": 635,
+    "parked": [
+     4,
+     0,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 4,
+    "mean_battery": 148.07952677249125,
+    "airborne": 0,
+    "charging": 6
+   },
+   {
+    "minute": 640,
+    "parked": [
+     4,
+     0,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 4,
+    "mean_battery": 149.83967267024892,
+    "airborne": 0,
+    "charging": 6
+   },
+   {
+    "minute": 645,
+    "parked": [
+     4,
+     0,
+     0,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 3,
+    "mean_battery": 145.74366924582804,
+    "airborne": 1,
+    "charging": 5
+   },
+   {
+    "minute": 650,
+    "parked": [
+     3,
+     0,
+     0,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 2,
+    "mean_battery": 141.0304294593571,
+    "airborne": 2,
+    "charging": 4
+   },
+   {
+    "minute": 655,
+    "parked": [
+     4,
+     0,
+     0,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "booked_ahead": 2,
+    "mean_battery": 142.33040030592872,
+    "airborne": 1,
+    "charging": 5
+   },
+   {
+    "minute": 660,
+    "parked": [
+     4,
+     0,
+     0,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "booked_ahead": 2,
+    "mean_battery": 144.53926967047673,
+    "airborne": 1,
+    "charging": 5
+   },
+   {
+    "minute": 665,
+    "parked": [
+     4,
+     0,
+     0,
+     1,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "booked_ahead": 2,
+    "mean_battery": 147.26594532722496,
+    "airborne": 0,
+    "charging": 6
+   },
+   {
+    "minute": 670,
+    "parked": [
+     4,
+     0,
+     0,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 1,
+    "mean_battery": 145.50283834241512,
+    "airborne": 1,
+    "charging": 5
+   },
+   {
+    "minute": 675,
+    "parked": [
+     4,
+     0,
+     0,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 1,
+    "mean_battery": 146.12432141908883,
+    "airborne": 1,
+    "charging": 5
+   },
+   {
+    "minute": 680,
+    "parked": [
+     5,
+     0,
+     0,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 1,
+    "mean_battery": 148.73141953790233,
+    "airborne": 0,
+    "charging": 5
+   },
+   {
+    "minute": 685,
+    "parked": [
+     5,
+     0,
+     0,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 1,
+    "mean_battery": 150.0,
+    "airborne": 0,
+    "charging": 5
+   },
+   {
+    "minute": 690,
+    "parked": [
+     5,
+     0,
+     0,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 1,
+    "mean_battery": 150.0,
+    "airborne": 0,
+    "charging": 5
+   },
+   {
+    "minute": 695,
+    "parked": [
+     5,
+     0,
+     0,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 1,
+    "mean_battery": 150.0,
+    "airborne": 0,
+    "charging": 5
+   },
+   {
+    "minute": 700,
+    "parked": [
+     4,
+     0,
+     0,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 1,
+    "mean_battery": 145.74366924582804,
+    "airborne": 1,
+    "charging": 5
+   },
+   {
+    "minute": 705,
+    "parked": [
+     4,
+     0,
+     0,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 1,
+    "mean_battery": 145.74366924582804,
+    "airborne": 1,
+    "charging": 5
+   },
+   {
+    "minute": 710,
+    "parked": [
+     4,
+     0,
+     0,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 1,
+    "mean_battery": 145.74366924582804,
+    "airborne": 1,
+    "charging": 5
+   },
+   {
+    "minute": 715,
+    "parked": [
+     4,
+     0,
+     1,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 1,
+    "mean_battery": 148.5156575655772,
+    "airborne": 0,
+    "charging": 6
+   },
+   {
+    "minute": 720,
+    "parked": [
+     4,
+     0,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 0,
+    "mean_battery": 146.09889359699264,
+    "airborne": 1,
+    "charging": 5
+   },
+   {
+    "minute": 725,
+    "parked": [
+     4,
+     0,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 0,
+    "mean_battery": 146.09889359699264,
+    "airborne": 1,
+    "charging": 5
+   },
+   {
+    "minute": 730,
+    "parked": [
+     4,
+     1,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 0,
+    "mean_battery": 146.74761235091543,
+    "airborne": 0,
+    "charging": 6
+   },
+   {
+    "minute": 735,
+    "parked": [
+     4,
+     1,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 0,
+    "mean_battery": 149.08471446232446,
+    "airborne": 0,
+    "charging": 6
+   },
+   {
+    "minute": 740,
+    "parked": [
+     4,
+     1,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 0,
+    "mean_battery": 150.0,
+    "airborne": 0,
+    "charging": 6
+   },
+   {
+    "minute": 745,
+    "parked": [
+     4,
+     1,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 0,
+    "mean_battery": 150.0,
+    "airborne": 0,
+    "charging": 6
+   },
+   {
+    "minute": 750,
+    "parked": [
+     4,
+     1,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 0,
+    "mean_battery": 150.0,
+    "airborne": 0,
+    "charging": 6
+   },
+   {
+    "minute": 755,
+    "parked": [
+     4,
+     1,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 0,
+    "mean_battery": 150.0,
+    "airborne": 0,
+    "charging": 6
+   }
+  ],
+  "central": [
+   {
+    "minute": 0,
+    "parked": [
+     3,
+     1,
+     1,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 37,
+    "mean_battery": 115.75,
+    "airborne": 0,
+    "charging": 0
+   },
+   {
+    "minute": 5,
+    "parked": [
+     3,
+     1,
+     1,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 37,
+    "mean_battery": 116.51666666666667,
+    "airborne": 0,
+    "charging": 1
+   },
+   {
+    "minute": 10,
+    "parked": [
+     3,
+     1,
+     1,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 37,
+    "mean_battery": 116.51666666666667,
+    "airborne": 0,
+    "charging": 0
+   },
+   {
+    "minute": 15,
+    "parked": [
+     3,
+     0,
+     1,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 38,
+    "mean_battery": 111.2869881050895,
+    "airborne": 1,
+    "charging": 0
+   },
+   {
+    "minute": 20,
+    "parked": [
+     2,
+     0,
+     1,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 37,
+    "mean_battery": 108.64993327951572,
+    "airborne": 2,
+    "charging": 1
+   },
+   {
+    "minute": 25,
+    "parked": [
+     1,
+     0,
+     1,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 36,
+    "mean_battery": 107.83013017584746,
+    "airborne": 3,
+    "charging": 1
+   },
+   {
+    "minute": 30,
+    "parked": [
+     1,
+     1,
+     0,
+     1,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 36,
+    "mean_battery": 103.5737994216755,
+    "airborne": 2,
+    "charging": 0
+   },
+   {
+    "minute": 35,
+    "parked": [
+     1,
+     1,
+     0,
+     1,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 36,
+    "mean_battery": 105.87379942167549,
+    "airborne": 2,
+    "charging": 3
+   },
+   {
+    "minute": 40,
+    "parked": [
+     1,
+     0,
+     1,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 35,
+    "mean_battery": 102.49844698976234,
+    "airborne": 3,
+    "charging": 2
+   },
+   {
+    "minute": 45,
+    "parked": [
+     2,
+     0,
+     1,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 35,
+    "mean_battery": 105.565113656429,
+    "airborne": 2,
+    "charging": 0
+   },
+   {
+    "minute": 50,
+    "parked": [
+     3,
+     0,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 34,
+    "mean_battery": 100.85187386995807,
+    "airborne": 2,
+    "charging": 0
+   },
+   {
+    "minute": 55,
+    "parked": [
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 31,
+    "mean_battery": 91.42539429701618,
+    "airborne": 3,
+    "charging": 0
+   },
+   {
+    "minute": 60,
+    "parked": [
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 31,
+    "mean_battery": 82.45582375637328,
+    "airborne": 5,
+    "charging": 0
+   },
+   {
+    "minute": 65,
+    "parked": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 31,
+    "mean_battery": 83.98915708970661,
+    "airborne": 4,
+    "charging": 2
+   },
+   {
+    "minute": 70,
+    "parked": [
+     1,
+     1,
+     0,
+     2,
+     0
+    ],
+    "queue": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 33,
+    "mean_battery": 92.42249042303992,
+    "airborne": 2,
+    "charging": 3
+   },
+   {
+    "minute": 75,
+    "parked": [
+     1,
+     1,
+     0,
+     3,
+     0
+    ],
+    "queue": [
+     2,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 32,
+    "mean_battery": 96.90925063656897,
+    "airborne": 1,
+    "charging": 2
+   },
+   {
+    "minute": 80,
+    "parked": [
+     1,
+     0,
+     0,
+     2,
+     0
+    ],
+    "queue": [
+     2,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 32,
+    "mean_battery": 91.59201163823887,
+    "airborne": 3,
+    "charging": 2
+   },
+   {
+    "minute": 85,
+    "parked": [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 33,
+    "mean_battery": 88.75577443092926,
+    "airborne": 5,
+    "charging": 0
+   },
+   {
+    "minute": 90,
+    "parked": [
+     1,
+     0,
+     0,
+     2,
+     0
+    ],
+    "queue": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 32,
+    "mean_battery": 88.75577443092926,
+    "airborne": 3,
+    "charging": 0
+   },
+   {
+    "minute": 95,
+    "parked": [
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "queue": [
+     3,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 30,
+    "mean_battery": 85.57586797779167,
+    "airborne": 4,
+    "charging": 2
+   },
+   {
+    "minute": 100,
+    "parked": [
+     1,
+     0,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     3,
+     0,
+     1,
+     0,
+     0
+    ],
+    "booked_ahead": 27,
+    "mean_battery": 80.7948551216467,
+    "airborne": 3,
+    "charging": 0
+   },
+   {
+    "minute": 105,
+    "parked": [
+     1,
+     0,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     2,
+     0,
+     1,
+     0,
+     0
+    ],
+    "booked_ahead": 27,
+    "mean_battery": 83.09485512164669,
+    "airborne": 3,
+    "charging": 3
+   },
+   {
+    "minute": 110,
+    "parked": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "queue": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 26,
+    "mean_battery": 79.99245762765644,
+    "airborne": 4,
+    "charging": 1
+   },
+   {
+    "minute": 115,
+    "parked": [
+     1,
+     1,
+     0,
+     1,
+     0
+    ],
+    "queue": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 26,
+    "mean_battery": 83.82579096098976,
+    "airborne": 3,
+    "charging": 2
+   },
+   {
+    "minute": 120,
+    "parked": [
+     1,
+     1,
+     0,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 26,
+    "mean_battery": 81.32572424050547,
+    "airborne": 3,
+    "charging": 2
+   },
+   {
+    "minute": 125,
+    "parked": [
+     2,
+     1,
+     0,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 26,
+    "mean_battery": 85.15905757383881,
+    "airborne": 2,
+    "charging": 1
+   },
+   {
+    "minute": 130,
+    "parked": [
+     2,
+     2,
+     0,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 26,
+    "mean_battery": 85.92572424050547,
+    "airborne": 1,
+    "charging": 1
+   },
+   {
+    "minute": 135,
+    "parked": [
+     1,
+     2,
+     0,
+     1,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "booked_ahead": 24,
+    "mean_battery": 86.2693934863335,
+    "airborne": 1,
+    "charging": 2
+   },
+   {
+    "minute": 140,
+    "parked": [
+     1,
+     2,
+     0,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "booked_ahead": 23,
+    "mean_battery": 84.48900835925639,
+    "airborne": 2,
+    "charging": 1
+   },
+   {
+    "minute": 145,
+    "parked": [
+     1,
+     2,
+     0,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 23,
+    "mean_battery": 82.32599646434589,
+    "airborne": 3,
+    "charging": 0
+   },
+   {
+    "minute": 150,
+    "parked": [
+     0,
+     2,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 25,
+    "mean_battery": 79.21698455010142,
+    "airborne": 3,
+    "charging": 1
+   },
+   {
+    "minute": 155,
+    "parked": [
+     0,
+     1,
+     2,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 25,
+    "mean_battery": 79.64659639119428,
+    "airborne": 3,
+    "charging": 1
+   },
+   {
+    "minute": 160,
+    "parked": [
+     0,
+     1,
+     2,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "booked_ahead": 24,
+    "mean_battery": 80.07620823228716,
+    "airborne": 2,
+    "charging": 1
+   },
+   {
+    "minute": 165,
+    "parked": [
+     1,
+     1,
+     2,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "booked_ahead": 25,
+    "mean_battery": 80.84287489895381,
+    "airborne": 1,
+    "charging": 1
+   },
+   {
+    "minute": 170,
+    "parked": [
+     2,
+     1,
+     2,
+     0,
+     0
+    ],
+    "queue": [
+     1,
+     0,
+     0,
+     0,
+     1
+    ],
+    "booked_ahead": 23,
+    "mean_battery": 80.03386298470933,
+    "airborne": 1,
+    "charging": 2
+   },
+   {
+    "minute": 175,
+    "parked": [
+     1,
+     1,
+     2,
+     0,
+     0
+    ],
+    "queue": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 22,
+    "mean_battery": 79.69680815913551,
+    "airborne": 2,
+    "charging": 1
+   },
+   {
+    "minute": 180,
+    "parked": [
+     1,
+     1,
+     2,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 22,
+    "mean_battery": 81.95446291155768,
+    "airborne": 2,
+    "charging": 4
+   },
+   {
+    "minute": 185,
+    "parked": [
+     1,
+     2,
+     2,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 22,
+    "mean_battery": 94.22112957822435,
+    "airborne": 1,
+    "charging": 2
+   },
+   {
+    "minute": 190,
+    "parked": [
+     1,
+     2,
+     2,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 22,
+    "mean_battery": 102.65446291155767,
+    "airborne": 0,
+    "charging": 3
+   },
+   {
+    "minute": 195,
+    "parked": [
+     1,
+     2,
+     2,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 22,
+    "mean_battery": 111.08779624489098,
+    "airborne": 0,
+    "charging": 0
+   },
+   {
+    "minute": 200,
+    "parked": [
+     1,
+     2,
+     2,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 22,
+    "mean_battery": 111.85446291155766,
+    "airborne": 0,
+    "charging": 1
+   },
+   {
+    "minute": 205,
+    "parked": [
+     1,
+     2,
+     2,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 22,
+    "mean_battery": 115.6076940306936,
+    "airborne": 0,
+    "charging": 1
+   },
+   {
+    "minute": 210,
+    "parked": [
+     1,
+     1,
+     2,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 22,
+    "mean_battery": 112.31946082892385,
+    "airborne": 1,
+    "charging": 0
+   },
+   {
+    "minute": 215,
+    "parked": [
+     1,
+     1,
+     2,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 22,
+    "mean_battery": 112.31946082892385,
+    "airborne": 1,
+    "charging": 0
+   },
+   {
+    "minute": 220,
+    "parked": [
+     1,
+     1,
+     2,
+     1,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 22,
+    "mean_battery": 113.08612749559052,
+    "airborne": 0,
+    "charging": 1
+   },
+   {
+    "minute": 225,
+    "parked": [
+     1,
+     1,
+     2,
+     1,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 22,
+    "mean_battery": 116.15279416225717,
+    "airborne": 0,
+    "charging": 1
+   },
+   {
+    "minute": 230,
+    "parked": [
+     1,
+     1,
+     2,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 21,
+    "mean_battery": 110.53907570184674,
+    "airborne": 1,
+    "charging": 0
+   },
+   {
+    "minute": 235,
+    "parked": [
+     1,
+     1,
+     2,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 21,
+    "mean_battery": 110.53907570184674,
+    "airborne": 1,
+    "charging": 0
+   },
+   {
+    "minute": 240,
+    "parked": [
+     1,
+     1,
+     2,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 21,
+    "mean_battery": 112.07240903518006,
+    "airborne": 1,
+    "charging": 2
+   },
+   {
+    "minute": 245,
+    "parked": [
+     1,
+     1,
+     3,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 21,
+    "mean_battery": 117.12503033902806,
+    "airborne": 0,
+    "charging": 2
+   },
+   {
+    "minute": 250,
+    "parked": [
+     1,
+     1,
+     3,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 21,
+    "mean_battery": 120.84610927767342,
+    "airborne": 0,
+    "charging": 0
+   },
+   {
+    "minute": 255,
+    "parked": [
+     1,
+     1,
+     3,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 21,
+    "mean_battery": 120.84610927767342,
+    "airborne": 0,
+    "charging": 0
+   },
+   {
+    "minute": 260,
+    "parked": [
+     1,
+     1,
+     3,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 21,
+    "mean_battery": 120.84610927767342,
+    "airborne": 0,
+    "charging": 0
+   },
+   {
+    "minute": 265,
+    "parked": [
+     1,
+     1,
+     3,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 21,
+    "mean_battery": 120.84610927767342,
+    "airborne": 0,
+    "charging": 0
+   },
+   {
+    "minute": 270,
+    "parked": [
+     1,
+     1,
+     3,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 21,
+    "mean_battery": 120.84610927767342,
+    "airborne": 0,
+    "charging": 0
+   },
+   {
+    "minute": 275,
+    "parked": [
+     1,
+     1,
+     3,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 21,
+    "mean_battery": 120.84610927767342,
+    "airborne": 0,
+    "charging": 0
+   },
+   {
+    "minute": 280,
+    "parked": [
+     0,
+     1,
+     3,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 20,
+    "mean_battery": 117.44238778543297,
+    "airborne": 1,
+    "charging": 0
+   },
+   {
+    "minute": 285,
+    "parked": [
+     0,
+     1,
+     3,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 20,
+    "mean_battery": 117.44238778543297,
+    "airborne": 1,
+    "charging": 0
+   },
+   {
+    "minute": 290,
+    "parked": [
+     0,
+     2,
+     3,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 20,
+    "mean_battery": 117.44238778543297,
+    "airborne": 0,
+    "charging": 0
+   },
+   {
+    "minute": 295,
+    "parked": [
+     0,
+     2,
+     3,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 20,
+    "mean_battery": 117.44238778543297,
+    "airborne": 0,
+    "charging": 0
+   },
+   {
+    "minute": 300,
+    "parked": [
+     0,
+     2,
+     3,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 20,
+    "mean_battery": 117.44238778543297,
+    "airborne": 0,
+    "charging": 0
+   },
+   {
+    "minute": 305,
+    "parked": [
+     0,
+     2,
+     3,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 20,
+    "mean_battery": 119.70967649214934,
+    "airborne": 0,
+    "charging": 3
+   },
+   {
+    "minute": 310,
+    "parked": [
+     0,
+     2,
+     3,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 20,
+    "mean_battery": 128.0642874599594,
+    "airborne": 0,
+    "charging": 1
+   },
+   {
+    "minute": 315,
+    "parked": [
+     0,
+     1,
+     3,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 19,
+    "mean_battery": 125.92353421693423,
+    "airborne": 1,
+    "charging": 0
+   },
+   {
+    "minute": 320,
+    "parked": [
+     0,
+     1,
+     3,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 19,
+    "mean_battery": 125.92353421693423,
+    "airborne": 1,
+    "charging": 0
+   },
+   {
+    "minute": 325,
+    "parked": [
+     1,
+     1,
+     3,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 19,
+    "mean_battery": 125.92353421693423,
+    "airborne": 0,
+    "charging": 0
+   },
+   {
+    "minute": 330,
+    "parked": [
+     1,
+     1,
+     3,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 19,
+    "mean_battery": 125.92353421693423,
+    "airborne": 0,
+    "charging": 0
+   },
+   {
+    "minute": 335,
+    "parked": [
+     1,
+     0,
+     3,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 18,
+    "mean_battery": 123.28647939136044,
+    "airborne": 1,
+    "charging": 1
+   },
+   {
+    "minute": 340,
+    "parked": [
+     1,
+     0,
+     3,
+     0,
+     1
+    ],
+    "queue": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 18,
+    "mean_battery": 124.81981272469376,
+    "airborne": 1,
+    "charging": 1
+   },
+   {
+    "minute": 345,
+    "parked": [
+     1,
+     0,
+     3,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 18,
+    "mean_battery": 123.15290365879163,
+    "airborne": 1,
+    "charging": 1
+   },
+   {
+    "minute": 350,
+    "parked": [
+     1,
+     0,
+     3,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 18,
+    "mean_battery": 124.29406689665022,
+    "airborne": 1,
+    "charging": 0
+   },
+   {
+    "minute": 355,
+    "parked": [
+     1,
+     0,
+     3,
+     0,
+     2
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 18,
+    "mean_battery": 124.29406689665022,
+    "airborne": 0,
+    "charging": 0
+   },
+   {
+    "minute": 360,
+    "parked": [
+     1,
+     0,
+     3,
+     0,
+     2
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 18,
+    "mean_battery": 125.06073356331689,
+    "airborne": 0,
+    "charging": 1
+   },
+   {
+    "minute": 365,
+    "parked": [
+     1,
+     0,
+     3,
+     0,
+     2
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 18,
+    "mean_battery": 128.8940668966502,
+    "airborne": 0,
+    "charging": 1
+   },
+   {
+    "minute": 370,
+    "parked": [
+     1,
+     0,
+     3,
+     0,
+     2
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 18,
+    "mean_battery": 130.42740022998353,
+    "airborne": 0,
+    "charging": 1
+   },
+   {
+    "minute": 375,
+    "parked": [
+     1,
+     0,
+     3,
+     0,
+     2
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 18,
+    "mean_battery": 133.1626370262603,
+    "airborne": 0,
+    "charging": 0
+   },
+   {
+    "minute": 380,
+    "parked": [
+     1,
+     0,
+     3,
+     0,
+     2
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 18,
+    "mean_battery": 134.40975820357266,
+    "airborne": 0,
+    "charging": 2
+   },
+   {
+    "minute": 385,
+    "parked": [
+     1,
+     0,
+     3,
+     0,
+     2
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 18,
+    "mean_battery": 138.5529959449169,
+    "airborne": 0,
+    "charging": 1
+   },
+   {
+    "minute": 390,
+    "parked": [
+     1,
+     0,
+     3,
+     0,
+     2
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 18,
+    "mean_battery": 139.6092988559134,
+    "airborne": 0,
+    "charging": 0
+   },
+   {
+    "minute": 395,
+    "parked": [
+     0,
+     0,
+     3,
+     0,
+     2
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 18,
+    "mean_battery": 135.91316211129887,
+    "airborne": 1,
+    "charging": 2
+   },
+   {
+    "minute": 400,
+    "parked": [
+     0,
+     0,
+     3,
+     0,
+     2
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 18,
+    "mean_battery": 139.00090508146818,
+    "airborne": 1,
+    "charging": 0
+   },
+   {
+    "minute": 405,
+    "parked": [
+     0,
+     0,
+     3,
+     0,
+     2
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 18,
+    "mean_battery": 139.00090508146818,
+    "airborne": 1,
+    "charging": 0
+   },
+   {
+    "minute": 410,
+    "parked": [
+     0,
+     0,
+     3,
+     1,
+     2
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 18,
+    "mean_battery": 140.85684291655056,
+    "airborne": 0,
+    "charging": 4
+   },
+   {
+    "minute": 415,
+    "parked": [
+     0,
+     0,
+     3,
+     1,
+     2
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 18,
+    "mean_battery": 146.92447917114131,
+    "airborne": 0,
+    "charging": 3
+   },
+   {
+    "minute": 420,
+    "parked": [
+     0,
+     0,
+     3,
+     0,
+     2
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 17,
+    "mean_battery": 145.0236726413594,
+    "airborne": 1,
+    "charging": 0
+   },
+   {
+    "minute": 425,
+    "parked": [
+     0,
+     0,
+     3,
+     0,
+     2
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 18,
+    "mean_battery": 145.0236726413594,
+    "airborne": 1,
+    "charging": 0
+   },
+   {
+    "minute": 430,
+    "parked": [
+     0,
+     0,
+     2,
+     0,
+     2
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 18,
+    "mean_battery": 139.40995418094897,
+    "airborne": 2,
+    "charging": 0
+   },
+   {
+    "minute": 435,
+    "parked": [
+     1,
+     0,
+     2,
+     0,
+     2
+    ],
+    "queue": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 17,
+    "mean_battery": 139.40995418094897,
+    "airborne": 1,
+    "charging": 0
+   },
+   {
+    "minute": 440,
+    "parked": [
+     1,
+     0,
+     2,
+     0,
+     1
+    ],
+    "queue": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 17,
+    "mean_battery": 136.36293799583336,
+    "airborne": 2,
+    "charging": 2
+   },
+   {
+    "minute": 445,
+    "parked": [
+     0,
+     0,
+     2,
+     1,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 17,
+    "mean_battery": 135.00377897183833,
+    "airborne": 2,
+    "charging": 1
+   },
+   {
+    "minute": 450,
+    "parked": [
+     1,
+     0,
+     2,
+     1,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 17,
+    "mean_battery": 138.677644234617,
+    "airborne": 1,
+    "charging": 2
+   },
+   {
+    "minute": 455,
+    "parked": [
+     1,
+     1,
+     2,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 16,
+    "mean_battery": 138.50457812502677,
+    "airborne": 1,
+    "charging": 2
+   },
+   {
+    "minute": 460,
+    "parked": [
+     0,
+     1,
+     2,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 16,
+    "mean_battery": 139.28240865454478,
+    "airborne": 2,
+    "charging": 1
+   },
+   {
+    "minute": 465,
+    "parked": [
+     0,
+     1,
+     2,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "booked_ahead": 15,
+    "mean_battery": 139.75151420432513,
+    "airborne": 2,
+    "charging": 1
+   },
+   {
+    "minute": 470,
+    "parked": [
+     1,
+     2,
+     2,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "booked_ahead": 15,
+    "mean_battery": 142.53763421437853,
+    "airborne": 0,
+    "charging": 2
+   },
+   {
+    "minute": 475,
+    "parked": [
+     1,
+     2,
+     2,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "booked_ahead": 15,
+    "mean_battery": 147.0413257967524,
+    "airborne": 0,
+    "charging": 2
+   },
+   {
+    "minute": 480,
+    "parked": [
+     1,
+     2,
+     2,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 15,
+    "mean_battery": 149.46869983197584,
+    "airborne": 0,
+    "charging": 1
+   },
+   {
+    "minute": 485,
+    "parked": [
+     1,
+     1,
+     2,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 15,
+    "mean_battery": 145.63615948727985,
+    "airborne": 1,
+    "charging": 0
+   },
+   {
+    "minute": 490,
+    "parked": [
+     1,
+     1,
+     2,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 15,
+    "mean_battery": 145.63615948727985,
+    "airborne": 1,
+    "charging": 0
+   },
+   {
+    "minute": 495,
+    "parked": [
+     1,
+     1,
+     2,
+     1,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 15,
+    "mean_battery": 146.28487824120268,
+    "airborne": 0,
+    "charging": 1
+   },
+   {
+    "minute": 500,
+    "parked": [
+     1,
+     1,
+     2,
+     1,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 15,
+    "mean_battery": 148.6219803526117,
+    "airborne": 0,
+    "charging": 1
+   },
+   {
+    "minute": 505,
+    "parked": [
+     1,
+     1,
+     2,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 14,
+    "mean_battery": 144.8240261038163,
+    "airborne": 1,
+    "charging": 0
+   },
+   {
+    "minute": 510,
+    "parked": [
+     1,
+     1,
+     2,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 14,
+    "mean_battery": 145.1036928982588,
+    "airborne": 1,
+    "charging": 1
+   },
+   {
+    "minute": 515,
+    "parked": [
+     1,
+     1,
+     2,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 15,
+    "mean_battery": 141.4110816326179,
+    "airborne": 2,
+    "charging": 0
+   },
+   {
+    "minute": 520,
+    "parked": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 14,
+    "mean_battery": 129.868855448453,
+    "airborne": 4,
+    "charging": 1
+   },
+   {
+    "minute": 525,
+    "parked": [
+     2,
+     0,
+     0,
+     0,
+     0
+    ],
+    "queue": [
+     2,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 12,
+    "mean_battery": 129.76226430014978,
+    "airborne": 4,
+    "charging": 2
+   },
+   {
+    "minute": 530,
+    "parked": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "queue": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 12,
+    "mean_battery": 129.73365509468803,
+    "airborne": 4,
+    "charging": 2
+   },
+   {
+    "minute": 535,
+    "parked": [
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 12,
+    "mean_battery": 130.17650683572822,
+    "airborne": 2,
+    "charging": 4
+   },
+   {
+    "minute": 540,
+    "parked": [
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 12,
+    "mean_battery": 137.39008133974593,
+    "airborne": 2,
+    "charging": 1
+   },
+   {
+    "minute": 545,
+    "parked": [
+     2,
+     0,
+     2,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "booked_ahead": 10,
+    "mean_battery": 133.25542579129683,
+    "airborne": 2,
+    "charging": 0
+   },
+   {
+    "minute": 550,
+    "parked": [
+     2,
+     0,
+     2,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "booked_ahead": 10,
+    "mean_battery": 133.94870313655557,
+    "airborne": 1,
+    "charging": 1
+   },
+   {
+    "minute": 555,
+    "parked": [
+     2,
+     0,
+     0,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "booked_ahead": 9,
+    "mean_battery": 128.76747376408719,
+    "airborne": 3,
+    "charging": 1
+   },
+   {
+    "minute": 560,
+    "parked": [
+     1,
+     0,
+     0,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 9,
+    "mean_battery": 121.89811480424275,
+    "airborne": 4,
+    "charging": 1
+   },
+   {
+    "minute": 565,
+    "parked": [
+     0,
+     1,
+     0,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 8,
+    "mean_battery": 120.36284279956662,
+    "airborne": 4,
+    "charging": 1
+   },
+   {
+    "minute": 570,
+    "parked": [
+     1,
+     1,
+     0,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 8,
+    "mean_battery": 121.76452339063701,
+    "airborne": 3,
+    "charging": 2
+   },
+   {
+    "minute": 575,
+    "parked": [
+     1,
+     0,
+     2,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "booked_ahead": 6,
+    "mean_battery": 122.71274922820243,
+    "airborne": 2,
+    "charging": 3
+   },
+   {
+    "minute": 580,
+    "parked": [
+     0,
+     0,
+     2,
+     1,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "booked_ahead": 6,
+    "mean_battery": 128.31069202179134,
+    "airborne": 2,
+    "charging": 4
+   },
+   {
+    "minute": 585,
+    "parked": [
+     0,
+     0,
+     0,
+     1,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 5,
+    "mean_battery": 127.58000191040094,
+    "airborne": 4,
+    "charging": 1
+   },
+   {
+    "minute": 590,
+    "parked": [
+     0,
+     1,
+     0,
+     1,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 6,
+    "mean_battery": 126.53337183956329,
+    "airborne": 3,
+    "charging": 2
+   },
+   {
+    "minute": 595,
+    "parked": [
+     0,
+     1,
+     0,
+     1,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 6,
+    "mean_battery": 132.42086674363426,
+    "airborne": 3,
+    "charging": 3
+   },
+   {
+    "minute": 600,
+    "parked": [
+     3,
+     0,
+     0,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 5,
+    "mean_battery": 123.21739014606663,
+    "airborne": 2,
+    "charging": 0
+   },
+   {
+    "minute": 605,
+    "parked": [
+     3,
+     0,
+     0,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 5,
+    "mean_battery": 123.21739014606663,
+    "airborne": 2,
+    "charging": 0
+   },
+   {
+    "minute": 610,
+    "parked": [
+     3,
+     0,
+     0,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 5,
+    "mean_battery": 123.21739014606663,
+    "airborne": 2,
+    "charging": 0
+   },
+   {
+    "minute": 615,
+    "parked": [
+     3,
+     0,
+     0,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 4,
+    "mean_battery": 118.5041503595957,
+    "airborne": 2,
+    "charging": 0
+   },
+   {
+    "minute": 620,
+    "parked": [
+     3,
+     0,
+     0,
+     1,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "booked_ahead": 3,
+    "mean_battery": 119.17533267296731,
+    "airborne": 1,
+    "charging": 1
+   },
+   {
+    "minute": 625,
+    "parked": [
+     2,
+     0,
+     0,
+     1,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "booked_ahead": 2,
+    "mean_battery": 114.91900191879535,
+    "airborne": 2,
+    "charging": 0
+   },
+   {
+    "minute": 630,
+    "parked": [
+     3,
+     0,
+     0,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 3,
+    "mean_battery": 110.20576213232441,
+    "airborne": 2,
+    "charging": 0
+   },
+   {
+    "minute": 635,
+    "parked": [
+     2,
+     0,
+     0,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 4,
+    "mean_battery": 105.94943137815244,
+    "airborne": 3,
+    "charging": 0
+   },
+   {
+    "minute": 640,
+    "parked": [
+     2,
+     0,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 4,
+    "mean_battery": 105.94943137815244,
+    "airborne": 2,
+    "charging": 0
+   },
+   {
+    "minute": 645,
+    "parked": [
+     3,
+     0,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "booked_ahead": 3,
+    "mean_battery": 105.94943137815244,
+    "airborne": 1,
+    "charging": 0
+   },
+   {
+    "minute": 650,
+    "parked": [
+     2,
+     0,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 2,
+    "mean_battery": 96.97986083750953,
+    "airborne": 2,
+    "charging": 0
+   },
+   {
+    "minute": 655,
+    "parked": [
+     2,
+     0,
+     1,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "booked_ahead": 2,
+    "mean_battery": 97.7465275041762,
+    "airborne": 2,
+    "charging": 1
+   },
+   {
+    "minute": 660,
+    "parked": [
+     2,
+     0,
+     0,
+     0,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 2,
+    "mean_battery": 94.25686341667091,
+    "airborne": 3,
+    "charging": 0
+   },
+   {
+    "minute": 665,
+    "parked": [
+     3,
+     0,
+     0,
+     1,
+     1
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 2,
+    "mean_battery": 94.25686341667091,
+    "airborne": 1,
+    "charging": 0
+   },
+   {
+    "minute": 670,
+    "parked": [
+     3,
+     0,
+     0,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 1,
+    "mean_battery": 90.38118483575975,
+    "airborne": 2,
+    "charging": 0
+   },
+   {
+    "minute": 675,
+    "parked": [
+     4,
+     0,
+     0,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 1,
+    "mean_battery": 90.38118483575975,
+    "airborne": 1,
+    "charging": 0
+   },
+   {
+    "minute": 680,
+    "parked": [
+     5,
+     0,
+     0,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 1,
+    "mean_battery": 90.38118483575975,
+    "airborne": 0,
+    "charging": 0
+   },
+   {
+    "minute": 685,
+    "parked": [
+     5,
+     0,
+     0,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 1,
+    "mean_battery": 90.38118483575975,
+    "airborne": 0,
+    "charging": 0
+   },
+   {
+    "minute": 690,
+    "parked": [
+     5,
+     0,
+     0,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 1,
+    "mean_battery": 90.38118483575975,
+    "airborne": 0,
+    "charging": 0
+   },
+   {
+    "minute": 695,
+    "parked": [
+     5,
+     0,
+     0,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 1,
+    "mean_battery": 90.38118483575975,
+    "airborne": 0,
+    "charging": 0
+   },
+   {
+    "minute": 700,
+    "parked": [
+     4,
+     0,
+     0,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 1,
+    "mean_battery": 86.12485408158778,
+    "airborne": 1,
+    "charging": 0
+   },
+   {
+    "minute": 705,
+    "parked": [
+     4,
+     0,
+     0,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 1,
+    "mean_battery": 86.12485408158778,
+    "airborne": 1,
+    "charging": 0
+   },
+   {
+    "minute": 710,
+    "parked": [
+     4,
+     0,
+     0,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 1,
+    "mean_battery": 86.89152074825445,
+    "airborne": 1,
+    "charging": 1
+   },
+   {
+    "minute": 715,
+    "parked": [
+     4,
+     0,
+     1,
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 1,
+    "mean_battery": 87.65818741492113,
+    "airborne": 0,
+    "charging": 0
+   },
+   {
+    "minute": 720,
+    "parked": [
+     4,
+     0,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 0,
+    "mean_battery": 83.75708101191377,
+    "airborne": 1,
+    "charging": 0
+   },
+   {
+    "minute": 725,
+    "parked": [
+     4,
+     0,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 0,
+    "mean_battery": 83.75708101191377,
+    "airborne": 1,
+    "charging": 0
+   },
+   {
+    "minute": 730,
+    "parked": [
+     4,
+     1,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 0,
+    "mean_battery": 83.75708101191377,
+    "airborne": 0,
+    "charging": 0
+   },
+   {
+    "minute": 735,
+    "parked": [
+     4,
+     1,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 0,
+    "mean_battery": 83.75708101191377,
+    "airborne": 0,
+    "charging": 0
+   },
+   {
+    "minute": 740,
+    "parked": [
+     4,
+     1,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 0,
+    "mean_battery": 83.75708101191377,
+    "airborne": 0,
+    "charging": 0
+   },
+   {
+    "minute": 745,
+    "parked": [
+     4,
+     1,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 0,
+    "mean_battery": 83.75708101191377,
+    "airborne": 0,
+    "charging": 0
+   },
+   {
+    "minute": 750,
+    "parked": [
+     4,
+     1,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 0,
+    "mean_battery": 83.75708101191377,
+    "airborne": 0,
+    "charging": 0
+   },
+   {
+    "minute": 755,
+    "parked": [
+     4,
+     1,
+     1,
+     0,
+     0
+    ],
+    "queue": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "booked_ahead": 0,
+    "mean_battery": 83.75708101191377,
+    "airborne": 0,
+    "charging": 0
+   }
+  ]
+ }
+}

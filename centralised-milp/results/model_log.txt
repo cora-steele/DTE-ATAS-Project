@@ -1,0 +1,46 @@
+Sanity check, 20 km trip:
+  flight time tau = 9 min (expect about 9)
+  energy E = 22.0 kWh = 12.0 hover + 10.0 cruise (expect about 22 = 12 + 10)
+  recharge time at 300 kW x eta 0.92 = 4.8 min (expect about 5)
+  OK
+
+Distance d_ij (km)
+             HUB      C1      C2      C3      C4
+     HUB       -    16.8    27.1    32.6    22.5
+      C1    16.8       -    21.2    22.8    38.8
+      C2    27.1    21.2       -    43.4    40.3
+      C3    32.6    22.8    43.4       -    54.2
+      C4    22.5    38.8    40.3    54.2       -
+
+Flight time tau_ij (min)
+             HUB      C1      C2      C3      C4
+     HUB       -       9      11      13      10
+      C1       9       -      10      10      14
+      C2      11      10       -      15      15
+      C3      13      10      15       -      18
+      C4      10      14      15      18       -
+
+Flight energy E_ij (kWh)
+             HUB      C1      C2      C3      C4
+     HUB       -    20.4    25.5    28.3    23.3
+      C1    20.4       -    22.6    23.4    31.4
+      C2    25.5    22.6       -    33.7    32.1
+      C3    28.3    23.4    33.7       -    39.1
+      C4    23.3    31.4    32.1    39.1       -
+
+Reserve R_j (kWh) = 20 min cruise (40 kWh) + E to alternate
+  HUB  alt = C1   R = 60.4 kWh   pads 3, stands 8, chargers 4
+  C1   alt = HUB  R = 60.4 kWh   pads 1, stands 3, chargers 1
+  C2   alt = C1   R = 62.6 kWh   pads 2, stands 3, chargers 2
+  C3   alt = C1   R = 63.4 kWh   pads 2, stands 3, chargers 2
+  C4   alt = HUB  R = 63.3 kWh   pads 2, stands 3, chargers 2
+Check against data/routes.csv: max |tau diff| = 0 min, max |E diff| = 0.004 kWh
+Carbon (kg CO2/kWh, hours 07..19, source placeholder): [0.22, 0.21, 0.19, 0.16, 0.13, 0.11, 0.1, 0.11, 0.13, 0.17, 0.22, 0.26, 0.27]
+Fleet: HUB 106 kWh, HUB 132 kWh, HUB 118 kWh, C1 128 kWh, C2 110 kWh, C3 100 kWh
+
+Actual day: 61 requests (36 pre-booked)
+greedy: served 32/61 (52.5%), pre-booked 55.6%, on-demand 48.0%, avg wait 0.9 min, S 1769, empty flights 0 (6% of km), grid 1504 kWh, 274.8 kg CO2 (8.59 kg/pax, 0.183 kg/kWh), holding 164 min, diversions 3, min landing margin 0.2 kWh, refused batt/pad/turn/other 0/0/0/0, end battery 150 kWh
+central weighted: served 54/61 (88.5%), pre-booked 97.2%, on-demand 76.0%, avg wait 4.0 min, S 637, empty flights 24 (31% of km), grid 1995 kWh, 322.4 kg CO2 (5.97 kg/pax, 0.162 kg/kWh), holding 0 min, diversions 0, min landing margin 60.5 kWh, refused batt/pad/turn/other 0/0/0/0, end battery 84 kWh
+  solver: 152 plans, mean 0.28 s (step 1 0.28 s, step 2 0.00 s), time-limit hits 0, failures 0
+central two_step: served 54/61 (88.5%), pre-booked 97.2%, on-demand 76.0%, avg wait 3.8 min, S 623, empty flights 25 (30% of km), grid 1984 kWh, 326.2 kg CO2 (6.04 kg/pax, 0.164 kg/kWh), holding 0 min, diversions 0, min landing margin 60.5 kWh, refused batt/pad/turn/other 0/0/0/0, end battery 83 kWh
+  solver: 152 plans, mean 1.71 s (step 1 1.09 s, step 2 0.62 s), time-limit hits 12, failures 0
