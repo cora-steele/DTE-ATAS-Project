@@ -1,0 +1,202 @@
+[
+ {
+  "N": 5,
+  "policy": "straight",
+  "flights": 1236,
+  "runs": 20,
+  "p_intrusion": 0.12459546925566344,
+  "p_se": 0.009393907612915269,
+  "extra_time": 0.0026441732730708156,
+  "intr_per_hour": 4.032
+ },
+ {
+  "N": 5,
+  "policy": "social",
+  "flights": 1242,
+  "runs": 20,
+  "p_intrusion": 0.004830917874396135,
+  "p_se": 0.0019674443944260774,
+  "extra_time": 0.006167777633094015,
+  "intr_per_hour": 0.144
+ },
+ {
+  "N": 10,
+  "policy": "straight",
+  "flights": 1227,
+  "runs": 10,
+  "p_intrusion": 0.2705786471067645,
+  "p_se": 0.012682758282411255,
+  "extra_time": 0.0026528964703336428,
+  "intr_per_hour": 9.552
+ },
+ {
+  "N": 10,
+  "policy": "social",
+  "flights": 1227,
+  "runs": 10,
+  "p_intrusion": 0.004889975550122249,
+  "p_se": 0.001991437188972175,
+  "extra_time": 0.009274269230797718,
+  "intr_per_hour": 0.144
+ },
+ {
+  "N": 20,
+  "policy": "straight",
+  "flights": 1214,
+  "runs": 5,
+  "p_intrusion": 0.40362438220757824,
+  "p_se": 0.014081187875066629,
+  "extra_time": 0.0025019654385839926,
+  "intr_per_hour": 18.144
+ },
+ {
+  "N": 20,
+  "policy": "social",
+  "flights": 1438,
+  "runs": 6,
+  "p_intrusion": 0.0,
+  "p_se": 0.0,
+  "extra_time": 0.021132713311759834,
+  "intr_per_hour": 0.04
+ },
+ {
+  "N": 40,
+  "policy": "straight",
+  "flights": 1437,
+  "runs": 3,
+  "p_intrusion": 0.6471816283924844,
+  "p_se": 0.012605506530668916,
+  "extra_time": 0.002477615731716714,
+  "intr_per_hour": 35.839999999999996
+ },
+ {
+  "N": 40,
+  "policy": "social",
+  "flights": 1389,
+  "runs": 3,
+  "p_intrusion": 0.013678905687544997,
+  "p_se": 0.0031166190107431236,
+  "extra_time": 0.046697609632581696,
+  "intr_per_hour": 0.48
+ },
+ {
+  "N": 60,
+  "policy": "straight",
+  "flights": 1455,
+  "runs": 2,
+  "p_intrusion": 0.770446735395189,
+  "p_se": 0.0110250749290792,
+  "extra_time": 0.0025142968386930287,
+  "intr_per_hour": 56.480000000000004
+ },
+ {
+  "N": 60,
+  "policy": "social",
+  "flights": 1339,
+  "runs": 2,
+  "p_intrusion": 0.026138909634055265,
+  "p_se": 0.004360155240879509,
+  "extra_time": 0.07427403462608227,
+  "intr_per_hour": 0.8400000000000001
+ },
+ {
+  "N": 80,
+  "policy": "straight",
+  "flights": 1932,
+  "runs": 2,
+  "p_intrusion": 0.8457556935817805,
+  "p_se": 0.00821719276352518,
+  "extra_time": 0.0025435220808043627,
+  "intr_per_hour": 75.84
+ },
+ {
+  "N": 80,
+  "policy": "social",
+  "flights": 1660,
+  "runs": 2,
+  "p_intrusion": 0.06325301204819277,
+  "p_se": 0.005974447018572118,
+  "extra_time": 0.14155794241419606,
+  "intr_per_hour": 1.92
+ },
+ {
+  "N": 120,
+  "policy": "straight",
+  "flights": 1447,
+  "runs": 1,
+  "p_intrusion": 0.8977194194885971,
+  "p_se": 0.00796585939730063,
+  "extra_time": 0.002555857840293807,
+  "intr_per_hour": 108.72
+ },
+ {
+  "N": 120,
+  "policy": "social",
+  "flights": 2104,
+  "runs": 2,
+  "p_intrusion": 0.17015209125475286,
+  "p_se": 0.008192095939520807,
+  "extra_time": 0.28962072220626306,
+  "intr_per_hour": 5.32
+ },
+ {
+  "N": 160,
+  "policy": "straight",
+  "flights": 1925,
+  "runs": 1,
+  "p_intrusion": 0.9428571428571428,
+  "p_se": 0.005290400570128866,
+  "extra_time": 0.0025433912894373295,
+  "intr_per_hour": 144.92999999999998
+ },
+ {
+  "N": 160,
+  "policy": "social",
+  "flights": 2258,
+  "runs": 2,
+  "p_intrusion": 0.3317094774136404,
+  "p_se": 0.009908310833035235,
+  "extra_time": 0.46918574947645325,
+  "intr_per_hour": 11.474999999999998
+ },
+ {
+  "N": 240,
+  "policy": "straight",
+  "flights": 2815,
+  "runs": 1,
+  "p_intrusion": 0.9751332149200711,
+  "p_se": 0.0029349627634154066,
+  "extra_time": 0.0024956820980054344,
+  "intr_per_hour": 213.36
+ },
+ {
+  "N": 240,
+  "policy": "social",
+  "flights": 1277,
+  "runs": 1,
+  "p_intrusion": 0.5833985904463587,
+  "p_se": 0.013795822773850304,
+  "extra_time": 0.6988654278171865,
+  "intr_per_hour": 26.88
+ },
+ {
+  "N": 320,
+  "policy": "straight",
+  "flights": 3760,
+  "runs": 1,
+  "p_intrusion": 0.9851063829787234,
+  "p_se": 0.00197536673091919,
+  "extra_time": 0.0024940567468691066,
+  "intr_per_hour": 276.405
+ },
+ {
+  "N": 320,
+  "policy": "social",
+  "flights": 2313,
+  "runs": 2,
+  "p_intrusion": 0.7682663207955037,
+  "p_se": 0.008773293524061296,
+  "extra_time": 0.8942529127778398,
+  "intr_per_hour": 46.7625
+ }
+]
