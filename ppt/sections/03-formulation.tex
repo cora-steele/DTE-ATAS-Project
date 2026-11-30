@@ -1,0 +1,453 @@
+\section{A Possible Formulation}
+
+\begin{frame}{A Possible Formulation}
+	We draw on \emph{Passenger-Centric Urban Air Mobility:
+		Fairness Trade-Offs and Operational Efficiency} by
+	\textbf{Mehdi Bennaceur, R\'emi Delmas and Youssef Hamadi (2022)},
+	all affiliated with Uber at the time.
+	
+	\vspace{0.25cm}
+	
+	\begin{itemize}
+		\item The paper asks how an urban air-taxi service can coordinate
+		passengers' journeys with the operation of an electric fleet.
+		
+		\item Authors group compatible bookings into shared flights based on
+		vertiport arrival times and waiting limits for each ticket class. They then
+		assign aircraft and schedule recharging to serve as many flights as possible
+		while limiting fast charging and operating costs.
+	\end{itemize}
+	
+	\vspace{0.25cm}
+	
+	\setbeamercolor{formulation relevance}{
+		fg=BristolDarkRed,
+		bg=BristolDarkRed!10!white
+	}
+	\begin{beamercolorbox}[wd=\textwidth,sep=0.2cm,rounded=true]{formulation relevance}
+		\small
+		Uber's experience in ride-hailing brings a practical perspective.
+		The paper's constrained optimisation model gives us a direct
+		starting point for the scheduling problem posed by NATS.
+	\end{beamercolorbox}
+\end{frame}
+
+\begin{frame}{Approach and Modelling Assumptions}
+	\small
+	A \textbf{broker} combines passenger bookings into scheduled flights.
+	A \textbf{fleet operator} checks how to serve those flights with the
+	available aircraft.
+	
+	\medskip
+	
+	\begin{columns}[T,onlytextwidth]
+		\begin{column}{0.47\textwidth}
+			\textbf{Pooling and scheduling}
+			\begin{itemize}
+				\item Pool bookings with the same origin and destination, up to seat capacity.
+				\item Arrival at the origin vertiport is uncertain.
+				A quantile determines when each party can depart.
+				\item Bookings may have a destination deadline. Ticket class sets
+				the maximum expected wait and its objective weight.
+			\end{itemize}
+		\end{column}
+		\begin{column}{0.49\textwidth}
+			\textbf{Routing and recharging}
+			\begin{itemize}
+				\item The fleet is homogeneous, with known starting vertiports
+				and pre-specified routes and flight times.
+				\item Empty flights are allowed to reposition aircraft for service.
+				\item Route energy use is bounded in advance. Slow and fast charging
+				are modelled at constant rates up to a charge ceiling.
+			\end{itemize}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{How a New Booking Is Processed}
+	\begin{columns}[c,onlytextwidth]
+		\begin{column}{0.46\textwidth}
+			\small
+			\textbf{Stage 1.} Beam search reuses the saved candidate groupings.
+			Inserts the booking, discards incompatible groupings and
+			passes updated list of flights with fixed departure times.
+			
+			\medskip
+			
+			\textbf{Stage 2.} Variable neighbourhood search starts from existing
+			fleet plan and updates aircraft assignments and charging.
+			
+			\medskip
+			
+			Accept once a feasible plan covers \textbf{every flight}.
+			If the search finds none within the time budget,
+			reject the new booking and keep the existing plan.
+			
+		\end{column}
+		\begin{column}{0.50\textwidth}
+			\centering
+			\scalebox{0.75}{
+				\begin{tikzpicture}[
+					box/.style={
+						rounded corners=3pt,
+						draw=BristolDarkRed!45,
+						fill=BristolDarkRed!7,
+						text=BristolDarkRed,
+						text width=4.55cm,
+						align=center,
+						minimum height=0.76cm,
+						inner sep=2.5pt,
+						font=\scriptsize
+					},
+					stage/.style={box, draw=BristolDarkRed, fill=BristolDarkRed, text=white},
+					decision/.style={box, densely dashed},
+					flow/.style={-{Stealth[length=4pt]}, draw=BristolDarkRed!75,
+						line width=0.55pt},
+					answer/.style={font=\scriptsize\bfseries, text=BristolDarkRed}
+					]
+					% Main workflow
+					\node[box] (booking) at (0,0) {New booking request};
+					\node[stage] (pool) at (0,-1.03)
+					{\textbf{Step 1} -- Pool passengers\\and schedule flights};
+					\node[box] (insert) at (0,-2.06)
+					{Add the booking to a compatible\\group or create a new flight};
+					\node[box] (schedule) at (0,-3.09)
+					{Updated flight list with fixed departure times};
+					\node[stage] (route) at (0,-4.12)
+					{\textbf{Step 2} -- Assign aircraft\\and schedule charging};
+					\node[decision] (check) at (0,-5.15)
+					{Feasible plan for every flight\\found within the time budget?};
+					
+					% Saved inputs
+					\node[box] (saved) at (5.25,0) {Saved candidate groupings};
+					\node[box] (fleet) at (5.25,-3.09) {Existing fleet plan};
+					
+					% Outcomes
+					\node[box] (accept) at (0,-6.48)
+					{Accept the booking and adopt\\the updated plan};
+					\node[box] (reject) at (5.25,-6.48)
+					{Reject the booking and keep\\the existing plan};
+					
+					\draw[flow] (booking) -- (pool);
+					\draw[flow] (pool) -- (insert);
+					\draw[flow] (insert) -- (schedule);
+					\draw[flow] (schedule) -- (route);
+					\draw[flow] (route) -- (check);
+					
+					\draw[flow,dashed] (saved.south) -- ++(0,-0.12)
+					-| ([xshift=1.5cm]pool.north);
+					\draw[flow,dashed] (fleet.south) -- ++(0,-0.12)
+					-| ([xshift=1.5cm]route.north);
+					
+					\draw[flow] (check.south)
+					-- node[midway,left,answer] {Yes} (accept.north);
+					\draw[flow] ([xshift=1.5cm]check.south) -- ++(0,-0.24)
+					-| node[pos=0.25,above,answer] {No} (reject.north);
+			\end{tikzpicture}}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{Stage 1 -- Bookings and Departure Windows}
+	\small
+	Work with bookings $i\in\mathcal D$ on a single origin--destination route.
+	Each candidate flight $k\in\mathcal K$ has $C$ seats.
+	
+	\medskip
+	
+	\begin{columns}[T,onlytextwidth]
+		\begin{column}{0.50\textwidth}
+			\textbf{Booking data}
+			\begin{itemize}
+				\item $w_i$ is the number of passengers in booking $i$.
+				\item $\nu_i$ is the random arrival time at the origin.
+				Write $\mu_i=\mathbb E[\nu_i]$ and let $q_i$ be its $(1-\delta)$ quantile.
+				\item $c_i$ is the ticket class, with maximum expected wait $t_{c_i}$
+				and waiting-time weight $\alpha_{c_i}$.
+				\item $t_i^{\max}$ is the latest departure consistent with any
+				destination deadline.
+			\end{itemize}
+		\end{column}
+		\begin{column}{0.46\textwidth}
+			\textbf{Decision variables}
+			\begin{itemize}
+				\item $x_{ki}\in\{0,1\}$ indicates assignment of booking $i$ to flight $k$.
+				\item $y_k\in\{0,1\}$ indicates whether flight $k$ is used.
+				\item $f_k$ is the scheduled departure time of flight $k$.
+			\end{itemize}
+			For each assigned booking, departure must lie in
+			\[
+			\bigl[q_i,\ \min\{t_i^{\max},\,\mu_i+t_{c_i}\}\bigr].
+			\]
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{Stage 1 -- Pooling and Scheduling Model}
+	\small
+	
+	Let \(D\) be the number of bookings and candidate flights.
+	Both \(i\) and \(k\) range from \(1\) to \(D\).
+	
+	\setlength{\jot}{0pt}
+	\setlength{\abovedisplayskip}{4pt}
+	\setlength{\belowdisplayskip}{4pt}
+	\begin{alignat*}{3}
+		\min_{x,y,f}\quad & \rlap{\(\displaystyle
+			\lambda_p \sum_{k=1}^{D} y_k
+			+ \sum_{k=1}^{D}\sum_{i=1}^{D}
+			\alpha_{c_i}\,x_{ki}\bigl(f_k-\mathbb E[\nu_i]\bigr)
+			\)} &&&& \tag{1} \\[0.8em]
+		\text{s.t.}\quad & {\textstyle\sum_{i=1}^{D}} w_i x_{ki} \le C y_k
+		&\quad& \forall k &\quad& \text{Seat capacity} \tag{2} \\[0.25em]
+		& {\textstyle\sum_{k=1}^{D}} x_{ki} = 1
+		&\quad& \forall i &\quad& \text{Assign each booking once} \tag{3} \\[0.25em]
+		& x_{ki} f_k \le t_i^{\max}
+		&\quad& \forall i,k &\quad& \text{Latest departure} \tag{4} \\[0.25em]
+		& x_{ki}\bigl(f_k-\mathbb E[\nu_i]\bigr) \le t_{c_i}
+		&\quad& \forall i,k &\quad& \text{Class-specific wait limit} \tag{5} \\[0.25em]
+		& f_k \ge q_{1-\delta}^{\nu_i}\,x_{ki}
+		&\quad& \forall i,k &\quad& \text{Arrival quantile} \tag{6} \\[0.25em]
+		& y_{k+1} \le y_k
+		&\quad& \forall k<D &\quad& \text{Order flight activation} \tag{7} \\[0.25em]
+		& f_{k+1} \le f_k
+		&\quad& \forall k<D &\quad& \text{Order departure times} \tag{8} \\[0.25em]
+		& x_{ki},y_k\in\{0,1\},\quad f_k\in\mathbb R
+		&\quad& \forall i,k &\quad& \text{Variable domains}
+	\end{alignat*}
+	
+	\vspace{0.25cm}
+	
+	A sufficiently large \(\lambda_p\) prioritises using fewer flights.
+	The paper linearises the products \(x_{ki}f_k\) using big-\(M\).
+\end{frame}
+
+\begin{frame}{Stage 1 -- Numerical Example}
+	\small
+	Three bookings request $A\to B$. Each aircraft has $C=3$ seats.
+	All times below are in minutes after 09:00.
+	
+	\medskip
+	\centering
+	\begin{tabular}{@{}lccccc@{}}
+		\hline
+		Booking & Seats $w_i$ & Mean $\mu_i$ & Quantile $q_i$
+		& Max. wait $t_{c_i}$ & Weight $\alpha_{c_i}$ \\
+		\hline
+		1 (Premium) & 1 & 0 & 3  & 8  & 2 \\
+		2 (Regular) & 2 & 2 & 5  & 15 & 1 \\
+		3 (Regular) & 1 & 8 & 11 & 15 & 1 \\
+		\hline
+	\end{tabular}
+	\par
+	\medskip
+	
+	\raggedright
+	Four passengers require at least two flights. Bookings 1 and 3 cannot
+	share a flight because booking 3 is ready at minute 11 and booking 1
+	must leave by minute 8. Assume no destination deadlines.
+	
+	\medskip
+	\centering
+	\begin{tabular}{@{}lcc@{}}
+		\hline
+		Groups & Departure times & Weighted expected wait \\
+		\hline
+		$\{1,2\}$ and $\{3\}$ & 09:05 and 09:11
+		& $2\cdot 5+3+3=\mathbf{16}$ \\
+		$\{1\}$ and $\{2,3\}$ & 09:03 and 09:11
+		& $2\cdot 3+9+3=18$ \\
+		\hline
+	\end{tabular}
+	\par
+	\medskip
+	\raggedright
+	\textbf{Selected plan.} Pool bookings 1 and 2 and give booking 3 its own flight.
+\end{frame}
+
+\begin{frame}{Stage 2 -- Aircraft Routes and Charging Decisions}
+	\small
+	Stage 1 supplies the flight requests $r\in\mathcal R$.
+	Each $r=(r^-,r^+,t_r^-,t_r^+)$ fixes the origin, destination,
+	departure time and arrival time.
+	
+	\vspace{0.15cm}
+	\begin{itemize}
+		\item $v\in\mathcal V$ indexes aircraft. A dummy request $o_v$ marks
+		the initial location and availability time of aircraft $v$.
+		\item $y^v_{rr'}\in\{0,1\}$ indicates that $v$ operates $r'$ immediately
+		after $r$ in its sequence. The connection can include an empty flight.
+		\item $t^{v,a}_{rr'}$ and $t^{v,b}_{rr'}$ are charging durations.
+		For each stop $j\in\{a,b\}$, $s^{v,j}_{rr'}=1$ selects slow
+		mode and $s^{v,j}_{rr'}=0$ selects fast mode.
+		\item $e^v_{r^-},e^v_{r^+}$ are the states of charge at take-off
+		and landing. $b^v_{rr'}$ is the total charge added between flights.
+	\end{itemize}
+	\vspace{0.15cm}
+	\[
+	\text{Flight }r\;\longrightarrow\;
+	\underbrace{\text{Charge at } r^+}_{a}\;\longrightarrow\;
+	\text{Reposition if needed}\;\longrightarrow\;
+	\underbrace{\text{Charge at } r'^{-}}_{b}\;\longrightarrow\;
+	\text{Flight }r'
+	\]
+	When $r^+=r'^{-}$, there is one charging stop and one mode.
+\end{frame}
+
+\begin{frame}{Stage 2 -- Objective and Aircraft Assignment}
+	\footnotesize
+	
+	Minimise unserved flights first, then fast charges, then operating
+	and electricity costs.
+	\begin{equation*}
+		\min\quad
+		\alpha_u n_u + \alpha_f n_f
+		+ \sum_{v\in V}\sum_{(r,r')\in\mathcal R\times\mathcal R}
+		\bigl(c_{r,r'}y^v_{r,r'} + p_e b^v_{r,r'}\bigr).
+		\tag{9}
+	\end{equation*}
+	
+	The penalties \(\alpha_u,\alpha_f\) set the priorities. The connection
+	cost \(c_{r,r'}\) includes operating costs and landing fees, less flight
+	revenue. It is infinite for time-infeasible connections.
+	The electricity price per SoC unit is \(p_e\).
+	
+	\begin{align*}
+		\text{s.t.}\qquad \sum_{v\in V} y^v_{r',r} &\le 1
+		&& \text{At most one aircraft per connection} \tag{10} \\
+		\sum_{r\in\mathcal R} y^v_{r,r'} &\le 1
+		&& \text{At most one predecessor per aircraft} \tag{11} \\
+		\sum_{r'\in\mathcal R} y^v_{r,r'} &\le 1
+		&& \text{At most one successor per aircraft} \tag{12} \\
+		y^v_{r,r'} &\le \sum_{p\in\mathcal R} y^v_{p,r}
+		&& \text{Path continuity for } r\notin U \tag{13}
+	\end{align*}
+	
+	Here \(U\) contains the dummy start requests.
+\end{frame}
+
+\begin{frame}{Stage 2 -- Charging Time and Energy Purchased}
+	\footnotesize
+	
+	Let \(H_{rr'}=t_{r'^-}-t_{r^+}-t_{r^+\to r'^-}\) be the time left
+	after repositioning, \(I_{rr'}=\mathbf{1}_{\{r^+\ne r'^-\}}\) indicate
+	repositioning, and \(\Delta\) be the minimum turnaround time.
+	
+	\begin{align*}
+		t^{v,a}_{r,r'} &\le \max\{H_{rr'}-\Delta I_{rr'},0\}
+		&& \text{Time to charge after }r \tag{14} \\
+		t^{v,b}_{r,r'} &\le \max\{H_{rr'}-\Delta I_{rr'},0\}
+		&& \text{Time to charge before }r' \tag{15} \\
+		t^{v,a}_{r,r'}+t^{v,b}_{r,r'} &\le \max\{H_{rr'},0\}
+		&& \text{Total charging time} \tag{16}
+	\end{align*}
+	
+	Write \(\gamma(s)=\gamma_s s+\gamma_f(1-s)\) for the charging rate
+	and \(\mathrm{ToC}\) for the charge ceiling.
+	
+	\begin{align*}
+		b^{v,a}_{r,r'} &=
+		\min\bigl\{\mathrm{ToC}-e^v_{r^+},\,
+		t^{v,a}_{r,r'}\gamma(s^{v,a}_{r,r'})\bigr\}
+		&& \text{First charge} \tag{17} \\[0.25em]
+		b^{v,b}_{r,r'} &=
+		\min\bigl\{\mathrm{ToC}-(e^v_{r^+}-g_{r'^-\to r'^+}+b^{v,a}_{r,r'}),\,
+		t^{v,b}_{r,r'}\gamma(s^{v,b}_{r,r'})\bigr\}
+		&& \text{Second charge} \tag{18} \\[0.25em]
+		b^v_{r,r'} &= b^{v,a}_{r,r'}+b^{v,b}_{r,r'}
+		&& \text{Total energy purchased} \tag{19}
+	\end{align*}
+\end{frame}
+
+\begin{frame}{Stage 2 -- State of Charge and Take-Off}
+	\footnotesize
+	
+	\(g_{i\to j}\) is the assumed upper bound on energy use for leg \(i\to j\).
+	The big-\(M\) inequalities enforce the battery balance on selected connections.
+	
+	\begin{align*}
+		e^v_{r_0^-} &= e^v_{r_0^+}=\mathrm{ToC}
+		&& \text{Start at the charge ceiling} \tag{20} \\[0.25em]
+		e^v_{r'^+} &= e^v_{r'^-}-g_{r'^-\to r'^+}
+		&& \text{Energy used by flight }r' \tag{21} \\[0.25em]
+		e^v_{r'^-}
+		&\le e^v_{r^+}-g_{r^+\to r'^-}+b^v_{r,r'}+(1-y^v_{r,r'})M
+		&& \text{Battery balance upper bound} \tag{22} \\[0.25em]
+		e^v_{r'^-}
+		&\ge e^v_{r^+}-g_{r^+\to r'^-}+b^v_{r,r'}-(1-y^v_{r,r'})M
+		&& \text{Battery balance lower bound} \tag{23} \\[0.25em]
+		y^v_{r,r'}\,\mathrm{SoC}_{\min} &\le e^v_{r'^-}
+		&& \text{Minimum SoC before service} \tag{24} \\[0.25em]
+		y^v_{r,r'}\,\mathrm{SoC}_{\min} &\le e^v_{r^+}+b^{v,a}_{r,r'}
+		&& \text{Minimum SoC before repositioning} \tag{25} \\[0.25em]
+		s^{v,a}_{r,r'} &= s^{v,b}_{r,r'} \quad\text{if }r^+=r'^-
+		&& \text{Same mode at the same stop} \tag{26}
+	\end{align*}
+	
+	In (22), \(r_0\in U\) is the dummy start request for aircraft \(v\).
+\end{frame}
+
+\begin{frame}{Stage 2 -- Penalty Counts and Variable Domains}
+	\small
+	
+	\begin{align*}
+		n_u
+		&= \sum_{r\in\mathcal R}
+		\left(1-\sum_{v\in V}\sum_{p\in\mathcal R}y^v_{p,r}\right)
+		&& \text{Unserved flights} \tag{27} \\[0.5em]
+		n_f
+		&= \sum_{v\in V}\sum_{r,r'\in\mathcal R}
+		\Bigl[
+		\bigl(s^{v,a}_{r',r}+s^{v,b}_{r',r}\bigr)
+		\mathbf{1}_{\{r^+\ne r'^-\}}
+		+ s^{v,a}_{r',r}\mathbf{1}_{\{r^+=r'^-\}}
+		\Bigr]
+		&& \text{Charging count as printed} \tag{28}
+	\end{align*}
+	
+	\[
+	\begin{aligned}
+		y^v_{r,r'},\;s^{v,a}_{r,r'},\;s^{v,b}_{r,r'} &\in \{0,1\},\\
+		t^{v,a}_{r,r'},\;t^{v,b}_{r,r'} &\in [0,|T|],\\
+		b^{v,a}_{r,r'},\;b^{v,b}_{r,r'} &\in [0,\mathrm{ToC}],\\
+		e^v_{r^-},\;e^v_{r^+} &\in [\mathrm{BoC},\mathrm{ToC}].
+	\end{aligned}
+	\]
+	
+\end{frame}
+\begin{frame}{Stage 2 -- Numerical Example}
+	\small
+	One aircraft starts at $A$ with $80$ SoC units, also its charge ceiling.
+	The minimum is $60$ units at take-off and $15$ at landing. Turnaround takes at least $5$ minutes.
+	
+	\medskip
+	\centering
+	\begin{tabular}{@{}lcclc@{}}
+		\hline
+		Flight & Origin & Destination & Schedule & Energy use \\
+		\hline
+		$r_1$ & $A$ & $B$ & 09:05--09:15 & $45$ \\
+		$r_2$ & $B$ & $C$ & 09:35--09:45 & $40$ \\
+		\hline
+	\end{tabular}
+	\par
+	\medskip
+	
+	\raggedright
+	After $r_1$, the aircraft has $35$ units and needs $25$ more.
+	Both modes fit the 20-minute gap at $B$, even with five minutes
+	set aside for turnaround.
+	\[
+	\underbrace{25/2=12.5\text{ min}}_{\text{slow, 2 units/min}}
+	\qquad
+	\underbrace{25/5=5\text{ min}}_{\text{fast, 5 units/min}}
+	\]
+	\[
+	80 \xrightarrow{\text{fly } r_1} 35
+	\xrightarrow{\text{charge at }B} 60
+	\xrightarrow{\text{fly } r_2} 20 .
+	\]
+	
+	\textbf{Selected plan.} Set $y^v_{r_1r_2}=1$ and charge slowly for
+	$12.5$ minutes. Both flights are served with zero fast charges.
+\end{frame}

@@ -1,0 +1,186 @@
+\section{The Problem}
+
+\begin{frame}{The Problem}
+	An urban air-taxi system brings together \textbf{passengers, vehicles,
+		ground infrastructure, energy resources, airspace and intermediaries}.
+	The problem is to design, optimise and control this transport system.
+	
+	\medskip
+	
+	\setbeamercolor{problem objective}{use=structure,fg=structure.fg,bg=structure.fg!10!white}
+	\begin{beamercolorbox}[wd=\textwidth,sep=0.22cm,rounded=true]{problem objective}
+		\textbf{Objective.} Maximise passenger transport capacity while
+		keeping operations safe, reliable and viable.
+	\end{beamercolorbox}
+	
+	\medskip
+	
+	\begin{itemize}
+		\item \textbf{Decentralisation.} Explore which decisions can be made
+		locally and how vehicles and operators could coordinate.
+		\item \textbf{Energy and emissions.} Account for energy consumption
+		and associated CO$_2$ emissions in the model.
+	\end{itemize}
+\end{frame}
+
+% Use native LaTeX boxes so the diagram remains editable in this file.
+\begingroup
+\newcommand{\problemDimension}[2]{%
+	\fcolorbox{structure.fg!25!white}{structure.fg!5!white}{%
+		\parbox[c][0.99cm][c]{0.40\linewidth}{%
+			\centering\scriptsize\textbf{#1}\par #2}}}
+\newcommand{\problemDecision}[1]{%
+	\colorbox{structure.fg}{%
+		\parbox[c][0.32cm][c]{\dimexpr\linewidth-2\fboxsep\relax}{%
+			\centering\scriptsize\bfseries\color{white}#1}}}
+\newcommand{\problemFlow}{%
+	\hspace{0.5\fboxsep}{\scriptsize\color{structure.fg}$\downarrow$}%
+	\hspace{0.5\fboxsep}}
+
+\begin{frame}{Dimensions Involved}
+	
+	\begin{columns}[c,onlytextwidth]
+		\begin{column}{0.45\textwidth}
+			In this problem we have six dimensions involved, covering its inputs,
+			transport operations and performance objectives.
+			
+			\bigskip
+			
+			\textbf{Planning}
+			
+			\smallskip
+			
+			Set schedules, assign vehicles, allocate capacity across routes
+			and plan recharging.
+			
+			\bigskip
+			
+			\textbf{Operational control}
+			
+			\smallskip
+			
+			Assign newly arriving passengers to flights, manage delays,
+			reroute vehicles and resolve conflicts in real time.
+		\end{column}
+		
+		\begin{column}{0.51\textwidth}
+			\centering
+			\usebeamercolor{structure}
+			\setlength{\fboxsep}{3pt}
+			\setlength{\tabcolsep}{0pt}
+			\renewcommand{\arraystretch}{0.95}
+			\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccc@{}}
+				\problemDimension{Passenger demand}{Origins, destinations,\\ arrival times}
+				&& \problemDimension{Ground infrastructure}{Vertiports, pads,\\ stands, chargers} \\
+				\problemFlow && \problemFlow \\
+				\multicolumn{3}{@{}c@{}}{\problemDecision{Planning}} \\
+				\problemFlow && \problemFlow \\
+				\problemDimension{Airspace}{Routes, capacity,\\ separation}
+				& {\scriptsize\color{structure.fg}$\quad\leftrightarrow$}
+				& \problemDimension{Fleet}{Assign, schedule,\\ rebalance} \\
+				\problemFlow && \problemFlow \\
+				\multicolumn{3}{@{}c@{}}{\problemDecision{Operational control}} \\
+				\problemFlow && \problemFlow \\
+				\problemDimension{Passenger experience}{Waiting time, service,\\ reliability}
+				&& \problemDimension{Energy}{Flight energy and\\ charging power}
+			\end{tabular*}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{Subproblems and Methods}
+	\small
+	
+	\vspace{0.3cm}
+	
+	Some of the subproblems that appear due to this structure:
+	
+	\begin{itemize}
+		\item \textbf{Transport network design.} Choose vertiport locations and routes.
+		\item \textbf{Dynamic fleet management.} Assign and reposition air taxis as demand changes.
+		\item \textbf{Vertiport operations.} Coordinate take-offs, landings and pad use.
+		\item \textbf{Air traffic separation.} Maintain safe spacing between aircraft.
+		\item \textbf{Passenger experience optimisation.} Reduce waiting times and improve reliability.
+		\item \textbf{Energy optimisation.} Reduce energy use and schedule recharging.
+	\end{itemize}
+	
+	\medskip
+	
+	And some modelling tools which are applied for this type of problems are:
+	
+	\begin{itemize}
+		\item \textbf{Queueing theory} for waiting times and congestion.
+		\item \textbf{Separation constraints} for minimum spacing between aircraft.
+		\item \textbf{Constraint programming} for scheduling and resource allocation.
+	\end{itemize}
+	
+	\vspace{1.3cm}
+\end{frame}
+
+\begin{frame}{Subproblems and Methods}
+	\small
+	
+	\vspace{0.3cm}
+	
+	Some of the subproblems that appear due to this structure:
+	
+	\begin{itemize}
+		\item \textbf{Transport network design.} Choose vertiport locations and routes.
+		\item \textbf{Dynamic fleet management.} Assign and reposition air taxis as demand changes.
+		\item \textbf{Vertiport operations.} Coordinate take-offs, landings and pad use.
+		\item \textbf{Air traffic separation.} Maintain safe spacing between aircraft.
+		\item \textbf{Passenger experience optimisation.} Reduce waiting times and improve reliability.
+		\item \textbf{Energy optimisation.} Reduce energy use and schedule recharging.
+	\end{itemize}
+	
+	\medskip
+	
+	And some modelling tools which are applied for this type of problems are:
+	
+	\begin{itemize}
+		\item \textbf{Queueing theory} for waiting times and congestion.
+		\item \textbf{Separation constraints} for minimum spacing between aircraft.
+		\item \tikz[remember picture,baseline=(focus.base)]{%
+			\node[inner sep=0pt,outer sep=0pt] (focus)
+			{\textbf{Constraint programming}};
+		}\enspace for scheduling and resource allocation.
+	\end{itemize}
+	
+	\begin{tikzpicture}[remember picture,overlay]
+		\draw[red!75!black,line width=0.85pt,line cap=round]
+		([xshift=-4pt]focus.west)
+		.. controls ([xshift=-4pt,yshift=9pt]focus.west)
+		and ([xshift=3pt,yshift=10pt]focus.east)
+		.. ([xshift=3pt]focus.east)
+		.. controls ([xshift=3pt,yshift=-9pt]focus.east)
+		and ([xshift=-4pt,yshift=-8pt]focus.west)
+		.. cycle;
+		
+		\node[
+		anchor=west,
+		text=red!75!black,
+		font=\large\usefont{OT1}{pzc}{m}{it},
+		rotate=-4
+		] (focus-note) at ([xshift=1.15cm,yshift=-0.60cm]focus.east)
+		{we will focus on this};
+		
+		\draw[red!75!black,line width=0.85pt,-{Stealth[length=4pt]}]
+		(focus-note.west) to[bend left=12]
+		([xshift=-7pt,yshift=-4pt]focus.east);
+		\coordinate (literature-height) at ([yshift=0.6cm]focus.east);
+		\coordinate (literature-margin) at ([xshift=-0.65cm]current page.east);
+		
+		\node[
+		anchor=east,
+		align=center,
+		text=red!75!black,
+		font=\large\usefont{OT1}{pzc}{m}{it},
+		rotate=-4
+		] at (literature-margin |- literature-height)
+		{a lot of literature\\
+			on methodology\\
+			for the problem!};
+	\end{tikzpicture}
+	
+	\vspace{0.7cm}
+\end{frame}
