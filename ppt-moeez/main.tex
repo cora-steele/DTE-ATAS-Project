@@ -1,0 +1,924 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usetheme{default}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\definecolor{BristolDarkRed}{HTML}{800D24}
+\setbeamercolor{structure}{fg=BristolDarkRed}
+\setbeamercolor{title}{fg=white,bg=BristolDarkRed}
+\setbeamercolor{subtitle}{fg=white}
+\setbeamercolor{frametitle}{fg=BristolDarkRed}
+\setbeamerfont{title}{size=\LARGE,series=\bfseries}
+\setbeamerfont{subtitle}{size=\normalsize,series=\mdseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{section in toc}[circle]
+\setbeamertemplate{section in toc shaded}[default][66]
+
+\title[The NATS MDM3 Challenge]{The NATS MDM3 Challenge}
+\subtitle{The Urban Air Mobility Problem}
+\author{%
+  Iker Caballero Bragagnini\texorpdfstring{\\}{, }
+  Muhammad Moeez\texorpdfstring{\\}{, }
+  Shuyu Qie\texorpdfstring{\\}{, }
+  Cora Steele}
+\institute{University of Bristol}
+\date{}
+
+\setbeamertemplate{title page}{%
+  \vspace*{0.25cm}
+  \noindent\includegraphics[width=3.45cm]{university-of-bristol.png}\par
+  \vfill
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.51\textwidth}
+      \begin{beamercolorbox}[wd=\linewidth,sep=0.42cm]{title}
+        \usebeamerfont{title}\inserttitle\par
+        \vskip0.32cm
+        {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}
+      \end{beamercolorbox}
+      \vskip0.42cm
+      {\usebeamerfont{author}\insertauthor\par}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \centering
+      \includegraphics[width=\linewidth,trim=245bp 215bp 350bp 215bp,clip]{evtol.png}
+    \end{column}
+  \end{columns}
+  \vfill
+}
+
+% Show the contents again whenever a section begins.
+\AtBeginSection[]{%
+  \begin{frame}{Contents}
+    \tableofcontents[currentsection]
+  \end{frame}
+}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% ===================== 01-introduction =====================
+\section{An Introduction}
+
+\begin{frame}{An Introduction}
+	\begin{columns}[c,onlytextwidth]
+		\begin{column}{0.47\textwidth}
+			\textbf{Electric vertical take-off and landing} (eVTOL) aircraft
+			could offer a new way to travel around cities as air-taxis.
+			
+			\medskip
+			
+			\begin{itemize}
+				\item By making use of the third spatial dimension, air taxis
+				could connect locations along routes that are
+				unavailable at street level.
+				\item However, they raise new operational
+				and organisational challenges: safety, environment, efficiency, etc.
+			\end{itemize}
+		\end{column}
+		
+		\begin{column}{0.50\textwidth}
+			\centering
+			\includegraphics[width=\linewidth]{urban-air-mobility.png}
+			\par\smallskip
+		\end{column}
+	\end{columns}
+	\vspace{0.3cm}
+	
+	\setbeamercolor{intro summary}{fg=BristolDarkRed,bg=BristolDarkRed!10!white}
+	\begin{beamercolorbox}[wd=\textwidth,sep=0.22cm,center,rounded=true]{intro summary}
+		\footnotesize
+		We now present how we structured the problem,
+		some preliminary results and relevant insights.
+	\end{beamercolorbox}
+\end{frame}
+
+% ===================== 01b-crowd-and-hub =====================
+% Two short motivating studies, at the end of the Introduction (no \section here).
+% Converted from Extension_No_central_control__hub_layout.pptx.
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Simple Rules Work, Until the Sky Gets Crowded}
+  {\small\color{BristolDarkRed}\textbf{No central control.}}
+  {\small \textbf{Rule 1:} go to your goal. \ \textbf{Rule 2:} keep away from others. {\color{black!55}(From a model of people walking in a crowd.)}}
+  \medskip
+
+  \centering
+  \includegraphics[width=0.95\textwidth]{crowd_rules.png}
+  \vfill
+  \raggedright
+  \footnotesize\color{black!60} Model after Helbing and Moln\'ar (1995). Assumed: 180\,km/h, 150\,m safety bubble, 40-second look-ahead.
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Separate Pads Stop the Hub from Jamming}
+  {\small\color{BristolDarkRed}\textbf{Hub layout.}}
+  {\small Two shared pads are like a narrow door: when all stands are full, nobody can land or leave.}
+  \medskip
+
+  \centering
+  \includegraphics[width=0.95\textwidth]{hub_layout.png}
+  \vfill
+  \raggedright
+  \footnotesize\color{black!60} One hub, 2 pads, 6 stands, about 20 minutes per aircraft on a stand. Idea from Helbing et al.\ (2005).
+\end{frame}
+
+% ===================== 02-problem =====================
+\section{The Problem}
+
+\begin{frame}{The Problem}
+	An urban air-taxi system brings together \textbf{passengers, vehicles,
+		ground infrastructure, energy resources, airspace and intermediaries}.
+	The problem is to design, optimise and control this transport system.
+	
+	\medskip
+	
+	\setbeamercolor{problem objective}{use=structure,fg=structure.fg,bg=structure.fg!10!white}
+	\begin{beamercolorbox}[wd=\textwidth,sep=0.22cm,rounded=true]{problem objective}
+		\textbf{Objective.} Maximise passenger transport capacity while
+		keeping operations safe, reliable and viable.
+	\end{beamercolorbox}
+	
+	\medskip
+	
+	\begin{itemize}
+		\item \textbf{Decentralisation.} Explore which decisions can be made
+		locally and how vehicles and operators could coordinate.
+		\item \textbf{Energy and emissions.} Account for energy consumption
+		and associated CO$_2$ emissions in the model.
+	\end{itemize}
+\end{frame}
+
+% Use native LaTeX boxes so the diagram remains editable in this file.
+\begingroup
+\newcommand{\problemDimension}[2]{%
+	\fcolorbox{structure.fg!25!white}{structure.fg!5!white}{%
+		\parbox[c][0.99cm][c]{0.40\linewidth}{%
+			\centering\scriptsize\textbf{#1}\par #2}}}
+\newcommand{\problemDecision}[1]{%
+	\colorbox{structure.fg}{%
+		\parbox[c][0.32cm][c]{\dimexpr\linewidth-2\fboxsep\relax}{%
+			\centering\scriptsize\bfseries\color{white}#1}}}
+\newcommand{\problemFlow}{%
+	\hspace{0.5\fboxsep}{\scriptsize\color{structure.fg}$\downarrow$}%
+	\hspace{0.5\fboxsep}}
+
+\begin{frame}{Dimensions Involved}
+	
+	\begin{columns}[c,onlytextwidth]
+		\begin{column}{0.45\textwidth}
+			In this problem we have six dimensions involved, covering its inputs,
+			transport operations and performance objectives.
+			
+			\bigskip
+			
+			\textbf{Planning}
+			
+			\smallskip
+			
+			Set schedules, assign vehicles, allocate capacity across routes
+			and plan recharging.
+			
+			\bigskip
+			
+			\textbf{Operational control}
+			
+			\smallskip
+			
+			Assign newly arriving passengers to flights, manage delays,
+			reroute vehicles and resolve conflicts in real time.
+		\end{column}
+		
+		\begin{column}{0.51\textwidth}
+			\centering
+			\usebeamercolor{structure}
+			\setlength{\fboxsep}{3pt}
+			\setlength{\tabcolsep}{0pt}
+			\renewcommand{\arraystretch}{0.95}
+			\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccc@{}}
+				\problemDimension{Passenger demand}{Origins, destinations,\\ arrival times}
+				&& \problemDimension{Ground infrastructure}{Vertiports, pads,\\ stands, chargers} \\
+				\problemFlow && \problemFlow \\
+				\multicolumn{3}{@{}c@{}}{\problemDecision{Planning}} \\
+				\problemFlow && \problemFlow \\
+				\problemDimension{Airspace}{Routes, capacity,\\ separation}
+				& {\scriptsize\color{structure.fg}$\quad\leftrightarrow$}
+				& \problemDimension{Fleet}{Assign, schedule,\\ rebalance} \\
+				\problemFlow && \problemFlow \\
+				\multicolumn{3}{@{}c@{}}{\problemDecision{Operational control}} \\
+				\problemFlow && \problemFlow \\
+				\problemDimension{Passenger experience}{Waiting time, service,\\ reliability}
+				&& \problemDimension{Energy}{Flight energy and\\ charging power}
+			\end{tabular*}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{Subproblems and Methods}
+	\small
+	
+	\vspace{0.3cm}
+	
+	Some of the subproblems that appear due to this structure:
+	
+	\begin{itemize}
+		\item \textbf{Transport network design.} Choose vertiport locations and routes.
+		\item \textbf{Dynamic fleet management.} Assign and reposition air taxis as demand changes.
+		\item \textbf{Vertiport operations.} Coordinate take-offs, landings and pad use.
+		\item \textbf{Air traffic separation.} Maintain safe spacing between aircraft.
+		\item \textbf{Passenger experience optimisation.} Reduce waiting times and improve reliability.
+		\item \textbf{Energy optimisation.} Reduce energy use and schedule recharging.
+	\end{itemize}
+	
+	\medskip
+	
+	And some modelling tools which are applied for this type of problems are:
+	
+	\begin{itemize}
+		\item \textbf{Queueing theory} for waiting times and congestion.
+		\item \textbf{Separation constraints} for minimum spacing between aircraft.
+		\item \textbf{Constraint programming} for scheduling and resource allocation.
+	\end{itemize}
+	
+	\vspace{1.3cm}
+\end{frame}
+
+\begin{frame}{Subproblems and Methods}
+	\small
+	
+	\vspace{0.3cm}
+	
+	Some of the subproblems that appear due to this structure:
+	
+	\begin{itemize}
+		\item \textbf{Transport network design.} Choose vertiport locations and routes.
+		\item \textbf{Dynamic fleet management.} Assign and reposition air taxis as demand changes.
+		\item \textbf{Vertiport operations.} Coordinate take-offs, landings and pad use.
+		\item \textbf{Air traffic separation.} Maintain safe spacing between aircraft.
+		\item \textbf{Passenger experience optimisation.} Reduce waiting times and improve reliability.
+		\item \textbf{Energy optimisation.} Reduce energy use and schedule recharging.
+	\end{itemize}
+	
+	\medskip
+	
+	And some modelling tools which are applied for this type of problems are:
+	
+	\begin{itemize}
+		\item \textbf{Queueing theory} for waiting times and congestion.
+		\item \textbf{Separation constraints} for minimum spacing between aircraft.
+		\item \tikz[remember picture,baseline=(focus.base)]{%
+			\node[inner sep=0pt,outer sep=0pt] (focus)
+			{\textbf{Constraint programming}};
+		}\enspace for scheduling and resource allocation.
+	\end{itemize}
+	
+	\begin{tikzpicture}[remember picture,overlay]
+		\draw[red!75!black,line width=0.85pt,line cap=round]
+		([xshift=-4pt]focus.west)
+		.. controls ([xshift=-4pt,yshift=9pt]focus.west)
+		and ([xshift=3pt,yshift=10pt]focus.east)
+		.. ([xshift=3pt]focus.east)
+		.. controls ([xshift=3pt,yshift=-9pt]focus.east)
+		and ([xshift=-4pt,yshift=-8pt]focus.west)
+		.. cycle;
+		
+		\node[
+		anchor=west,
+		text=red!75!black,
+		font=\large\usefont{OT1}{pzc}{m}{it},
+		rotate=-4
+		] (focus-note) at ([xshift=1.15cm,yshift=-0.60cm]focus.east)
+		{we will focus on this};
+		
+		\draw[red!75!black,line width=0.85pt,-{Stealth[length=4pt]}]
+		(focus-note.west) to[bend left=12]
+		([xshift=-7pt,yshift=-4pt]focus.east);
+		\coordinate (literature-height) at ([yshift=0.6cm]focus.east);
+		\coordinate (literature-margin) at ([xshift=-0.65cm]current page.east);
+		
+		\node[
+		anchor=east,
+		align=center,
+		text=red!75!black,
+		font=\large\usefont{OT1}{pzc}{m}{it},
+		rotate=-4
+		] at (literature-margin |- literature-height)
+		{a lot of literature\\
+			on methodology\\
+			for the problem!};
+	\end{tikzpicture}
+	
+	\vspace{0.7cm}
+\end{frame}
+
+% ===================== 02b-inspiration =====================
+% Inspiration from Bennaceur et al. (2022). Part of "The Problem" (no \section here).
+% Replaces the 12 detailed paper slides in sections/03-formulation.tex.
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Starting Point: an Air-Taxi Study from Uber}
+  \textit{Passenger-Centric Urban Air Mobility: Fairness Trade-Offs and Operational Efficiency}\\
+  Bennaceur, Delmas and Hamadi (2022), all at Uber at the time.
+  \bigskip
+
+  \begin{itemize}
+    \item \textbf{Question.} How can an air-taxi operator accept bookings and run an electric fleet at the same time, without making passengers wait too long?
+    \item \textbf{Why it fits NATS's problem.} Same ingredients: passengers with time limits, a small electric fleet, empty repositioning flights and recharging between trips.
+    \item \textbf{Why it is credible.} It comes from Uber's ride-hailing experience, and is tested on realistic synthetic city demand.
+  \end{itemize}
+  \bigskip
+  \alert{We use it as the idea to build on, not as the final model.}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{How Their System Works}
+  \centering
+  \resizebox{\linewidth}{!}{%
+  \begin{tikzpicture}[
+      box/.style={draw=BristolDarkRed, rounded corners=3pt, thick, align=center,
+                  minimum height=1.25cm, text width=3.2cm, font=\small},
+      arr/.style={-{Stealth[length=2.2mm]}, thick, draw=black!65}]
+    \node[box] (book) at (0,0) {\textbf{New booking}\\origin, destination,\\ticket class};
+    \node[box] (pool) at (4.3,0) {\textbf{1. Group into flights}\\passengers going the same way share a flight};
+    \node[box] (fleet) at (8.6,0) {\textbf{2. Plan the fleet}\\which aircraft flies, when it charges};
+    \node[box, text width=2.6cm] (yes) at (12.4,0.8) {\textbf{Accept}\\if a feasible plan is found in time};
+    \node[box, text width=2.6cm] (no) at (12.4,-0.8) {\textbf{Reject}\\otherwise, keep the old plan};
+    \draw[arr] (book) -- (pool);
+    \draw[arr] (pool) -- (fleet);
+    \draw[arr] (fleet.east) -- (yes.west);
+    \draw[arr] (fleet.east) -- (no.west);
+  \end{tikzpicture}}
+  \bigskip
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \small
+      \begin{itemize}
+        \item Each ticket class has a maximum wait and a priority.
+        \item Aircraft may fly empty to be where they are needed.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \small
+      \begin{itemize}
+        \item Two charging speeds (slow or fast); fast charging is avoided as it wears batteries.
+        \item Goal order: serve every flight, then fewest fast charges, then lowest cost.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Their Model: Two Optimisation Stages}
+  \small
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \textbf{Stage 1: group bookings into flights}\\[2pt]
+      \footnotesize $x_{ki}=1$: booking $i$ on flight $k$; $y_k=1$: flight $k$ used; $f_k$: its departure time.
+      \begin{align*}
+        \min\ & \lambda \textstyle\sum_k y_k + \sum_{k,i} \alpha_{c_i} x_{ki} (f_k - \mathbb{E}[\nu_i])\\
+        \text{s.t. } & \textstyle\sum_i w_i x_{ki} \le C\, y_k \quad \text{seats}\\
+        & \textstyle\sum_k x_{ki} = 1 \quad \text{each booking once}\\
+        & q_i \le f_k \le \min\{t^{\max}_i, \mu_i + t_{c_i}\}\\
+        & \quad \text{if } x_{ki}=1 \quad \text{departure window}
+      \end{align*}
+      Few flights first, then short weighted waits. $q_i$: a cautious estimate of when booking $i$ reaches the vertiport; $t_{c_i}$: its ticket class's maximum wait.
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Stage 2: assign aircraft and charging}\\[2pt]
+      \footnotesize $y^v_{rr'}=1$: aircraft $v$ flies $r'$ right after $r$; $e^-_r, e^+_r$: charge at take-off and landing; $b^v_{rr'}$: charge added in between.
+      \begin{align*}
+        \min\ & \alpha_u n_{\text{unserved}} + \alpha_f n_{\text{fast}}\\
+        & + \textstyle\sum \big(c_{rr'} y^v_{rr'} + p_e b^v_{rr'}\big)\\
+        \text{s.t. } & \text{each flight: at most one aircraft, in a chain}\\
+        & e^+_{r'} = e^-_{r'} - g_{r'} \quad \text{energy used}\\
+        & e^-_{r'} = e^+_{r} - g_{r \to r'} + b^v_{rr'} \ \text{ if } y^v_{rr'}=1\\
+        & e^-_{r'} \ge \mathrm{SoC}_{\min}, \quad b \le \text{rate}_{\text{slow/fast}} \times \text{time}
+      \end{align*}
+      Serve every flight first, then fewest fast charges, then lowest cost.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{What We Kept and What We Changed}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.46\textwidth}
+      \textbf{Kept from the study}
+      \begin{itemize}
+        \item Passengers have a maximum waiting time.
+        \item Empty repositioning flights are allowed.
+        \item Charging is planned together with the flights.
+        \item Similar scale: a hub, a few city sites, a small fleet, peaks at 08:30 and 17:00.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \textbf{Changed for NATS's goals}
+      \begin{itemize}
+        \item \textbf{One plan, not two stages:} who flies, where aircraft wait and when they charge are decided together.
+        \item \textbf{Re-planned every 5 minutes} as new bookings arrive.
+        \item \textbf{Vertiport limits:} landing pads, parking stands and chargers.
+        \item \textbf{Realistic energy:} hovering costs more than cruising, charging slows when nearly full, and a safety reserve is always kept.
+        \item \textbf{Carbon:} charging is timed to when the grid is cleaner.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ===================== 03-our-formulation =====================
+\section{Problem Formulation}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{The Scenario We Model}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \textbf{Network and fleet}
+      \begin{itemize}
+        \item One airport hub and four city vertiports, each with landing pads, parking stands and chargers.
+        \item Six eVTOL aircraft: 150\,kWh battery, 240\,km/h, one passenger each.
+      \end{itemize}
+      \medskip
+      \textbf{Demand}
+      \begin{itemize}
+        \item About 60 trips a day, 07:00 to 19:00: 36 booked in advance, about 24 booked on the day.
+        \item Peaks at 08:30 (into the city) and 17:00 (to the airport).
+        \item Every passenger should leave within 15 minutes of being ready.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{The operator's question, every few minutes}
+      \begin{itemize}
+        \item Which aircraft takes which passenger?
+        \item Should an idle aircraft fly empty to where demand is coming?
+        \item Which aircraft should charge now, and for how long?
+      \end{itemize}
+      \medskip
+      \textbf{Approach.} A single optimisation model (a mixed-integer linear program, MILP) answers all three together, for the whole fleet.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Inputs and Decision Variables}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.5\textwidth}
+      \textbf{Worked out before solving} (keeps the model linear)
+      \begin{align*}
+        \tau_{ij} &= 2t_{\text{taxi}} + 2t_{\text{vert}} + d_{ij}/v & &\text{time}\\
+        E_{ij} &= 2P_{\text{hover}}t_{\text{vert}} + P_{\text{cruise}}\,d_{ij}/v & &\text{energy}\\
+        R_j &= 20\,P_{\text{cruise}} + E_{j,\mathrm{alt}(j)} & &\text{reserve}
+      \end{align*}
+      \small Hover for take-off and landing, cruise in between. The reserve is 20\,min of cruise plus reaching the nearest other vertiport (rotorcraft fuel rule).\par
+      \medskip
+      \small Example: a 20\,km trip takes about 9\,min and uses about 22\,kWh.
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \textbf{Decisions} (aircraft $a$, request $r$, vertiport $v$, slot $t$)
+      \begin{itemize}
+        \item $x_{a,r,t}\in\{0,1\}$: $a$ flies $r$, leaving at $t$
+        \item $F_{a,i,j,t}\in\{0,1\}$: $a$ flies $i\to j$ (empty if no request)
+        \item $z_r\in\{0,1\}$: $r$ is declined
+        \item $g_{a,v,t}$: $a$ is parked at $v$
+        \item $h_{a,v,t}\in\{0,1\}$: $a$ is on a charger
+        \item $b_{a,t}$, $c_{a,t}$: battery level and energy charged (kWh)
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Constraints (1/2): Passengers and Aircraft}
+  \small
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{@{}p{0.2\textwidth}p{0.45\textwidth}p{0.3\textwidth}@{}}
+    \toprule
+    & \textbf{Constraint} & \textbf{Meaning}\\
+    \midrule
+    C1 Serve or decline & $\sum_{a,t} x_{a,r,t} + z_r = 1$ & every request flown once or declined\\
+    C2 Waiting window & $x_{a,r,t}=0$ unless $\rho_r \le t \le \rho_r + W$ & leave within 15\,min of being ready\\
+    C3 One request per flight & $\sum_{r:\,i\to j} x_{a,r,t} \le F_{a,i,j,t}$ & solo travel, one party per flight\\
+    C4 Aircraft movement & $g_{a,v,t} = g_{a,v,t-1} + \mathrm{arr}_{a,v,t} - \mathrm{dep}_{a,v,t}$ & always parked somewhere or flying\\
+    C5 Turnaround & $\mathrm{dep}_{a,v,t} \le g_{a,v,t-s},\ s=1,\dots,T_{\text{turn}}$ & 10\,min to unload, board, check\\
+    C14 Commitments & flights in the air and turnarounds are fixed & a new plan cannot undo them\\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Constraints (2/2): Energy, Safety and Vertiports}
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{@{}p{0.2\textwidth}p{0.47\textwidth}p{0.28\textwidth}@{}}
+    \toprule
+    & \textbf{Constraint} & \textbf{Meaning}\\
+    \midrule
+    C6 Battery & $b_{a,t+1} = b_{a,t} + c_{a,t} - \sum_{i,j} E_{ij}F_{a,i,j,t}$ & charging adds, flying removes\\
+    C7 Charging curve & $c_{a,t} \le \eta P_{\text{ch}}\Delta t \sum_v h_{a,v,t}$,\newline $c_{a,t} \le \eta\Delta t\,(P_{\text{ch}} - k(b_{a,t}-0.8C))$ & full power to 80\%, then slower (Montoya et al., 2017)\\
+    C8 Charge parked & $h_{a,v,t} \le g_{a,v,t}$ & only on a stand\\
+    C9 Battery limits & $B_{\min} \le b_{a,t} \le C$ & never below the floor\\
+    C10 Safety reserve & $b_{a,t} - \sum_{i,j}(E_{ij}+R_j)F_{a,i,j,t} \ge B_{\min}$ & land with the reserve left\\
+    C11--C13 Capacity & take-offs + landings $\le$ pads; parked $\le$ stands; charging $\le$ chargers & at every vertiport\\
+    \bottomrule
+  \end{tabular}
+  \vfill
+  \footnotesize Always solvable: declining everyone and staying parked breaks no rule, and stands are a soft limit with a penalty (an overload means circling).
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Objective: What the Model Aims For}
+  \textbf{One cost, in passenger waiting-minutes} (lower is better)
+  \[
+    \min\quad
+    \underbrace{\sum_r \text{wait}_r}_{\text{waiting}}
+    \;+\; \underbrace{60 \sum_r z_r}_{\text{declined}}
+    \;+\; \underbrace{\mu \cdot \text{kg CO}_2}_{\text{charging emissions}}
+    \;-\; \underbrace{30 \sum e}_{\text{expected bookings}}
+  \]
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \small
+      \begin{itemize}
+        \item \textbf{Waiting:} minutes from ready to take-off, $\text{wait}_r = t^{\text{dep}}_r - \rho_r$.
+        \item \textbf{Declined:} each lost passenger counts as an hour of waiting, so declining is a last resort.
+        \item \textbf{Expected bookings:} a planned flight that could carry a booking not made yet earns half that credit, so aircraft move ahead of demand.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \small
+      \begin{itemize}
+        \item \textbf{Emissions:} kg CO$_2 = \sum_{a,t} \kappa_t\, c_{a,t}/\eta$, energy charged times the grid's carbon at that hour (next slide).
+        \item \textbf{$\mu$} is an exchange rate: waiting-minutes we accept to save 1\,kg CO$_2$. We use $\mu = 2$.
+        \item Small extra terms: value of battery left at the end, and a penalty if a site would overflow.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Why Charging Has Emissions: the Grid Carbon Profile}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.56\textwidth}
+      \includegraphics[width=\linewidth]{grid_carbon.png}
+    \end{column}
+    \begin{column}{0.41\textwidth}
+      \small
+      \begin{itemize}
+        \item eVTOLs emit nothing in flight; the electricity that charges them does (gas plants vs wind and solar).
+        \item The grid's mix changes through the day, so 1\,kWh charged at 13:00 carries less CO$_2$ than 1\,kWh at 18:00.
+        \item So \textbf{when} an aircraft charges matters as much as \textbf{how much}. The model sees $\kappa_t$ for each hour and can shift charging to cleaner times.
+        \item Our profile is a placeholder shape; real data can come from National Grid ESO's carbon-intensity service.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{How It Runs: Plan, Act, Re-Plan}
+  \centering
+  \resizebox{\linewidth}{!}{%
+  \begin{tikzpicture}[
+      box/.style={draw=BristolDarkRed, rounded corners=3pt, thick, align=center,
+                  minimum height=1.15cm, text width=3.1cm, font=\small},
+      arr/.style={-{Stealth[length=2.2mm]}, thick, draw=black!65}]
+    \node[box] (a) at (0,0) {\textbf{Read the situation}\\aircraft, batteries,\\new bookings};
+    \node[box] (b) at (4.2,0) {\textbf{Plan the next 50 min}\\solve the model\\(about 0.3\,s)};
+    \node[box] (c) at (8.4,0) {\textbf{Act for 5 min}\\departures and charging};
+    \node[box] (d) at (12.6,0) {\textbf{The world moves on}\\new bookings arrive};
+    \draw[arr] (a) -- (b);
+    \draw[arr] (b) -- (c);
+    \draw[arr] (c) -- (d);
+    \draw[arr] (d.south) -- ++(0,-0.55) -| (a.south);
+    \node[font=\small, text=black!60] at (6.3,-1.6) {repeat every 5 minutes};
+  \end{tikzpicture}}
+  \bigskip
+
+  \begin{itemize}
+    \item Planning ahead lets the fleet move \textbf{before} demand peaks, not after.
+    \item Re-planning every 5 minutes absorbs new bookings and anything that did not go to plan.
+    \item A plan always exists (in the worst case: decline and stay parked), and every take-off is checked again for safety before it happens.
+  \end{itemize}
+\end{frame}
+
+% ===================== 04-results =====================
+\section{Some Results}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{How We Tested It}
+  \centering
+  \includegraphics[width=\textwidth]{demand_per_hour.png}
+  \vfill
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.5\textwidth}
+      \small
+      \begin{itemize}
+        \item 10 simulated days of bookings plus one reference day, with morning and evening peaks.
+        \item A minute-by-minute simulator plays out each day.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \small
+      \begin{itemize}
+        \item \textbf{Baseline:} a simple rule, ``send any aircraft that is already there'', with no planning.
+        \item \textbf{Upper limit:} the best possible with perfect knowledge of the whole day.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Planning vs the Simple Rule}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.64\textwidth}
+      \includegraphics[width=\linewidth]{eval_metrics.png}
+    \end{column}
+    \begin{column}{0.33\textwidth}
+      \small
+      \begin{itemize}
+        \item \textbf{Passengers served: 60\% $\to$ 89\%}, close to the 96\% upper limit.
+        \item \textbf{CO$_2$ per passenger: $-21\%$} (7.5 $\to$ 5.9\,kg): charging at cleaner times and fuller use of the fleet.
+        \item Trade-off: 16 empty repositioning flights a day; average wait 3.7 instead of 1.4\,min (still well inside 15).
+        \item Safety: no diversions, no low-battery landings.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Why Planning Helps: One Day}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.56\textwidth}
+      \includegraphics[width=\linewidth]{timeline_day.png}
+    \end{column}
+    \begin{column}{0.41\textwidth}
+      \footnotesize
+      \textbf{How to read it.} Top: aircraft parked at each site through the day (one colour per site). Bottom: passengers waiting at each site.
+      \begin{itemize}
+        \item \textbf{Simple rule (left):} aircraft stay where their last passenger went. From 10:00 to 16:00, 2 to 3 aircraft sit idle at C1 (orange) while queues build at the hub (blue) at 08:30 and 16:00.
+        \item \textbf{Planning (right):} aircraft are moved to where the next bookings will be, so queues are smaller and shorter.
+        \item This day: 53\% vs 89\% served.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Service vs Carbon}
+  \centering
+  \includegraphics[width=0.92\textwidth]{carbon_weight.png}
+  \vfill
+  \small
+  \begin{itemize}
+    \item Moving from \textbf{ignoring carbon ($\mu=0$) to a small weight ($\mu=1$ or 2)} cuts CO$_2$ per passenger by about \textbf{a quarter} with no loss of service: fewer unnecessary empty flights, and charging when the grid is cleaner.
+    \item Pushing harder ($\mu=5$) saves a little more carbon but serves 8 points fewer passengers. A small carbon weight is the sweet spot.
+  \end{itemize}
+\end{frame}
+
+% ===================== 05-extensions =====================
+\section{Possible Extensions}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Smarter Charging and Energy}
+  \begin{itemize}
+    \item \textbf{Already in our model:} charging slows as the battery fills, and charging is timed to the grid's carbon intensity.
+    \item \textbf{Next: variable charger power.} Let the optimiser choose the charging power over time, within battery and charger limits.
+    \item \textbf{Next: battery health.} Count the wear from fast charging and from sitting at a high charge, as the Uber study suggests.
+    \item \textbf{Next: real grid data.} Replace our placeholder carbon profile with live or forecast grid intensity.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Distributed Optimisation Across Subnetworks}
+	\begin{columns}[c,onlytextwidth]
+		\begin{column}{0.53\textwidth}
+			\small
+			Split the air-taxi network into regional subnetworks with a few
+			links between them.
+			
+			\begin{itemize}
+				\item Each region solves its own scheduling and aircraft
+				assignment problem.
+				\item Gateway vertiports connect regions, like interchange
+				stations on a metro network.
+				\item A coordinator reconciles cross-region flight slots and
+				aircraft availability at the gateways.
+			\end{itemize}
+		\end{column}
+		
+		\begin{column}{0.43\textwidth}
+			\centering
+			\begin{tikzpicture}[
+				x=0.95cm,y=0.95cm,
+				area/.style={rounded corners=4pt,draw=BristolDarkRed!35,
+					fill=BristolDarkRed!7},
+				port/.style={circle,draw=BristolDarkRed,fill=white,
+					minimum size=6pt,inner sep=0pt},
+				gateway/.style={port,fill=BristolDarkRed,minimum size=9pt},
+				local route/.style={draw=BristolDarkRed!55,line width=0.65pt}
+				]
+				\draw[area] (-0.30,-1.15) rectangle (1.65,1.28);
+				\draw[area] (3.55,-1.15) rectangle (5.50,1.28);
+				\node[font=\scriptsize\bfseries] at (0.675,0.98) {Region A};
+				\node[font=\scriptsize\bfseries] at (4.525,0.98) {Region B};
+				
+				\node[port] (a1) at (0.12,0.42) {};
+				\node[port] (a2) at (0.14,-0.65) {};
+				\node[gateway] (a) at (1.33,0) {};
+				\node[gateway] (b) at (3.87,0) {};
+				\node[port] (b1) at (5.08,0.42) {};
+				\node[port] (b2) at (5.06,-0.65) {};
+				
+				\draw[local route] (a1) -- (a2) -- (a) -- (a1);
+				\draw[local route] (b1) -- (b2) -- (b) -- (b1);
+				\draw[BristolDarkRed,dashed,line width=0.9pt]
+				(a) -- node[midway,above,font=\scriptsize] {Shared link} (b);
+			\end{tikzpicture}
+		\end{column}
+	\end{columns}
+	
+	\medskip
+	{\footnotesize
+		The paper shows that a short search budget can lead to rejecting
+		a feasible booking. Compare computation time and booking
+		acceptance against the centralised baseline.}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Distributed Optimisation: What We Found}
+  Two regional networks joined by one shared link, each with its own planner, compared with one planner for both (5 test days).
+  \bigskip
+  \begin{itemize}
+    \item \textbf{No gain from coordinating the regions:} it served no more passengers than running the two regions separately (78.7\% vs 78.8\%).
+    \item \textbf{Still behind one joint planner} over both regions (79.9\%).
+    \item \textbf{Much slower:} about 13 times longer per plan (7\,s vs 0.55\,s), with several rounds of messages between regions every 5 minutes.
+    \item \textbf{Little to coordinate:} only about 20 of roughly 170 daily trips cross the link.
+  \end{itemize}
+  \bigskip
+  \alert{It did not work as hoped.}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Decentralised Vertiports: the Idea}
+  \centering
+  \begin{tikzpicture}[
+      vp/.style={circle, draw=BristolDarkRed, fill=BristolDarkRed!12, thick, minimum size=0.62cm, font=\scriptsize\bfseries, inner sep=0pt},
+      mp/.style={draw=BristolDarkRed, fill=white, rounded corners=2pt, font=\tiny, inner sep=1.5pt},
+      view/.style={draw=BristolDarkRed!60, dashed, circle, minimum size=1.3cm},
+      brain/.style={draw=black!70, fill=black!5, rounded corners=3pt, thick, font=\scriptsize, align=center, inner sep=3pt},
+      link/.style={black!45, thick},
+      ac/.style={font=\small}]
+    % ---------- centralised ----------
+    \node[font=\small\bfseries] at (2.3,2.55) {Centralised: one planner};
+    \node[brain] (C) at (2.3,1.65) {one MILP\\sees everything};
+    \node[vp] (h1) at (0.6,0) {HUB};
+    \node[vp] (c1a) at (2.3,-0.4) {C1};
+    \node[vp] (c2a) at (4.0,0) {C2};
+    \node[vp] (c3a) at (1.2,-1.5) {C3};
+    \node[vp] (c4a) at (3.4,-1.5) {C4};
+    \foreach \n in {h1,c1a,c2a,c3a,c4a} \draw[link, -{Stealth[length=1.6mm]}] (C) -- (\n);
+    % ---------- decentralised ----------
+    \node[font=\small\bfseries] at (10.2,2.55) {Decentralised: each vertiport plans alone};
+    \node[brain] (V) at (10.2,1.65) {value table $V_{v,t}$\\(built offline)};
+    \foreach \name/\x/\y in {HUB/7.5/0.1, C1/10.2/0.1, C2/12.9/0.1, C3/8.85/-1.7, C4/11.55/-1.7}{
+      \node[view] at (\x,\y) {};
+      \node[vp] (\name) at (\x,\y) {\name};
+      \node[mp] at (\x+0.78,\y-0.42) {MILP};
+    }
+    \foreach \n in {HUB,C1,C2,C3,C4} \draw[black!35, densely dotted, -{Stealth[length=1.4mm]}] (V) -- (\n);
+    \draw[black!35, thick] (HUB) -- node[midway, fill=white, inner sep=1pt, font=\small, text=BristolDarkRed]{$\times$} (C1);
+    \draw[black!35, thick] (C1) -- node[midway, fill=white, inner sep=1pt, font=\small, text=BristolDarkRed]{$\times$} (C2);
+    \draw[black!35, thick] (C3) -- node[midway, fill=white, inner sep=1pt, font=\small, text=BristolDarkRed]{$\times$} (C4);
+  \end{tikzpicture}
+  \vfill
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \small
+      \begin{itemize}
+        \item Each vertiport runs its \textbf{own small MILP} every 5 minutes.
+        \item Dashed circle = what it can see: its own aircraft and passengers, and aircraft landing within 5 minutes.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \small
+      \begin{itemize}
+        \item $\times$ = \textbf{no messages} between vertiports.
+        \item The offline value table tells each site what an aircraft is worth elsewhere, so it can decide whether to send one.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Decentralised Vertiports: the Model}
+  \small
+  Every 5 minutes, each vertiport $v$ solves its own MILP. No messages between vertiports.
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.5\textwidth}
+      \textbf{What $v$ can see}
+      \begin{align*}
+        A_v &= \{a \text{ parked at } v\}\\
+            &\quad \cup \{a \text{ landing at } v \text{ within } \delta = 5\text{ min}\}\\
+        R_v &= \{r : \text{origin}(r) = v\}
+      \end{align*}
+      \textbf{Changes to the central model}
+      \begin{itemize}
+        \item C1 to C13 kept, for $a \in A_v$, $r \in R_v$ and vertiport $v$ only.
+        \item Flow: an aircraft that leaves drops out of the model
+          \[ g_{a,t} = g_{a,t-1} + \mathrm{arr}_{a,t} - \textstyle\sum_j F_{a,v,j,t} \]
+        \item Cap: at most 1 empty flight to each $j$ per slot.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \textbf{Local objective}
+      \begin{align*}
+        \min\ & S_v + \mu\,\mathrm{CO}_{2,v}\\
+        & - \textstyle\sum_{a,j,t} V_{j,T}\,F_{a,v,j,t}\\
+        & - \textstyle\sum_{a} V_{v,T}\,g_{a,T}
+      \end{align*}
+      Second line: value of aircraft sent to $j$. Third line: value of aircraft kept at $v$ ($T$ = end of the 50-min horizon).
+      \medskip
+
+      $V$ stands in for the rest of the network: fly $v \to j$ only if $V_j - V_v$ beats the carbon cost plus the local service given up.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Decentralised Vertiports: the Value Table}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \textbf{What it is}
+      \begin{itemize}
+        \item A price list: $V_{v,t}$ = how much one extra aircraft is worth at vertiport $v$ at time $t$, in passenger waiting-minutes.
+        \item Built once, before operating. During the day it is only looked up.
+      \end{itemize}
+      \medskip
+      \textbf{How it is used}
+      \begin{itemize}
+        \item Send an aircraft from $v$ to $j$ only if $V_j - V_v$ is more than the cost of the flight.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{How it is built}
+      \begin{enumerate}
+        \item Simulate 30 typical days of bookings.
+        \item For each day, solve the central planning problem for the whole day at once.
+        \item Ask the solver: ``how much better would the day have been with one more aircraft here, at this time?'' (its shadow price).
+        \item Average the answers over the 30 days.
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+  \vfill
+  \footnotesize Same idea as airline bid prices (Talluri and van Ryzin, 1999) and DiDi's ride-hailing dispatch (Xu et al., 2018).
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Decentralised Vertiports: Results}
+  \small
+  \begin{center}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    10 test days, mean & Simple rule & Central MILP & Decentralised + value table\\
+    \midrule
+    Passengers served & 59.8\% & \textbf{88.9\%} & 60.3\%\\
+    Same-day passengers served & 56.0\% & \textbf{81.0\%} & 54.7\%\\
+    Day score $J$ (lower is better) & 2065 & \textbf{1253} & 1861\\
+    Empty repositioning flights per day & 0 & 16.4 & 0.8\\
+    kg CO$_2$ per passenger & 7.5 & 5.9 & 4.3\\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \textbf{It did not work.}
+  \begin{itemize}
+    \item No better than the simple rule: 60\% served vs 89\% with central planning; same-day service is even \emph{worse} than the simple rule.
+    \item Keeps only 25\% of the central model's improvement (16\% without the value table).
+    \item It almost never moves aircraft: value differences between vertiports were smaller than the carbon cost of one empty flight. Blind to queues elsewhere, each site plans short-sightedly.
+    \item The lower CO$_2$ is not a real win: it comes from flying less and serving fewer passengers.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Multi-Agent Reinforcement Learning}
+  \begin{itemize}
+    \item \textbf{Idea.} Use multi-agent reinforcement learning (MARL) to learn how aircraft or vertiports should respond to new bookings and reposition idle aircraft.
+    \item \textbf{Link to our results.} A learned value table could fix the decentralised version's weakness: it would learn when moving an aircraft really pays off.
+    \item \textbf{Data challenge.} Training needs many representative days across demand levels and conditions; our simulator can generate them.
+    \item \textbf{Evaluation.} Compare against the central plan on passengers served, waiting time and energy, under the same safety rules.
+  \end{itemize}
+\end{frame}
+
+% ===================== 06-limitations =====================
+\section{Limitations and Challenges}
+
+\begin{frame}
+  % Add a frame title and content here.
+\end{frame}
+
+
+\end{document}
