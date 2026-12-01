@@ -1,0 +1,173 @@
+% ===================== 03-our-formulation =====================
+\section{Problem Formulation}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{The Scenario We Model}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \textbf{Network and fleet}
+      \begin{itemize}
+        \item One airport hub and four city vertiports, each with landing pads, parking stands and chargers.
+        \item Six eVTOL aircraft: 150\,kWh battery, 240\,km/h, one passenger each.
+      \end{itemize}
+      \medskip
+      \textbf{Demand}
+      \begin{itemize}
+        \item About 60 trips a day, 07:00 to 19:00: 36 booked in advance, about 24 booked on the day.
+        \item Peaks at 08:30 (into the city) and 17:00 (to the airport).
+        \item Every passenger should leave within 15 minutes of being ready.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{The operator's question, every few minutes}
+      \begin{itemize}
+        \item Which aircraft takes which passenger?
+        \item Should an idle aircraft fly empty to where demand is coming?
+        \item Which aircraft should charge now, and for how long?
+      \end{itemize}
+      \medskip
+      \textbf{Approach.} A single optimisation model (a mixed-integer linear program, MILP) answers all three together, for the whole fleet.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Inputs and Decision Variables}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.5\textwidth}
+      \textbf{Worked out before solving} (keeps the model linear)
+      \begin{align*}
+        \tau_{ij} &= 2t_{\text{taxi}} + 2t_{\text{vert}} + d_{ij}/v & &\text{time}\\
+        E_{ij} &= 2P_{\text{hover}}t_{\text{vert}} + P_{\text{cruise}}\,d_{ij}/v & &\text{energy}\\
+        R_j &= 20\,P_{\text{cruise}} + E_{j,\mathrm{alt}(j)} & &\text{reserve}
+      \end{align*}
+      \small Hover for take-off and landing, cruise in between. The reserve is 20\,min of cruise plus reaching the nearest other vertiport (rotorcraft fuel rule).\par
+      \medskip
+      \small Example: a 20\,km trip takes about 9\,min and uses about 22\,kWh.
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \textbf{Decisions} (aircraft $a$, request $r$, vertiport $v$, slot $t$)
+      \begin{itemize}
+        \item $x_{a,r,t}\in\{0,1\}$: $a$ flies $r$, leaving at $t$
+        \item $F_{a,i,j,t}\in\{0,1\}$: $a$ flies $i\to j$ (empty if no request)
+        \item $z_r\in\{0,1\}$: $r$ is declined
+        \item $g_{a,v,t}$: $a$ is parked at $v$
+        \item $h_{a,v,t}\in\{0,1\}$: $a$ is on a charger
+        \item $b_{a,t}$, $c_{a,t}$: battery level and energy charged (kWh)
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Constraints (1/2): Passengers and Aircraft}
+  \small
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{@{}p{0.2\textwidth}p{0.45\textwidth}p{0.3\textwidth}@{}}
+    \toprule
+    & \textbf{Constraint} & \textbf{Meaning}\\
+    \midrule
+    C1 Serve or decline & $\sum_{a,t} x_{a,r,t} + z_r = 1$ & every request flown once or declined\\
+    C2 Waiting window & $x_{a,r,t}=0$ unless $\rho_r \le t \le \rho_r + W$ & leave within 15\,min of being ready\\
+    C3 One request per flight & $\sum_{r:\,i\to j} x_{a,r,t} \le F_{a,i,j,t}$ & solo travel, one party per flight\\
+    C4 Aircraft movement & $g_{a,v,t} = g_{a,v,t-1} + \mathrm{arr}_{a,v,t} - \mathrm{dep}_{a,v,t}$ & always parked somewhere or flying\\
+    C5 Turnaround & $\mathrm{dep}_{a,v,t} \le g_{a,v,t-s},\ s=1,\dots,T_{\text{turn}}$ & 10\,min to unload, board, check\\
+    C14 Commitments & flights in the air and turnarounds are fixed & a new plan cannot undo them\\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Constraints (2/2): Energy, Safety and Vertiports}
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{@{}p{0.2\textwidth}p{0.47\textwidth}p{0.28\textwidth}@{}}
+    \toprule
+    & \textbf{Constraint} & \textbf{Meaning}\\
+    \midrule
+    C6 Battery & $b_{a,t+1} = b_{a,t} + c_{a,t} - \sum_{i,j} E_{ij}F_{a,i,j,t}$ & charging adds, flying removes\\
+    C7 Charging curve & $c_{a,t} \le \eta P_{\text{ch}}\Delta t \sum_v h_{a,v,t}$,\newline $c_{a,t} \le \eta\Delta t\,(P_{\text{ch}} - k(b_{a,t}-0.8C))$ & full power to 80\%, then slower (Montoya et al., 2017)\\
+    C8 Charge parked & $h_{a,v,t} \le g_{a,v,t}$ & only on a stand\\
+    C9 Battery limits & $B_{\min} \le b_{a,t} \le C$ & never below the floor\\
+    C10 Safety reserve & $b_{a,t} - \sum_{i,j}(E_{ij}+R_j)F_{a,i,j,t} \ge B_{\min}$ & land with the reserve left\\
+    C11--C13 Capacity & take-offs + landings $\le$ pads; parked $\le$ stands; charging $\le$ chargers & at every vertiport\\
+    \bottomrule
+  \end{tabular}
+  \vfill
+  \footnotesize Always solvable: declining everyone and staying parked breaks no rule, and stands are a soft limit with a penalty (an overload means circling).
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Objective: What the Model Aims For}
+  \textbf{One cost, in passenger waiting-minutes} (lower is better)
+  \[
+    \min\quad
+    \underbrace{\sum_r \text{wait}_r}_{\text{waiting}}
+    \;+\; \underbrace{60 \sum_r z_r}_{\text{declined}}
+    \;+\; \underbrace{\mu \cdot \text{kg CO}_2}_{\text{charging emissions}}
+    \;-\; \underbrace{30 \sum e}_{\text{expected bookings}}
+  \]
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \small
+      \begin{itemize}
+        \item \textbf{Waiting:} minutes from ready to take-off, $\text{wait}_r = t^{\text{dep}}_r - \rho_r$.
+        \item \textbf{Declined:} each lost passenger counts as an hour of waiting, so declining is a last resort.
+        \item \textbf{Expected bookings:} a planned flight that could carry a booking not made yet earns half that credit, so aircraft move ahead of demand.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \small
+      \begin{itemize}
+        \item \textbf{Emissions:} kg CO$_2 = \sum_{a,t} \kappa_t\, c_{a,t}/\eta$, energy charged times the grid's carbon at that hour (next slide).
+        \item \textbf{$\mu$} is an exchange rate: waiting-minutes we accept to save 1\,kg CO$_2$. We use $\mu = 2$.
+        \item Small extra terms: value of battery left at the end, and a penalty if a site would overflow.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Why Charging Has Emissions: the Grid Carbon Profile}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.56\textwidth}
+      \includegraphics[width=\linewidth]{assets/grid_carbon.png}
+    \end{column}
+    \begin{column}{0.41\textwidth}
+      \small
+      \begin{itemize}
+        \item eVTOLs emit nothing in flight; the electricity that charges them does (gas plants vs wind and solar).
+        \item The grid's mix changes through the day, so 1\,kWh charged at 13:00 carries less CO$_2$ than 1\,kWh at 18:00.
+        \item So \textbf{when} an aircraft charges matters as much as \textbf{how much}. The model sees $\kappa_t$ for each hour and can shift charging to cleaner times.
+        \item Our profile is a placeholder shape; real data can come from National Grid ESO's carbon-intensity service.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{How It Runs: Plan, Act, Re-Plan}
+  \centering
+  \resizebox{\linewidth}{!}{%
+  \begin{tikzpicture}[
+      box/.style={draw=BristolDarkRed, rounded corners=3pt, thick, align=center,
+                  minimum height=1.15cm, text width=3.1cm, font=\small},
+      arr/.style={-{Stealth[length=2.2mm]}, thick, draw=black!65}]
+    \node[box] (a) at (0,0) {\textbf{Read the situation}\\aircraft, batteries,\\new bookings};
+    \node[box] (b) at (4.2,0) {\textbf{Plan the next 50 min}\\solve the model\\(about 0.3\,s)};
+    \node[box] (c) at (8.4,0) {\textbf{Act for 5 min}\\departures and charging};
+    \node[box] (d) at (12.6,0) {\textbf{The world moves on}\\new bookings arrive};
+    \draw[arr] (a) -- (b);
+    \draw[arr] (b) -- (c);
+    \draw[arr] (c) -- (d);
+    \draw[arr] (d.south) -- ++(0,-0.55) -| (a.south);
+    \node[font=\small, text=black!60] at (6.3,-1.6) {repeat every 5 minutes};
+  \end{tikzpicture}}
+  \bigskip
+
+  \begin{itemize}
+    \item Planning ahead lets the fleet move \textbf{before} demand peaks, not after.
+    \item Re-planning every 5 minutes absorbs new bookings and anything that did not go to plan.
+    \item A plan always exists (in the worst case: decline and stay parked), and every take-off is checked again for safety before it happens.
+  \end{itemize}
+\end{frame}
