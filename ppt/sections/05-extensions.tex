@@ -1,14 +1,31 @@
 % ===================== 05-extensions =====================
-\section{Possible Extensions}
+\section{Some Extensions}
 
 % ---------------------------------------------------------------------------
 \begin{frame}{Smarter Charging and Energy}
-  \begin{itemize}
-    \item \textbf{Already in our model:} charging slows as the battery fills, and charging is timed to the grid's carbon intensity.
-    \item \textbf{Next: variable charger power.} Let the optimiser choose the charging power over time, within battery and charger limits.
-    \item \textbf{Next: battery health.} Count the wear from fast charging and from sitting at a high charge, as the Uber study suggests.
-    \item \textbf{Next: real grid data.} Replace our placeholder carbon profile with live or forecast grid intensity.
-  \end{itemize}
+	\begin{columns}[c,onlytextwidth]
+		\begin{column}{0.53\textwidth}
+			\small
+			\begin{itemize}
+				\item \textbf{Already in our model:} charging slows as the battery fills,
+				and charging is timed to the grid's carbon intensity.
+				\item \textbf{Next: variable charger power.} Let the optimiser choose
+				the charging power over time, within battery and charger limits.
+				\item \textbf{Next: battery health.} Count the wear from fast charging
+				and from sitting at a high charge, as the Uber study suggests.
+				\item \textbf{Next: real grid data.} Replace our placeholder carbon
+				profile with live or forecast grid intensity.
+			\end{itemize}
+		\end{column}
+		
+		\begin{column}{0.44\textwidth}
+			\centering
+\begin{figure}
+	\label{fig:image-charger}
+	\includegraphics[width=\linewidth]{assets/image-charger}
+\end{figure}
+		\end{column}
+	\end{columns}
 \end{frame}
 
 % ---------------------------------------------------------------------------
@@ -60,11 +77,17 @@
 		\end{column}
 	\end{columns}
 	
-	\medskip
-	{\footnotesize
+	\bigskip
+	
+	\setbeamercolor{distributed takeaway}{
+		fg=BristolDarkRed,bg=BristolDarkRed!10!white
+	}
+	\begin{beamercolorbox}[wd=\textwidth,sep=0.20cm,rounded=true]{distributed takeaway}
+		\footnotesize
 		The paper shows that a short search budget can lead to rejecting
 		a feasible booking. Compare computation time and booking
-		acceptance against the centralised baseline.}
+		acceptance against the centralised baseline.
+	\end{beamercolorbox}
 \end{frame}
 
 % ---------------------------------------------------------------------------
@@ -77,53 +100,89 @@
     \item \textbf{Much slower:} about 13 times longer per plan (7\,s vs 0.55\,s), with several rounds of messages between regions every 5 minutes.
     \item \textbf{Little to coordinate:} only about 20 of roughly 170 daily trips cross the link.
   \end{itemize}
-  \bigskip
-  \alert{It did not work as hoped.}
+  \medskip
+  
+  \setbeamercolor{distributed result}{
+  	fg=BristolDarkRed,bg=BristolDarkRed!10!white
+  }
+  \begin{beamercolorbox}[wd=\textwidth,sep=0.20cm,rounded=true]{distributed result}
+  	\centering
+  	\footnotesize
+  	\textbf{Hence, it did not work as hoped.}
+  \end{beamercolorbox}
 \end{frame}
 
 % ---------------------------------------------------------------------------
 \begin{frame}{Decentralised Vertiports: the Idea}
-  \centering
-  \begin{tikzpicture}[
-      vp/.style={circle, draw=BristolDarkRed, fill=BristolDarkRed!12, thick, minimum size=0.62cm, font=\scriptsize\bfseries, inner sep=0pt},
-      mp/.style={draw=BristolDarkRed, fill=white, rounded corners=2pt, font=\tiny, inner sep=1.5pt},
-      view/.style={draw=BristolDarkRed!60, dashed, circle, minimum size=1.3cm},
-      brain/.style={draw=black!70, fill=black!5, rounded corners=3pt, thick, font=\scriptsize, align=center, inner sep=3pt},
-      link/.style={black!45, thick},
-      ac/.style={font=\small}]
-    % ---------- centralised ----------
-    \node[font=\small\bfseries] at (2.3,2.55) {Centralised: one planner};
-    \node[brain] (C) at (2.3,1.65) {one MILP\\sees everything};
-    \node[vp] (h1) at (0.6,0) {HUB};
-    \node[vp] (c1a) at (2.3,-0.4) {C1};
-    \node[vp] (c2a) at (4.0,0) {C2};
-    \node[vp] (c3a) at (1.2,-1.5) {C3};
-    \node[vp] (c4a) at (3.4,-1.5) {C4};
-    \foreach \n in {h1,c1a,c2a,c3a,c4a} \draw[link, -{Stealth[length=1.6mm]}] (C) -- (\n);
-    % ---------- decentralised ----------
-    \node[font=\small\bfseries] at (10.2,2.55) {Decentralised: each vertiport plans alone};
-    \node[brain] (V) at (10.2,1.65) {value table $V_{v,t}$\\(built offline)};
-    \foreach \name/\x/\y in {HUB/7.5/0.1, C1/10.2/0.1, C2/12.9/0.1, C3/8.85/-1.7, C4/11.55/-1.7}{
-      \node[view] at (\x,\y) {};
-      \node[vp] (\name) at (\x,\y) {\name};
-      \node[mp] at (\x+0.78,\y-0.42) {MILP};
-    }
-    \foreach \n in {HUB,C1,C2,C3,C4} \draw[black!35, densely dotted, -{Stealth[length=1.4mm]}] (V) -- (\n);
-    \draw[black!35, thick] (HUB) -- node[midway, fill=white, inner sep=1pt, font=\small, text=BristolDarkRed]{$\times$} (C1);
-    \draw[black!35, thick] (C1) -- node[midway, fill=white, inner sep=1pt, font=\small, text=BristolDarkRed]{$\times$} (C2);
-    \draw[black!35, thick] (C3) -- node[midway, fill=white, inner sep=1pt, font=\small, text=BristolDarkRed]{$\times$} (C4);
-  \end{tikzpicture}
-  \vfill
+	\centering
+	\scalebox{0.85}{%
+		\begin{tikzpicture}[
+			vp/.style={circle, draw=BristolDarkRed, fill=BristolDarkRed!12,
+				thick, minimum size=0.62cm, font=\scriptsize\bfseries, inner sep=0pt},
+			mp/.style={draw=BristolDarkRed, fill=white, rounded corners=2pt,
+				font=\tiny, inner sep=1.5pt},
+			view/.style={draw=BristolDarkRed!60, dashed, circle, minimum size=1.3cm},
+			brain/.style={draw=black!70, fill=black!5, rounded corners=3pt,
+				thick, font=\scriptsize, align=center, inner sep=3pt},
+			link/.style={black!45, thick},
+			ac/.style={font=\small}
+			]
+			% Centralised
+			\node[font=\small\bfseries] at (2.3,2.55) {Centralised: one planner};
+			\node[brain] (C) at (2.3,1.65) {one MILP\\sees everything};
+			
+			\node[vp] (h1)  at (0.6,0)    {HUB};
+			\node[vp] (c1a) at (2.3,-0.4) {C1};
+			\node[vp] (c2a) at (4.0,0)    {C2};
+			\node[vp] (c3a) at (1.2,-1.5) {C3};
+			\node[vp] (c4a) at (3.4,-1.5) {C4};
+			
+			\foreach \n in {h1,c1a,c2a,c3a,c4a} {
+				\draw[link,-{Stealth[length=1.6mm]}] (C) -- (\n);
+			}
+			
+			% Decentralised
+			\node[font=\small\bfseries] at (10.2,2.55)
+			{Decentralised: each vertiport plans alone};
+			\node[brain] (V) at (10.2,1.65)
+			{value table $V_{v,t}$\\(built offline)};
+			
+			\foreach \name/\x/\y in {
+				HUB/7.5/0.1, C1/10.2/0.1, C2/12.9/0.1,
+				C3/8.85/-1.7, C4/11.55/-1.7
+			} {
+				\node[view] at (\x,\y) {};
+				\node[vp] (\name) at (\x,\y) {\name};
+				\node[mp] at (\x+0.78,\y-0.42) {MILP};
+			}
+			
+			\foreach \n in {HUB,C1,C2,C3,C4} {
+				\draw[black!35,densely dotted,-{Stealth[length=1.4mm]}]
+				(V) -- (\n);
+			}
+			
+			\draw[black!35,thick] (HUB) --
+			node[midway,fill=white,inner sep=1pt,font=\small,text=BristolDarkRed]
+			{$\times$} (C1);
+			\draw[black!35,thick] (C1) --
+			node[midway,fill=white,inner sep=1pt,font=\small,text=BristolDarkRed]
+			{$\times$} (C2);
+			\draw[black!35,thick] (C3) --
+			node[midway,fill=white,inner sep=1pt,font=\small,text=BristolDarkRed]
+			{$\times$} (C4);
+		\end{tikzpicture}%
+	}
+  \vspace{0.1cm}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.48\textwidth}
-      \small
+      \footnotesize
       \begin{itemize}
         \item Each vertiport runs its \textbf{own small MILP} every 5 minutes.
         \item Dashed circle = what it can see: its own aircraft and passengers, and aircraft landing within 5 minutes.
       \end{itemize}
     \end{column}
     \begin{column}{0.48\textwidth}
-      \small
+      \footnotesize
       \begin{itemize}
         \item $\times$ = \textbf{no messages} between vertiports.
         \item The offline value table tells each site what an aircraft is worth elsewhere, so it can decide whether to send one.
@@ -134,37 +193,59 @@
 
 % ---------------------------------------------------------------------------
 \begin{frame}{Decentralised Vertiports: the Model}
-  \small
-  Every 5 minutes, each vertiport $v$ solves its own MILP. No messages between vertiports.
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.5\textwidth}
-      \textbf{What $v$ can see}
-      \begin{align*}
-        A_v &= \{a \text{ parked at } v\}\\
-            &\quad \cup \{a \text{ landing at } v \text{ within } \delta = 5\text{ min}\}\\
-        R_v &= \{r : \text{origin}(r) = v\}
-      \end{align*}
-      \textbf{Changes to the central model}
-      \begin{itemize}
-        \item C1 to C13 kept, for $a \in A_v$, $r \in R_v$ and vertiport $v$ only.
-        \item Flow: an aircraft that leaves drops out of the model
-          \[ g_{a,t} = g_{a,t-1} + \mathrm{arr}_{a,t} - \textstyle\sum_j F_{a,v,j,t} \]
-        \item Cap: at most 1 empty flight to each $j$ per slot.
-      \end{itemize}
-    \end{column}
-    \begin{column}{0.46\textwidth}
-      \textbf{Local objective}
-      \begin{align*}
-        \min\ & S_v + \mu\,\mathrm{CO}_{2,v}\\
-        & - \textstyle\sum_{a,j,t} V_{j,T}\,F_{a,v,j,t}\\
-        & - \textstyle\sum_{a} V_{v,T}\,g_{a,T}
-      \end{align*}
-      Second line: value of aircraft sent to $j$. Third line: value of aircraft kept at $v$ ($T$ = end of the 50-min horizon).
-      \medskip
-
-      $V$ stands in for the rest of the network: fly $v \to j$ only if $V_j - V_v$ beats the carbon cost plus the local service given up.
-    \end{column}
-  \end{columns}
+	\small
+	Each vertiport \(v\) solves its own MILP every 5 minutes
+	without exchanging messages.
+	
+	\medskip
+	\begin{columns}[T,onlytextwidth]
+		\begin{column}{0.46\textwidth}
+			\textbf{Local inputs}
+			\begin{itemize}
+				\item \(A_v\) includes aircraft parked at \(v\) or due to land there
+				within \(\delta=5\) minutes.
+				\item \(R_v\) includes requests originating at \(v\).
+			\end{itemize}
+		\end{column}
+		
+		\begin{column}{0.51\textwidth}
+			\textbf{Local constraints}
+			\begin{itemize}
+				\item Apply C1--C13 only to \(v\), \(A_v\) and \(R_v\).
+				\item At most one empty flight to each \(j\) per slot.
+				\item Departing aircraft leave the local inventory.
+				\par\smallskip
+				\(\displaystyle
+				g_{a,t}=g_{a,t-1}+\mathrm{arr}_{a,t}
+				-{\textstyle\sum_j}F_{a,v,j,t}
+				\)
+			\end{itemize}
+		\end{column}
+	\end{columns}
+	
+	\medskip
+	\textbf{Local objective} \quad \(T\) is the end of the 50-minute horizon.
+	{\setlength{\abovedisplayskip}{5pt}%
+		\setlength{\belowdisplayskip}{6pt}%
+		\[
+		\min\quad
+		\underbrace{S_v+\mu\,\mathrm{CO}_{2,v}}
+		_{\text{Local service and carbon costs}}
+		-\underbrace{\textstyle\sum_{a,j,t}V_{j,T}F_{a,v,j,t}}
+		_{\text{Value of aircraft sent to }j}
+		-\underbrace{\textstyle\sum_a V_{v,T}g_{a,T}}
+		_{\text{Value of aircraft kept at }v}
+		\]}
+	
+	\setbeamercolor{local model takeaway}{
+		fg=BristolDarkRed,bg=BristolDarkRed!10!white
+	}
+	\begin{beamercolorbox}[wd=\textwidth,sep=0.16cm,rounded=true]{local model takeaway}
+		\footnotesize
+		The value table \(V\) represents the rest of the network.
+		An empty flight \(v\to j\) is worthwhile if \(V_{j,T}-V_{v,T}\)
+		outweighs the carbon penalty and the cost of foregone local service.
+	\end{beamercolorbox}
 \end{frame}
 
 % ---------------------------------------------------------------------------
@@ -213,7 +294,6 @@
     \bottomrule
   \end{tabular}
   \end{center}
-  \textbf{It did not work.}
   \begin{itemize}
     \item No better than the simple rule: 60\% served vs 89\% with central planning; same-day service is even \emph{worse} than the simple rule.
     \item Keeps only 25\% of the central model's improvement (16\% without the value table).

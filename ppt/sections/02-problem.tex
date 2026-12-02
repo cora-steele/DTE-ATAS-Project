@@ -1,0 +1,750 @@
+% ===================== 02-problem =====================
+\section{The Problem}
+
+\begin{frame}{The Problem}
+	An urban air-taxi system brings together \textbf{passengers, vehicles,
+		ground infrastructure, energy resources, airspace and intermediaries}.
+	The problem is to design, optimise and control this transport system.
+	
+	\medskip
+	
+	\setbeamercolor{problem objective}{use=structure,fg=structure.fg,bg=structure.fg!10!white}
+	\begin{beamercolorbox}[wd=\textwidth,sep=0.22cm,rounded=true]{problem objective}
+		\textbf{Objective.} Maximise passenger transport capacity while
+		keeping operations safe, reliable and viable.
+	\end{beamercolorbox}
+	
+	\medskip
+	
+	\begin{itemize}
+		\item \textbf{Decentralisation.} Explore which decisions can be made
+		locally and how vehicles and operators could coordinate.
+		\item \textbf{Energy and emissions.} Account for energy consumption
+		and associated CO$_2$ emissions in the model.
+	\end{itemize}
+\end{frame}
+
+% Use native LaTeX boxes so the diagram remains editable in this file.
+\begingroup
+\newcommand{\problemDimension}[2]{%
+	\fcolorbox{structure.fg!25!white}{structure.fg!5!white}{%
+		\parbox[c][0.99cm][c]{0.40\linewidth}{%
+			\centering\scriptsize\textbf{#1}\par #2}}}
+\newcommand{\problemDecision}[1]{%
+	\colorbox{structure.fg}{%
+		\parbox[c][0.32cm][c]{\dimexpr\linewidth-2\fboxsep\relax}{%
+			\centering\scriptsize\bfseries\color{white}#1}}}
+\newcommand{\problemFlow}{%
+	\hspace{0.5\fboxsep}{\scriptsize\color{structure.fg}$\downarrow$}%
+	\hspace{0.5\fboxsep}}
+
+\begin{frame}{Dimensions Involved}
+	
+	\begin{columns}[c,onlytextwidth]
+		\begin{column}{0.45\textwidth}
+			In this problem we have six dimensions involved, covering its inputs,
+			transport operations and performance objectives.
+			
+			\bigskip
+			
+			\textbf{Planning}
+			
+			\smallskip
+			
+			Set schedules, assign vehicles, allocate capacity across routes
+			and plan recharging.
+			
+			\bigskip
+			
+			\textbf{Operational control}
+			
+			\smallskip
+			
+			Assign newly arriving passengers to flights, manage delays,
+			reroute vehicles and resolve conflicts in real time.
+		\end{column}
+		
+		\begin{column}{0.51\textwidth}
+			\centering
+			\usebeamercolor{structure}
+			\setlength{\fboxsep}{3pt}
+			\setlength{\tabcolsep}{0pt}
+			\renewcommand{\arraystretch}{0.95}
+			\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccc@{}}
+				\problemDimension{Passenger demand}{Origins, destinations,\\ arrival times}
+				&& \problemDimension{Ground infrastructure}{Vertiports, pads,\\ stands, chargers} \\
+				\problemFlow && \problemFlow \\
+				\multicolumn{3}{@{}c@{}}{\problemDecision{Planning}} \\
+				\problemFlow && \problemFlow \\
+				\problemDimension{Airspace}{Routes, capacity,\\ separation}
+				& {\scriptsize\color{structure.fg}$\quad\leftrightarrow$}
+				& \problemDimension{Fleet}{Assign, schedule,\\ rebalance} \\
+				\problemFlow && \problemFlow \\
+				\multicolumn{3}{@{}c@{}}{\problemDecision{Operational control}} \\
+				\problemFlow && \problemFlow \\
+				\problemDimension{Passenger experience}{Waiting time, service,\\ reliability}
+				&& \problemDimension{Energy}{Flight energy and\\ charging power}
+			\end{tabular*}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\endgroup
+
+\begin{frame}{Subproblems and Methods}
+	\small
+	
+	\vspace{0.3cm}
+	
+	Some of the subproblems that appear due to this structure:
+	
+	\begin{itemize}
+		\item \textbf{Transport network design.} Choose vertiport locations and routes.
+		\item \textbf{Dynamic fleet management.} Assign and reposition air taxis as demand changes.
+		\item \textbf{Vertiport operations.} Coordinate take-offs, landings and pad use.
+		\item \textbf{Air traffic separation.} Maintain safe spacing between aircraft.
+		\item \textbf{Passenger experience optimisation.} Reduce waiting times and improve reliability.
+		\item \textbf{Energy optimisation.} Reduce energy use and schedule recharging.
+	\end{itemize}
+	
+	\medskip
+	
+	And some modelling tools which are applied for this type of problems are:
+	
+	\begin{itemize}
+		\item \textbf{Queueing theory} for waiting times and congestion.
+		\item \textbf{Separation constraints} for minimum spacing between aircraft.
+		\item \textbf{Constraint programming} for scheduling and resource allocation.
+	\end{itemize}
+	
+	\vspace{1.3cm}
+\end{frame}
+
+\begin{frame}{Subproblems and Methods}
+	\small
+	\tikzset{marked term/.style={inner sep=0pt,outer sep=0pt,font=\bfseries}}
+	
+	\vspace{0.3cm}
+	
+	Some of the subproblems that appear due to this structure:
+	
+	\begin{itemize}
+		\item \tikz[remember picture,baseline=(network.base)]{%
+			\node[marked term] (network) {Transport network design.};
+		}\enspace Choose vertiport locations and routes.
+		
+		\item \tikz[remember picture,baseline=(fleet.base)]{%
+			\node[marked term] (fleet) {Dynamic fleet management.};
+		}\enspace Assign and reposition air taxis as demand changes.
+		
+		\item \textbf{Vertiport operations.} Coordinate take-offs, landings and pad use.
+		\item \textbf{Air traffic separation.} Maintain safe spacing between aircraft.
+		
+		\item \tikz[remember picture,baseline=(experience.base)]{%
+			\node[marked term] (experience) {Passenger experience optimisation.};
+		}\enspace Reduce waiting times and improve reliability.
+		
+		\item \tikz[remember picture,baseline=(energy.base)]{%
+			\node[marked term] (energy) {Energy optimisation.};
+		}\enspace Reduce energy use and schedule recharging.
+	\end{itemize}
+	
+	\medskip
+	
+	And some modelling tools which are applied for this type of problems are:
+	
+	\begin{itemize}
+		\item \textbf{Queueing theory} for waiting times and congestion.
+		\item \textbf{Separation constraints} for minimum spacing between aircraft.
+		\item \tikz[remember picture,baseline=(focus.base)]{%
+			\node[marked term] (focus) {Constraint programming};
+		}\enspace for scheduling and resource allocation.
+	\end{itemize}
+	
+	\begin{tikzpicture}[remember picture,overlay]
+		\foreach \term in {network,fleet,experience,energy,focus} {
+			\draw[red!75!black,line width=0.85pt,line cap=round]
+			([xshift=-4pt]\term.west)
+			.. controls ([xshift=-4pt,yshift=9pt]\term.west)
+			and ([xshift=3pt,yshift=10pt]\term.east)
+			.. ([xshift=3pt]\term.east)
+			.. controls ([xshift=3pt,yshift=-9pt]\term.east)
+			and ([xshift=-4pt,yshift=-8pt]\term.west)
+			.. cycle;
+		}
+		
+		\node[
+		anchor=west,text=red!75!black,
+		font=\large\usefont{OT1}{pzc}{m}{it},rotate=-4
+		] (focus-note) at ([xshift=1.15cm,yshift=-0.60cm]focus.east)
+		{we will focus on this};
+		
+		\draw[red!75!black,line width=0.85pt,-{Stealth[length=4pt]}]
+		(focus-note.west) to[bend left=12]
+		([xshift=-7pt,yshift=-4pt]focus.east);
+		
+		\coordinate (literature-height) at ([yshift=0.6cm]focus.east);
+		\coordinate (literature-margin) at ([xshift=-0.65cm]current page.east);
+		
+		\node[
+		anchor=east,align=center,text=red!75!black,
+		font=\large\usefont{OT1}{pzc}{m}{it},rotate=-4
+		] at (literature-margin |- literature-height)
+		{our methodology deals with\\this four problems first};
+	\end{tikzpicture}
+	
+	\vspace{0.7cm}
+\end{frame}
+
+\begin{frame}{Subproblems and Methods}
+	\small
+	\tikzset{marked term/.style={inner sep=0pt,outer sep=0pt,font=\bfseries}}
+	
+	\vspace{0.3cm}
+	
+	Some of the subproblems that appear due to this structure:
+	
+	\begin{itemize}
+		\item \textbf{Transport network design.} Choose vertiport locations and routes.
+		\item \textbf{Dynamic fleet management.} Assign and reposition air taxis as demand changes.
+		\item \tikz[remember picture,baseline=(vertiport.base)]{%
+			\node[marked term] (vertiport) {Vertiport operations.};
+		}\enspace Coordinate take-offs, landings and pad use.
+		\item \tikz[remember picture,baseline=(airspace.base)]{%
+			\node[marked term] (airspace) {Air traffic separation.};
+		}\enspace Maintain safe spacing between aircraft.
+		\item \textbf{Passenger experience optimisation.} Reduce waiting times and improve reliability.
+		\item \textbf{Energy optimisation.} Reduce energy use and schedule recharging.
+	\end{itemize}
+	
+	\medskip
+	
+	And some modelling tools which are applied for this type of problems are:
+	
+	\begin{itemize}
+		\item \tikz[remember picture,baseline=(queues.base)]{%
+			\node[marked term] (queues) {Queueing theory};
+		}\enspace for waiting times and congestion.
+		\item \tikz[remember picture,baseline=(separation.base)]{%
+			\node[marked term] (separation) {Separation constraints};
+		}\enspace for minimum spacing between aircraft.
+		\item \textbf{Constraint programming} for scheduling and resource allocation.
+	\end{itemize}
+	
+	\begin{tikzpicture}[remember picture,overlay,
+		handwritten/.style={
+			anchor=east,align=center,text=red!75!black,
+			font=\large\usefont{OT1}{pzc}{m}{it},rotate=-4
+		}]
+		\foreach \term in {vertiport,airspace,queues,separation} {
+			\draw[red!75!black,line width=0.85pt,line cap=round]
+			([xshift=-4pt]\term.west)
+			.. controls ([xshift=-4pt,yshift=9pt]\term.west)
+			and ([xshift=3pt,yshift=10pt]\term.east)
+			.. ([xshift=3pt]\term.east)
+			.. controls ([xshift=3pt,yshift=-9pt]\term.east)
+			and ([xshift=-4pt,yshift=-8pt]\term.west)
+			.. cycle;
+		}
+		
+		\coordinate (notes-margin) at ([xshift=-0.65cm]current page.east);
+		\path (vertiport.center) -- coordinate[midway] (problem-note-height) (airspace.center);
+		\path (queues.center) -- coordinate[midway] (method-note-height) (separation.center);
+		
+		\node[handwritten] at (notes-margin |- problem-note-height)
+		{but we cannot\\ignore these two!};
+		
+		\node[handwritten] at (notes-margin |- method-note-height)
+		{we use them to study\\these two problems};
+	\end{tikzpicture}
+	
+	\vspace{0.7cm}
+\end{frame}
+
+\begin{frame}[plain]
+	\begin{tikzpicture}[remember picture,overlay]
+		\begin{scope}[shift={(current page.north west)},x=1cm,y=-1cm,
+			copy/.style={anchor=north west,inner sep=0pt,align=left,
+				font=\fontsize{10}{12}\selectfont},
+			chart label/.style={inner sep=0pt,font=\fontsize{8.25}{9.6}\selectfont}]
+			
+			\node[copy,text=BristolDarkRed,font=\Large] at (0.23,0.30)
+			{Flying Without Central Control};
+			
+			\node[copy] at (0.69,1.70) {%
+				\textbf{Question.} With no central control,\\
+				how busy can the sky get before it\\
+				stops being safe?};
+			
+			\node[copy] at (0.69,3.19) {%
+				We borrow the \textbf{social force model} for\\
+				crowds (Helbing \& Moln\'ar, 1995).\\
+				Each aircraft follows two rules:};
+			
+			\foreach \y in {4.78,5.42} {
+				\fill[BristolDarkRed] (1.02,\y-0.10)
+				-- (1.24,\y) -- (1.02,\y+0.10) -- cycle;
+			}
+			\node[copy] at (1.46,4.68)
+			{\textbf{Go to your goal} at cruise speed.};
+			\node[copy] at (1.46,5.32)
+			{\textbf{Keep away from others}, looking\\
+				40\,s ahead and turning right.};
+			
+			\node[anchor=north west,inner sep=0pt,font=\fontsize{8.25}{9.6}\selectfont\bfseries]
+			at (8.31,1.10)
+			{Flights that come too close to another aircraft (\%)};
+			
+			\begin{scope}[shift={(8.20,5.78)},x=0.02046cm,y=0.03971cm]
+				\foreach \y in {25,50,75,100} {
+					\draw[black!13,line width=0.45pt] (0,\y) -- (330,\y);
+				}
+				\draw[black!45,line width=0.45pt] (0,100) -- (0,0) -- (330,0);
+				\fill[BristolDarkRed!9] (60,0) rectangle (120,100);
+				
+				\foreach \y in {0,25,50,75,100} {
+					\node[chart label,anchor=east,xshift=-0.20cm]
+					at (0,\y) {\y};
+				}
+				\foreach \x in {0,60,120,160,240,320} {
+					\node[chart label,anchor=north,yshift=-0.17cm]
+					at (\x,0) {\x};
+				}
+				
+				% Percentages digitised from the supplied screenshot.
+				\draw[black!44,line width=1.2pt]
+				plot[mark=*,mark size=1.85pt] coordinates {
+					(5,12.5) (10,27.0) (20,40.5) (40,64.7) (60,77.0)
+					(80,84.6) (120,89.8) (160,94.3) (240,97.5) (320,98.5)
+				};
+				\draw[BristolDarkRed,line width=1.45pt]
+				plot[mark=square*,mark size=1.98pt] coordinates {
+					(5,0.5) (10,0.5) (20,0) (40,1.4) (60,2.6)
+					(80,6.3) (120,17.0) (160,33.2) (240,58.3) (320,76.8)
+				};
+			\end{scope}
+			
+			\node[align=center,inner sep=0pt,text=BristolDarkRed,
+			font=\fontsize{8.25}{9.6}\selectfont\itshape] at (10.05,3.77) {breaking\\point};
+			\node[chart label,align=center,text=black!70]
+			at (13.55,2.54) {No rules:\\fly straight};
+			\node[anchor=north west,align=left,inner sep=0pt,text=BristolDarkRed,
+			font=\fontsize{8.25}{9.6}\selectfont\bfseries] at (11.75,4.64) {Two simple\\rules};
+			\node[chart label,anchor=north] at (11.57,6.33)
+			{Aircraft flying at once in a 10\,km by 10\,km area};
+			
+			\fill[BristolDarkRed!10,rounded corners=4pt]
+			(0.79,7.11) rectangle (15.15,8.15);
+			\node[inner sep=0pt,text=BristolDarkRed,font=\fontsize{10}{12}\selectfont] at (7.97,7.63)
+			{Simple rules work up to about 60 aircraft per 100\,km$^2$.
+				Beyond that, close calls rise fast.};
+			
+			\node[anchor=north west,inner sep=0pt,font=\fontsize{6.15}{7.3}\selectfont] at (0.93,8.32)
+			{Simulation with assumed values: 180\,km/h cruise speed, 150\,m safety bubble,
+				random trips, over 1,200 flights per point.};
+		\end{scope}
+	\end{tikzpicture}
+\end{frame}
+
+\begin{frame}[plain]
+	\begin{tikzpicture}[remember picture,overlay]
+		\begin{scope}[
+			shift={(current page.north west)},x=1cm,y=-1cm,
+			copy/.style={anchor=north west,inner sep=0pt,align=left,
+				font=\fontsize{10.2}{12.3}\selectfont},
+			chart heading/.style={inner sep=0pt,font=\fontsize{8.8}{10}\selectfont\bfseries},
+			chart detail/.style={inner sep=0pt,text=black!61,
+				font=\fontsize{7.75}{9}\selectfont}
+			]
+			\node[copy,text=BristolDarkRed,font=\Large] at (0.35,0.35)
+			{Vertiport Layout and Gridlock};
+			
+			\node[copy] at (0.64,1.66) {%
+				A vertiport has \textbf{landing pads} and\\
+				\textbf{parking stands} with chargers.};
+			
+			\node[copy] at (0.64,2.81) {%
+				Two shared pads act like a \textbf{narrow}\\
+				\textbf{door} in a crowd (Helbing et al., 2005).\\
+				When every stand is full, a landed\\
+				aircraft cannot leave its pad, and no\\
+				aircraft can take off.};
+			
+			\node[copy] at (0.64,5.32) {%
+				We simulate one vertiport with 2 pads\\
+				and 6 stands, and test four set-ups.};
+			
+			\node[chart heading,anchor=north west] at (7.52,1.46)
+			{Gridlocks per 16-hour day (12 arrivals per hour)};
+			
+			\draw[black!26,line width=0.45pt] (11.26,1.96) -- (11.26,6.31);
+			
+			% Row position / daily gridlocks / diversions / layout / rule / colour.
+			% A thin vertical tick marks each zero value on the baseline.
+			\foreach \row/\events/\divert/\layout/\ruleText/\barColor in {
+				2.61/18/16/{Mixed pads}/{land when a pad is free}/black!45,
+				3.73/12/11/{Mixed + holding spot}/{1 extra waiting spot}/black!24,
+				4.84/0/2/{Mixed + stand rule}/{land only if a stand is free}/BristolDarkRed!55,
+				5.96/0/1/{Separate pads}/{1 landing, 1 take-off}/BristolDarkRed%
+			} {
+				\node[chart heading,anchor=east] at (11.00,\row-0.20) {\layout};
+				\node[chart detail,anchor=east] at (11.00,\row+0.17) {\ruleText};
+				
+				\pgfmathsetmacro{\barEnd}{11.26+0.1393*\events}
+				\ifnum\events=0
+				\draw[draw=\barColor,line width=1.55pt]
+				(11.285,\row-0.24) -- (11.285,\row+0.24);
+				\node[chart heading,anchor=west,text=BristolDarkRed]
+				at (11.55,\row-0.20) {never stuck};
+				\node[chart detail,anchor=west]
+				at (11.55,\row+0.17) {\divert\% divert};
+				\else
+				\fill[fill=\barColor] (11.26,\row-0.24) rectangle (\barEnd,\row+0.24);
+				\node[chart heading,anchor=west]
+				at (\barEnd+0.20,\row-0.20) {\events\ a day};
+				\node[chart detail,anchor=west]
+				at (\barEnd+0.20,\row+0.17) {\divert\% divert};
+				\fi
+			}
+			
+			\fill[BristolDarkRed!10,rounded corners=4pt]
+			(0.74,6.81) rectangle (15.38,7.87);
+			\node[inner sep=0pt,text=BristolDarkRed,font=\fontsize{10.2}{12.3}\selectfont]
+			at (8.06,7.34)
+			{Separate landing and take-off pads, or landing only when a stand is free, removes gridlock.};
+			
+			\node[anchor=north west,inner sep=0pt,font=\fontsize{6.4}{7.6}\selectfont]
+			at (0.88,8.03)
+			{Simulation with assumed values: about 20 minutes per aircraft on a stand,
+				150 simulated 8-hour runs per set-up.};
+		\end{scope}
+	\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Subproblems and Methods}
+	\small
+	\tikzset{marked term/.style={inner sep=0pt,outer sep=0pt,font=\bfseries}}
+	
+	\vspace{0.3cm}
+	
+	Some of the subproblems that appear due to this structure:
+	
+	\begin{itemize}
+		\item \tikz[remember picture,baseline=(network.base)]{%
+			\node[marked term] (network) {Transport network design.};
+		}\enspace Choose vertiport locations and routes.
+		
+		\item \tikz[remember picture,baseline=(fleet.base)]{%
+			\node[marked term] (fleet) {Dynamic fleet management.};
+		}\enspace Assign and reposition air taxis as demand changes.
+		
+		\item \textbf{Vertiport operations.} Coordinate take-offs, landings and pad use.
+		\item \textbf{Air traffic separation.} Maintain safe spacing between aircraft.
+		
+		\item \tikz[remember picture,baseline=(experience.base)]{%
+			\node[marked term] (experience) {Passenger experience optimisation.};
+		}\enspace Reduce waiting times and improve reliability.
+		
+		\item \tikz[remember picture,baseline=(energy.base)]{%
+			\node[marked term] (energy) {Energy optimisation.};
+		}\enspace Reduce energy use and schedule recharging.
+	\end{itemize}
+	
+	\medskip
+	
+	And some modelling tools which are applied for this type of problems are:
+	
+	\begin{itemize}
+		\item \textbf{Queueing theory} for waiting times and congestion.
+		\item \textbf{Separation constraints} for minimum spacing between aircraft.
+		\item \tikz[remember picture,baseline=(focus.base)]{%
+			\node[marked term] (focus) {Constraint programming};
+		}\enspace for scheduling and resource allocation.
+	\end{itemize}
+	
+	\begin{tikzpicture}[remember picture,overlay]
+		\foreach \term in {network,fleet,experience,energy,focus} {
+			\draw[red!75!black,line width=0.85pt,line cap=round]
+			([xshift=-4pt]\term.west)
+			.. controls ([xshift=-4pt,yshift=9pt]\term.west)
+			and ([xshift=3pt,yshift=10pt]\term.east)
+			.. ([xshift=3pt]\term.east)
+			.. controls ([xshift=3pt,yshift=-9pt]\term.east)
+			and ([xshift=-4pt,yshift=-8pt]\term.west)
+			.. cycle;
+		}
+		
+		\coordinate (literature-height) at ([yshift=0.6cm]focus.east);
+		\coordinate (literature-margin) at ([xshift=-0.65cm]current page.east);
+		
+		\node[
+		anchor=east,align=center,text=red!75!black,
+		font=\large\usefont{OT1}{pzc}{m}{it},rotate=-4
+		] at (literature-margin |- literature-height)
+		{Now, we tackle\\the main part};
+	\end{tikzpicture}
+	
+	\vspace{0.7cm}
+\end{frame}
+
+% ===================== 02b-inspiration =====================
+% Inspiration from Bennaceur et al. (2022). Part of "The Problem" (no \section here).
+% Replaces the 12 detailed paper slides in sections/03-formulation.tex.
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Starting Point: an Air-Taxi Study from Uber}
+	\textit{Passenger-Centric Urban Air Mobility: Fairness Trade-Offs and Operational Efficiency}\\
+	Bennaceur, Delmas and Hamadi (2022), all at Uber at the time.
+	\bigskip
+	
+	\begin{itemize}
+		\item \textbf{Question.} How can an air-taxi operator accept bookings and run an electric fleet at the same time, without making passengers wait too long?
+		
+		\item \textbf{Why it fits NATS's problem.} Same ingredients: passengers with time limits, a small electric fleet, empty repositioning flights and recharging between trips.
+		
+		\item \textbf{Why it is credible.} It comes from Uber's ride-hailing experience, and is tested on realistic synthetic city demand.
+	\end{itemize}
+	
+	\bigskip
+	
+\setbeamercolor{intro summary}{fg=BristolDarkRed,bg=BristolDarkRed!10!white}
+\begin{beamercolorbox}[wd=\textwidth,sep=0.22cm,center,rounded=true]{intro summary}
+	We use this model to motivate our alternative problem formulation.
+\end{beamercolorbox}
+\end{frame}
+% ---------------------------------------------------------------------------
+\begin{frame}{How Their System Works}
+	\centering
+	
+	\resizebox{\linewidth}{!}{%
+		\begin{tikzpicture}[
+			box/.style={
+				draw=BristolDarkRed,
+				rounded corners=3pt,
+				thick,
+				align=center,
+				minimum height=1.5cm,
+				text width=2.9cm,
+				font=\small
+			},
+			auxiliary/.style={
+				box,
+				minimum height=0.85cm,
+				fill=BristolDarkRed!5!white
+			},
+			decision/.style={
+				box,
+				dashed,
+				text width=2.2cm
+			},
+			arr/.style={
+				-{Stealth[length=2.2mm]},
+				thick,
+				draw=black!65
+			}
+			]
+			
+			% Main workflow
+			\node[box] (book) at (0,0) {
+				\textbf{New booking}\\
+				Origin, destination,\\
+				ticket class
+			};
+			
+			\node[box] (pool) at (3.8,0) {
+				\textbf{1. Group into flights}\\
+				Pool passengers and fix\\
+				departure times
+			};
+			
+			\node[box] (fleet) at (7.6,0) {
+				\textbf{2. Plan the fleet}\\
+				Assign aircraft and\\
+				schedule charging
+			};
+			
+			\node[decision] (check) at (11,0) {
+				Feasible plan\\
+				found within\\
+				the time budget?
+			};
+			
+			% Previously available information
+			\node[auxiliary] (groups) at (3.8,1.8) {
+				Saved candidate\\groupings
+			};
+			
+			\node[auxiliary] (existing) at (7.6,1.8) {
+				Existing fleet plan
+			};
+			
+			% Possible outcomes
+			\node[box, text width=2.6cm, minimum height=1.2cm]
+			(yes) at (14.5,0.9) {
+				\textbf{Accept}\\
+				Adopt the updated plan
+			};
+			
+			\node[box, text width=2.6cm, minimum height=1.2cm]
+			(no) at (14.5,-0.9) {
+				\textbf{Reject}\\
+				Keep the existing plan
+			};
+			
+			% Main arrows
+			\draw[arr] (book) -- (pool);
+			\draw[arr] (pool) -- (fleet);
+			\draw[arr] (fleet) -- (check);
+			
+			% Auxiliary information arrows
+			\draw[arr,dashed] (groups) -- (pool);
+			\draw[arr,dashed] (existing) -- (fleet);
+			
+			% Decision branches
+			\draw[arr] (check.east) --
+			node[midway,above,sloped,font=\scriptsize]{Yes}
+			(yes.west);
+			
+			\draw[arr] (check.east) --
+			node[midway,below,sloped,font=\scriptsize]{No}
+			(no.west);
+			
+	\end{tikzpicture}}
+	
+	\bigskip
+	
+	\begin{columns}[T,onlytextwidth]
+		\begin{column}{0.48\textwidth}
+			\small
+			\begin{itemize}
+				\item Each ticket class has a maximum wait and a priority.
+				\item Aircraft may fly empty to be where they are needed.
+			\end{itemize}
+		\end{column}
+		
+		\begin{column}{0.48\textwidth}
+			\small
+			\begin{itemize}
+				\item Two charging speeds (slow or fast); fast charging is avoided as it wears batteries.
+				\item Goal order: serve every flight, then fewest fast charges, then lowest cost.
+			\end{itemize}
+		\end{column}
+	\end{columns}
+	
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Their Model: Two Optimisation Stages}
+	\footnotesize
+	\begin{columns}[T,onlytextwidth]
+		\begin{column}{0.48\textwidth}
+			\textbf{Stage 1 -- Group bookings into flights}
+			
+			\smallskip
+			Pool compatible bookings and choose a departure time for each flight.
+			\[
+				\min\quad
+				\underbrace{\lambda \sum_k y_k}
+				_{\text{Flights used}} + \underbrace{\sum_{k,i}\alpha_{c_i}x_{ki}
+					\bigl(f_k-\mathbb{E}[\nu_i]\bigr)}
+				_{\text{Weighted expected waiting time}}
+			\]
+			Use as few flights as possible, then minimise weighted waiting time.
+			
+			\medskip
+			\textbf{Constraints}
+			\begin{itemize}
+				\item Assign each booking to exactly one flight.
+				\item Group bookings on the same route within seat capacity.
+				\item Respect arrival-time quantiles, ticket-class waiting
+				limits and any destination deadlines.
+			\end{itemize}
+		\end{column}
+		
+		\begin{column}{0.51\textwidth}
+			\textbf{Stage 2 -- Assign aircraft and plan charging}
+			
+			\smallskip
+			Take the flight schedule as fixed and choose each aircraft's
+			flight sequence and charging plan.
+			\[
+				\min\quad
+				\underbrace{\alpha_u n_{\text{unserved}}}
+				_{\text{Unserved flights}}
+				+ \underbrace{\alpha_f n_{\text{fast}}}
+				_{\text{Fast charges}}+ \underbrace{\sum_{v,r,r'}
+					\bigl(c_{rr'}y^v_{rr'} + p_e b^v_{rr'}\bigr)}
+				_{\text{Operating and electricity costs}}
+			\]
+			Serve as many flights as possible, then minimise fast charges,
+			then costs.
+			
+			\medskip
+			\textbf{Constraints}
+			\begin{itemize}
+				\item Assign at most one aircraft per flight and keep each
+				aircraft's route continuous.
+				\item Allow enough time for turnaround, repositioning and charging.
+				\item Track energy use and enforce battery limits, minimum
+				take-off charge and slow/fast charging rates.
+			\end{itemize}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{What We Kept and What We Changed}
+	\setbeamertemplate{blocks}[rounded][shadow=false]
+	\setbeamercolor{alerted text}{fg=BristolDarkRed}
+	\setbeamercolor{block title}{fg=BristolDarkRed,bg=BristolDarkRed!15!white}
+	\setbeamercolor{block body}{fg=black,bg=BristolDarkRed!5!white}
+	\setbeamercolor{block title alerted}{fg=white,bg=BristolDarkRed}
+	\setbeamercolor{block body alerted}{fg=black,bg=BristolDarkRed!7!white}
+	\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+	\setbeamerfont{block title alerted}{size=\normalsize,series=\bfseries}
+	
+	\begin{columns}[c,onlytextwidth]
+		\begin{column}{0.40\textwidth}
+			\begin{block}{Kept from the study}
+				\begin{minipage}[t][5.27cm][t]{\linewidth}
+					\footnotesize
+					\vspace{0.2cm}
+					\begin{itemize}
+						\setlength{\itemsep}{3pt}
+						\item Passengers have a maximum waiting time.
+						\item Empty repositioning flights are allowed.
+						\item Charging is planned together with the flights.
+						\item Similar scale: a hub, a few city sites, a small fleet,
+						peaks at 08:30 and 17:00.
+					\end{itemize}
+				\end{minipage}
+			\end{block}
+		\end{column}
+		
+		\begin{column}{0.08\textwidth}
+			\centering
+			{\color{BristolDarkRed}\Large\(\longrightarrow\)}
+		\end{column}
+		
+		\begin{column}{0.52\textwidth}
+			\begin{alertblock}{Changed with NATS insights}
+				\begin{minipage}[t][5.5cm][t]{\linewidth}
+					\footnotesize
+					\vspace{0.2cm}
+					\begin{itemize}
+						\setlength{\itemsep}{3pt}
+						\item \textbf{One plan, not two stages:} who flies, where aircraft
+						wait and when they charge are decided together.
+						\item \textbf{Re-planned every 5 minutes} as new bookings arrive.
+						\item \textbf{Vertiport limits:} landing pads, parking stands
+						and chargers.
+						\item \textbf{Realistic energy:} hovering costs more than cruising,
+						charging slows when nearly full, and a safety reserve is
+						always kept.
+						\item \textbf{Carbon:} charging is timed to when the grid is cleaner.
+					\end{itemize}
+				\end{minipage}
+			\end{alertblock}
+		\end{column}
+	\end{columns}
+\end{frame}

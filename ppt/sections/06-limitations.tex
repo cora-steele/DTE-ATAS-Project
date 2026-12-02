@@ -1,0 +1,51 @@
+% ===================== 06-limitations =====================
+\section{Limitations and Challenges}
+
+\begin{frame}{Technical Limitations}
+	\small
+	\begin{itemize}
+		\setlength{\itemsep}{0.65em}
+		
+		\item \textbf{Generalisability.} The gains come from ten simulated days
+		with a small fleet. Test them across different demand patterns,
+		disruptions and stronger baselines to quantify uncertainty in scenarios and foresee effects in data-driven methods.
+		
+		\item \textbf{Real-time scalability.} The MILP solved the test case
+		in about 0.3\,s. Larger instances must still fit the five-minute
+		replanning cycle and preserve confirmed bookings.
+		
+		\item \textbf{Passenger pooling.} The paper groups passengers before
+		assigning aircraft. Our joint MILP assumes one passenger per flight.
+		Adding pooling would require choosing which passengers can share
+		a flight within seat limits and compatible departure windows.
+		
+		\item \textbf{Sensitivity to objective weights.} The paper gives
+		flight coverage first priority in fleet planning. Our MILP balances
+		waiting time, rejected bookings and CO$_2$ in a single objective.
+		The chosen weights can change which requests the model serves.
+	\end{itemize}
+\end{frame}
+
+\begin{frame}{Operational and Business Challenges}
+	\small
+	\begin{itemize}
+		\setlength{\itemsep}{0.65em}
+		
+		\item \textbf{Economics per trip.} Central planning served more
+		passengers but added about 16 empty flights per day.
+		Can the extra revenue cover those flights and the cost of
+		operating a single-passenger fleet?
+		
+		\item \textbf{Service reliability.} The central planner served
+		89\% of all requests and 81\% of same-day requests.
+		Check whether refusals concentrate at particular sites or times.
+		
+		\item \textbf{Carbon and charging.} The emissions estimate uses an
+		illustrative grid profile. Assess total CO$_2$, charger capacity
+		and battery wear at comparable service levels.
+		
+		\item \textbf{Shared decision-making.} Booking platforms, fleet operators,
+		vertiports and NATS need to agree on what data to share, who
+		allocates slots and who handles cancellations and diversions.
+	\end{itemize}
+\end{frame}

@@ -3,49 +3,64 @@
 
 % ---------------------------------------------------------------------------
 \begin{frame}{The Scenario We Model}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.48\textwidth}
-      \textbf{Network and fleet}
-      \begin{itemize}
-        \item One airport hub and four city vertiports, each with landing pads, parking stands and chargers.
-        \item Six eVTOL aircraft: 150\,kWh battery, 240\,km/h, one passenger each.
-      \end{itemize}
-      \medskip
-      \textbf{Demand}
-      \begin{itemize}
-        \item About 60 trips a day, 07:00 to 19:00: 36 booked in advance, about 24 booked on the day.
-        \item Peaks at 08:30 (into the city) and 17:00 (to the airport).
-        \item Every passenger should leave within 15 minutes of being ready.
-      \end{itemize}
-    \end{column}
-    \begin{column}{0.48\textwidth}
-      \textbf{The operator's question, every few minutes}
-      \begin{itemize}
-        \item Which aircraft takes which passenger?
-        \item Should an idle aircraft fly empty to where demand is coming?
-        \item Which aircraft should charge now, and for how long?
-      \end{itemize}
-      \medskip
-      \textbf{Approach.} A single optimisation model (a mixed-integer linear program, MILP) answers all three together, for the whole fleet.
-    \end{column}
-  \end{columns}
+	\footnotesize
+	
+	\textbf{Network and fleet}
+	\begin{itemize}
+		\setlength{\itemsep}{1pt}
+		\item One airport hub and four city vertiports, each with landing pads,
+		parking stands and chargers.
+		\item Six single-passenger eVTOLs with 150\,kWh batteries and a speed of
+		240\,km/h.
+	\end{itemize}
+	
+	\smallskip
+	
+	\textbf{Demand}
+	\begin{itemize}
+		\setlength{\itemsep}{1pt}
+		\item About 60 trips per day from 07:00 to 19:00, with 36 booked
+		in advance and about 24 on the day.
+		\item Demand peaks at 08:30 towards the city and at 17:00 towards the airport.
+		\item Each passenger should depart within 15 minutes of being ready.
+	\end{itemize}
+	
+	\smallskip
+	
+	\textbf{The operator's decisions every few minutes}
+	\begin{itemize}
+		\setlength{\itemsep}{1pt}
+		\item Which aircraft should take each passenger?
+		\item Which idle aircraft should fly empty to meet upcoming demand?
+		\item Which aircraft should charge now, and for how long?
+	\end{itemize}
+	
+	\medskip
+	
+	\setbeamercolor{scenario approach}{
+		fg=BristolDarkRed,bg=BristolDarkRed!10!white
+	}
+	\begin{beamercolorbox}[wd=\textwidth,sep=0.20cm,rounded=true]{scenario approach}
+		\textbf{Approach.} A single mixed-integer linear programme (MILP)
+		makes all three decisions jointly for the whole fleet.
+	\end{beamercolorbox}
 \end{frame}
 
 % ---------------------------------------------------------------------------
 \begin{frame}{Inputs and Decision Variables}
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.5\textwidth}
+    \begin{column}{0.49\textwidth}
       \textbf{Worked out before solving} (keeps the model linear)
       \begin{align*}
-        \tau_{ij} &= 2t_{\text{taxi}} + 2t_{\text{vert}} + d_{ij}/v & &\text{time}\\
-        E_{ij} &= 2P_{\text{hover}}t_{\text{vert}} + P_{\text{cruise}}\,d_{ij}/v & &\text{energy}\\
-        R_j &= 20\,P_{\text{cruise}} + E_{j,\mathrm{alt}(j)} & &\text{reserve}
+        \tau_{ij} &= 2t_{\text{taxi}} + 2t_{\text{vert}} + d_{ij}/v & &\text{(time)}\\
+        E_{ij} &= 2P_{\text{hover}}t_{\text{vert}} + P_{\text{cruise}}\,d_{ij}/v & &\text{(energy)}\\
+        R_j &= 20\,P_{\text{cruise}} + E_{j,\mathrm{alt}(j)} & &\text{(reserve)}
       \end{align*}
       \small Hover for take-off and landing, cruise in between. The reserve is 20\,min of cruise plus reaching the nearest other vertiport (rotorcraft fuel rule).\par
       \medskip
       \small Example: a 20\,km trip takes about 9\,min and uses about 22\,kWh.
     \end{column}
-    \begin{column}{0.46\textwidth}
+    \begin{column}{0.48\textwidth}
       \textbf{Decisions} (aircraft $a$, request $r$, vertiport $v$, slot $t$)
       \begin{itemize}
         \item $x_{a,r,t}\in\{0,1\}$: $a$ flies $r$, leaving at $t$
@@ -107,6 +122,7 @@
     \;+\; \underbrace{\mu \cdot \text{kg CO}_2}_{\text{charging emissions}}
     \;-\; \underbrace{30 \sum e}_{\text{expected bookings}}
   \]
+  \vspace{-0.45cm}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.48\textwidth}
       \small
@@ -131,10 +147,14 @@
 \begin{frame}{Why Charging Has Emissions: the Grid Carbon Profile}
   \begin{columns}[c,onlytextwidth]
     \begin{column}{0.56\textwidth}
-      \includegraphics[width=\linewidth]{assets/grid_carbon.png}
+    	\begin{figure}
+    		\centering
+    		\includegraphics[width=\linewidth]{assets/grid_carbon.png}
+    		\caption{\centering Illustrative daily grid CO$_2$ intensity used to model charging emissions.}
+    	\end{figure}
     \end{column}
-    \begin{column}{0.41\textwidth}
-      \small
+    \begin{column}{0.46\textwidth}
+      \footnotesize
       \begin{itemize}
         \item eVTOLs emit nothing in flight; the electricity that charges them does (gas plants vs wind and solar).
         \item The grid's mix changes through the day, so 1\,kWh charged at 13:00 carries less CO$_2$ than 1\,kWh at 18:00.
@@ -163,7 +183,6 @@
     \draw[arr] (d.south) -- ++(0,-0.55) -| (a.south);
     \node[font=\small, text=black!60] at (6.3,-1.6) {repeat every 5 minutes};
   \end{tikzpicture}}
-  \bigskip
 
   \begin{itemize}
     \item Planning ahead lets the fleet move \textbf{before} demand peaks, not after.

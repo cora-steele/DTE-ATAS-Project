@@ -5,7 +5,7 @@
 \begin{frame}{How We Tested It}
   \centering
   \includegraphics[width=\textwidth]{assets/demand_per_hour.png}
-  \vfill
+  \vspace{-0.25cm}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.5\textwidth}
       \small
@@ -30,7 +30,7 @@
     \begin{column}{0.64\textwidth}
       \includegraphics[width=\linewidth]{assets/eval_metrics.png}
     \end{column}
-    \begin{column}{0.33\textwidth}
+    \begin{column}{0.35\textwidth}
       \small
       \begin{itemize}
         \item \textbf{Passengers served: 60\% $\to$ 89\%}, close to the 96\% upper limit.
@@ -42,29 +42,38 @@
   \end{columns}
 \end{frame}
 
-% ---------------------------------------------------------------------------
 \begin{frame}{Why Planning Helps: One Day}
-  \begin{columns}[c,onlytextwidth]
-    \begin{column}{0.56\textwidth}
-      \includegraphics[width=\linewidth]{assets/timeline_day.png}
-    \end{column}
-    \begin{column}{0.41\textwidth}
-      \footnotesize
-      \textbf{How to read it.} Top: aircraft parked at each site through the day (one colour per site). Bottom: passengers waiting at each site.
-      \begin{itemize}
-        \item \textbf{Simple rule (left):} aircraft stay where their last passenger went. From 10:00 to 16:00, 2 to 3 aircraft sit idle at C1 (orange) while queues build at the hub (blue) at 08:30 and 16:00.
-        \item \textbf{Planning (right):} aircraft are moved to where the next bookings will be, so queues are smaller and shorter.
-        \item This day: 53\% vs 89\% served.
-      \end{itemize}
-    \end{column}
-  \end{columns}
+	\begin{columns}[c,onlytextwidth]
+		\begin{column}{0.56\textwidth}
+			\setbeamerfont{caption}{size=\scriptsize}
+			\begin{figure}
+				\centering
+				\includegraphics[width=\linewidth]{assets/timeline_day.png}
+				\caption{Parked aircraft (top) and waiting passengers (bottom)
+					throughout the day, coloured by site.}
+			\end{figure}
+		\end{column}
+		
+		\begin{column}{0.41\textwidth}
+			\small
+			\begin{itemize}
+				\item \textbf{Simple rule (left).} Aircraft stay at their last
+				destination. Some sit idle at C1 while queues form at
+				the hub. \textbf{53\% of trips served.}
+				
+				\item \textbf{Planning (right).} Aircraft reposition ahead of
+				upcoming bookings, so queues are shorter and clear sooner.
+				\textbf{89\% of trips served.}
+			\end{itemize}
+		\end{column}
+	\end{columns}
 \end{frame}
 
 % ---------------------------------------------------------------------------
 \begin{frame}{Service vs Carbon}
   \centering
   \includegraphics[width=0.92\textwidth]{assets/carbon_weight.png}
-  \vfill
+  \vspace{-0.1cm}
   \small
   \begin{itemize}
     \item Moving from \textbf{ignoring carbon ($\mu=0$) to a small weight ($\mu=1$ or 2)} cuts CO$_2$ per passenger by about \textbf{a quarter} with no loss of service: fewer unnecessary empty flights, and charging when the grid is cleaner.
