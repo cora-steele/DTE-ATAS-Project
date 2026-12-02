@@ -1,6 +1,18 @@
 # Speaker notes for Cora
 
-**Aim for about 2½ minutes** across these six slides. The main idea is that aircraft movements connect the vertiports. We tested two ways to handle those movements with smaller planners.
+**Aim for about 3–3½ minutes** for this section. Open with charging, cover the two planning experiments, and finish with an idea for improving local decisions.
+
+### Slide 30 · Contents
+
+**Main idea:** Introduce the extensions and distinguish the experiments from future work.
+
+“We’ll look at how charging could improve, what happened when we split up the planning, and what local planners might learn from simulation.”
+
+### Slide 31 · Smarter Charging and Energy
+
+**Main idea:** The model already accounts for slower charging near full battery and cleaner hours. The next step is to choose charging power and account for battery wear.
+
+“Our model already slows charging as the battery fills and uses an illustrative grid profile to choose cleaner hours. We could also let the optimiser choose how much power to draw, account for wear from fast charging or staying near full, and use actual grid data or forecasts.”
 
 ## Distributed optimisation
 
@@ -42,7 +54,15 @@
 
 “Over ten simulated days, the local planners served about 60% of passengers, close to the simple rule and well below the central planner's 89%. They made fewer than one empty repositioning flight per day, compared with about 16 centrally. They also served substantially fewer passengers, which matters when interpreting the lower CO₂ figure.”
 
+### Slide 38 · Multi-Agent Reinforcement Learning
+
+**Main idea:** Use simulated experience to learn when an empty flight is worth making. This is a proposed extension.
+
+“The offline table gave local planners little incentive to move idle aircraft. We could train vertiport agents on many simulated days to estimate when repositioning pays off. We’d then compare them with the central planner on passengers served, waiting time and energy use under the same safety rules.”
+
 ## If asked about the methodology
 
+- **Charging:** Timing chooses when to charge. Variable power would also let the planner choose how fast to charge within battery and charger limits.
 - **Distributed:** The two regional plans are coupled at the gateways. The coordinator uses live exchanges to make the two plans agree on cross-region flights.
 - **Decentralised:** The offline table approximates the future benefit of moving an aircraft across the network. A whole-day fleet linear programme (LP) is solved for each demand sample. A *shadow price* of the aircraft-balance constraint estimates the effect of one extra aircraft at that site and time. The local planner uses that value at the end of the 50-minute planning horizon when comparing aircraft sent away with aircraft kept.
+- **Reinforcement learning:** A learned estimate could use the conditions an agent observes to judge whether keeping or moving an aircraft is likely to help later in the day.
